@@ -78,7 +78,13 @@ nothing at zero); stream icon 20dp.
    the settings icon. The chevron still opens Android's Volume Panel until
    step 2. Confirmed on the Phone (1). The ringer button still takes the
    wallpaper accent colour; fixed in step 2.
-2. **Ringer button and expanded card:** a separate round ringer button that
-   cycles modes, and the chevron expanding to the horizontal ringer pill and
-   one slider per stream. Replaces Android's vertical ringer drawer.
+2. **Ringer button and expanded card** (`frameworks_base`,
+   `somethingos/SomethingVolumePanelBinder.kt`, `SomethingVolumeExpansion.kt`):
+   a separate round ringer button that cycles ring, vibrate and silent;
+   the chevron expands the dialog, adding alarm, ring and call sliders
+   beside the main one (the background stretches into a 20dp-radius card),
+   turning the ringer into a mute / vibrate / ring pill and the chevron
+   into **See more** (opens Android's volume panel). Replaces Android's
+   vertical ringer drawer. Not yet tested on a device. Still to do: the
+   Live Caption button below the card when expanded.
 3. **Position** in landscape and at 180° (tablets).
