@@ -77,7 +77,7 @@ SettingsLib's), so `frameworks/base` isn't forked for it. Steps:
      used.
    - **Search bar** stays at the top when scrolling; the profile button and
      title scroll away.
-5. **Controls** (written, to be tested):
+5. **Controls** (done, confirmed on the Phone (1) 2026-12-05):
    - **Switches:** no tick / cross in the thumb (the icon is made
      transparent so the thumb stays the same size on and off).
    - **Sliders** (`SliderPreference`, including the volume sliders): 2dp
