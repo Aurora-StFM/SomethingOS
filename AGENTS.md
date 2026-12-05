@@ -93,6 +93,10 @@ So:
       and qualifier as the SettingsLib resource replaces it, so SettingsLib's
       look can change without forking `frameworks/base`.
 
+  - `android_packages_apps_SettingsIntelligence` (the Settings search page):
+    NothingOS colours and a flat search field, as overrides in
+    `res-somethingos/` (added to `resource_dirs` in `Android.bp`).
+
     New code goes in the `somethingos` package, new resources are named
     `somethingos_*`, new strings go in `res/values/somethingos_strings.xml`
     (not `strings.xml`), and edits to existing files carry a

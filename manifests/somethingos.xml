@@ -34,4 +34,11 @@
              path="packages/apps/Settings"
              remote="somethingos"
              revision="somethingos-24.0" />
+
+    <!-- SettingsIntelligence (Settings search page): NothingOS-style colours -->
+    <remove-project name="LineageOS/android_packages_apps_SettingsIntelligence" />
+    <project name="android_packages_apps_SettingsIntelligence"
+             path="packages/apps/SettingsIntelligence"
+             remote="somethingos"
+             revision="somethingos-24.0" />
 </manifest>

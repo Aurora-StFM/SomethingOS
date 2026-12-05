@@ -54,8 +54,8 @@ SettingsLib's), so `frameworks/base` isn't forked for it. Steps:
    mobile carrier) under Network & internet, and the connected Bluetooth
    device with its battery under Connected devices
    (`SomethingHomepageSummaries`); other rows have none and are 52dp tall.
-   The search page belongs to the SettingsIntelligence app, which gets its
-   own fork for the same colours.
+   The search page belongs to the SettingsIntelligence app; our fork gives
+   it the same colours and a flat search field (written, to be tested).
 5. **Controls:** switches without the tick/cross icons, sliders.
 
 ## Special features
