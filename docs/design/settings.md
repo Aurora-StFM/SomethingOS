@@ -49,10 +49,13 @@ SettingsLib's), so `frameworks/base` isn't forked for it. Steps:
    right (40dp), large "Settings" title in the page-title font, and a
    filled pill search bar (card colour, no outline, 56dp). The header
    scrolls away with the list. Layout overrides in `res-somethingos/layout`,
-   code in `SomethingHomepageHeader`. Still to decide: NothingOS shows
-   summaries only on rows with live information (Wi-Fi network, connected
-   device); LineageOS shows one on every row. The search page belongs to
-   the SettingsIntelligence app and isn't restyled yet.
+   code in `SomethingHomepageHeader`. As in NothingOS, main page rows
+   show a summary only for live information: the current Wi-Fi network (or
+   mobile carrier) under Network & internet, and the connected Bluetooth
+   device with its battery under Connected devices
+   (`SomethingHomepageSummaries`); other rows have none and are 52dp tall.
+   The search page belongs to the SettingsIntelligence app, which gets its
+   own fork for the same colours.
 5. **Controls:** switches without the tick/cross icons, sliders.
 
 ## Special features
