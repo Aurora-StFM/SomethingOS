@@ -56,3 +56,28 @@ Based on NothingOS 5.
     (`ringer/ui/binder/VolumeDialogRingerViewBinder.kt`).
   - Android has no expanded state like NothingOS's: its settings button
     opens the separate Volume Panel sheet. The expanded card is new work.
+
+## Progress
+
+Measured from NothingOS screenshots (Phone (4a) Pro); sizes are estimates.
+
+| | Light | Dark |
+| --- | --- | --- |
+| Panel | `#FFFFFF` | `#303030` |
+| Dots | `#C7C7C7` | `#474747` |
+| Level bar, selected ringer mode | `#303030` | `#F1F1F1` |
+| Stream icon | `#747474` | `#ADADAD` |
+| Chevron, ringer icons | `#292929` | `#E9E9E9` |
+
+Sizes: panel and ringer button 56dp wide; dots 3dp every 9.5dp; level bar
+11dp wide with round ends (a single dot of that size at the lowest step,
+nothing at zero); stream icon 20dp.
+
+1. **Main slider** (`frameworks_base`, `somethingos/SomethingVolumeSlider.kt`):
+   dot track, level bar, icon underneath, panel colours, chevron instead of
+   the settings icon. The chevron still opens Android's Volume Panel until
+   step 2. Not yet tested on a device.
+2. **Ringer button and expanded card:** a separate round ringer button that
+   cycles modes, and the chevron expanding to the horizontal ringer pill and
+   one slider per stream. Replaces Android's vertical ringer drawer.
+3. **Position** in landscape and at 180° (tablets).
