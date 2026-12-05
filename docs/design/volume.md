@@ -76,7 +76,8 @@ nothing at zero); stream icon 20dp.
 1. **Main slider** (`frameworks_base`, `somethingos/SomethingVolumeSlider.kt`):
    dot track, level bar, icon underneath, panel colours, chevron instead of
    the settings icon. The chevron still opens Android's Volume Panel until
-   step 2. Not yet tested on a device.
+   step 2. Confirmed on the Phone (1). The ringer button still takes the
+   wallpaper accent colour; fixed in step 2.
 2. **Ringer button and expanded card:** a separate round ringer button that
    cycles modes, and the chevron expanding to the horizontal ringer pill and
    one slider per stream. Replaces Android's vertical ringer drawer.
