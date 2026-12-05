@@ -45,7 +45,14 @@ SettingsLib's), so `frameworks/base` isn't forked for it. Steps:
    as well as SettingsLib's. The Glyph interface icon still sits in a black
    circle: it's injected by LineageOS's Glyph app, so it gets fixed when
    our own Glyph app replaces it (see [glyph.md](glyph.md)).
-4. **Main page:** "SETTINGS" title, profile picture, search bar.
+4. **Main page** (written, to be tested): round profile button at the top
+   right (40dp), large "Settings" title in the page-title font, and a
+   filled pill search bar (card colour, no outline, 56dp). The header
+   scrolls away with the list. Layout overrides in `res-somethingos/layout`,
+   code in `SomethingHomepageHeader`. Still to decide: NothingOS shows
+   summaries only on rows with live information (Wi-Fi network, connected
+   device); LineageOS shows one on every row. The search page belongs to
+   the SettingsIntelligence app and isn't restyled yet.
 5. **Controls:** switches without the tick/cross icons, sliders.
 
 ## Special features
@@ -104,8 +111,9 @@ account is involved:
 - a SomethingOS account would need servers and would bring privacy and
   security obligations, for no clear benefit.
 
-When no picture is set, it shows a small SomethingOS logo. Tapping it opens
-the user/profile settings.
+When no picture is set, it shows the owner's initial in the title font,
+as NothingOS does (a SomethingOS logo could replace it once there is one).
+Tapping it opens the Users page.
 
 ## Fonts
 
