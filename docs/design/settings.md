@@ -77,7 +77,15 @@ SettingsLib's), so `frameworks/base` isn't forked for it. Steps:
      used.
    - **Search bar** stays at the top when scrolling; the profile button and
      title scroll away.
-5. **Controls:** switches without the tick/cross icons, sliders.
+5. **Controls** (written, to be tested):
+   - **Switches:** no tick / cross in the thumb (the icon is made
+     transparent so the thumb stays the same size on and off).
+   - **Sliders** (`SliderPreference`, including the volume sliders): 2dp
+     track, 12dp round thumb, no gap or tick marks; thumb and filled track
+     in the text colour, unfilled track `#606060` (dark) / `#C6C6C6`
+     (light).
+   - The volume panel's sliders are SystemUI's: see
+     [volume.md](volume.md).
 
 ## Special features
 
