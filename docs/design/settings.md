@@ -277,6 +277,7 @@ Plan:
    font entry of `theme_customization_overlay_packages` and, when it
    changes, ends SystemUI's process a second later; Android starts it again
    straight away, in the new font. No reboot needed, as in NothingOS.
+   Confirmed on the Phone (1).
 
 **NType (serif): Old Standard TT, `somethingos-serif`.** NType is Nothing's
 own serif, used for titles such as the Glyph app's, "App drawer & Search"
