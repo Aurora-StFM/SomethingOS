@@ -55,7 +55,27 @@ SettingsLib's), so `frameworks/base` isn't forked for it. Steps:
    device with its battery under Connected devices
    (`SomethingHomepageSummaries`); other rows have none and are 52dp tall.
    The search page belongs to the SettingsIntelligence app; our fork gives
-   it the same colours and a flat search field (written, to be tested).
+   it the same colours and a flat search field.
+   - **Order and grouping** as in NothingOS (written, to be tested):
+     1. Network, Connected devices
+     2. Glyph interface, Lock screen, Customisation
+     3. Apps, Notifications, Battery, Storage, Sound, Modes, Display
+     4. Accessibility, Security and privacy, Location, Safety and
+        emergency, Passwords and passkeys, Accounts and backup, Parental
+        controls (plus Google's rows when installed)
+     5. System, Special features, Support, About
+
+     *Lock screen* is a new row (LineageOS's lock screen page, otherwise
+     under Display); *Wallpaper & style* is called *Customisation*.
+     NothingOS's *Intelligence toolkit* has no LineageOS equivalent and is
+     left out. A replacement of `top_level_settings_expressive.xml` in
+     `res-somethingos/xml`; it keeps LineageOS's category keys, which other
+     apps use to place their rows.
+   - **Icons:** outlined, monochrome Material Symbols (Apache 2.0), as
+     `res/drawable/somethingos_ic_homepage_*`. Nothing's own icons can't be
+     used.
+   - **Search bar** stays at the top when scrolling; the profile button and
+     title scroll away.
 5. **Controls:** switches without the tick/cross icons, sliders.
 
 ## Special features
