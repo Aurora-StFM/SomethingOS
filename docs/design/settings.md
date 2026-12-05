@@ -45,7 +45,8 @@ SettingsLib's), so `frameworks/base` isn't forked for it. Steps:
    as well as SettingsLib's. The Glyph interface icon still sits in a black
    circle: it's injected by LineageOS's Glyph app, so it gets fixed when
    our own Glyph app replaces it (see [glyph.md](glyph.md)).
-4. **Main page** (written, to be tested): round profile button at the top
+4. **Main page** (done, confirmed on the Phone (1) 2026-12-05; tablet two-pane
+   layout not tested yet): round profile button at the top
    right (40dp), large "Settings" title in the page-title font, and a
    filled pill search bar (card colour, no outline, 56dp). The header
    scrolls away with the list. Layout overrides in `res-somethingos/layout`,
@@ -56,7 +57,7 @@ SettingsLib's), so `frameworks/base` isn't forked for it. Steps:
    (`SomethingHomepageSummaries`); other rows have none and are 52dp tall.
    The search page belongs to the SettingsIntelligence app; our fork gives
    it the same colours and a flat search field.
-   - **Order and grouping** as in NothingOS (written, to be tested):
+   - **Order and grouping** as in NothingOS:
      1. Network, Connected devices
      2. Glyph interface, Lock screen, Customisation
      3. Apps, Notifications, Battery, Storage, Sound, Modes, Display
