@@ -37,12 +37,14 @@ SettingsLib's), so `frameworks/base` isn't forked for it. Steps:
    - Light: `#F1F1F1` page, `#FBFBFB` cards, `#0E0E0E` titles, `#6F6F6F`
      summaries and section headers; white switch thumbs on a `#5E5E5E`
      (on) or `#C6C6C6` (off) track.
-3. **Lists** (written, to be tested): cards 14dp from the screen edge
+3. **Lists** (done, confirmed on the Phone (1) 2026-12-05): cards 14dp from the screen edge
    (NothingOS 12dp) with 16dp corners, text 28dp in, row titles 17sp
    regular weight; plain monochrome icons instead of coloured circles on
    the main page. `res-somethingos` is the last resource overlay, so it
    can override Settings' own resources (the `homepage_*` icon colours)
-   as well as SettingsLib's.
+   as well as SettingsLib's. The Glyph interface icon still sits in a black
+   circle: it's injected by LineageOS's Glyph app, so it gets fixed when
+   our own Glyph app replaces it (see [glyph.md](glyph.md)).
 4. **Main page:** "SETTINGS" title, profile picture, search bar.
 5. **Controls:** switches without the tick/cross icons, sliders.
 
