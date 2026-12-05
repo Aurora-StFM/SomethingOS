@@ -41,4 +41,13 @@
              path="packages/apps/SettingsIntelligence"
              remote="somethingos"
              revision="somethingos-24.0" />
+
+    <!-- frameworks/base: SystemUI restarts itself when the font changes.
+         Shallow (clone-depth 1): the full history is many gigabytes. -->
+    <remove-project name="LineageOS/android_frameworks_base" />
+    <project name="android_frameworks_base"
+             path="frameworks/base"
+             remote="somethingos"
+             revision="somethingos-24.0"
+             clone-depth="1" />
 </manifest>

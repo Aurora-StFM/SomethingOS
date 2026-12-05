@@ -24,7 +24,7 @@ All three layouts share the same clock and the same widget grid.
     puts the clock left and notifications right.
   - Portrait and phone get a SomethingOS blueprint that keeps the large
     clock above the widgets and notifications.
-  - Needs our `frameworks_base` fork.
+  - Needs our `frameworks_base` fork (in place since the font restart).
 - **Widgets:** see [widgets.md](widgets.md).
 
 ## Clock faces

@@ -16,7 +16,6 @@ import android.graphics.fonts.FontManager;
 import android.graphics.fonts.FontStyle;
 import android.graphics.fonts.FontVariationAxis;
 import android.os.ParcelFileDescriptor;
-import android.os.PowerManager;
 import android.provider.Settings;
 import android.text.FontConfig;
 import android.util.Log;
@@ -216,8 +215,9 @@ final class FontSwitcher {
      * next start.
      *
      * <p>SystemUI can't be restarted this way: it's a persistent process, and
-     * {@code forceStopPackage} leaves persistent processes running. It switches at the next
-     * reboot, which the picker offers ({@link #reboot}).
+     * {@code forceStopPackage} leaves persistent processes running. Our frameworks_base fork
+     * makes SystemUI restart itself when the font overlay setting changes
+     * ({@code SomethingFontRestart}).
      */
     void restartApps() {
         ActivityManager am = mContext.getSystemService(ActivityManager.class);
@@ -234,10 +234,5 @@ final class FontSwitcher {
         } catch (ActivityNotFoundException e) {
             Log.w(TAG, "Couldn't reopen Settings", e);
         }
-    }
-
-    /** Restarts the device, so everything (SystemUI included) uses the new font. */
-    void reboot() {
-        mContext.getSystemService(PowerManager.class).reboot(null);
     }
 }

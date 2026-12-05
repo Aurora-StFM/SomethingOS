@@ -96,6 +96,11 @@ So:
   - `android_packages_apps_SettingsIntelligence` (the Settings search page):
     NothingOS colours and a flat search field, as overrides in
     `res-somethingos/` (added to `resource_dirs` in `Android.bp`).
+  - `android_frameworks_base` (SystemUI and the framework; also the base for
+    the lock screen work): SystemUI restarts itself when the font changes
+    (`packages/SystemUI/src/com/android/systemui/somethingos/SomethingFontRestart.java`,
+    started from `theme/ThemeOverlayController.java`). Cloned with
+    `clone-depth="1"`, as the full history is huge.
 
     New code goes in the `somethingos` package, new resources are named
     `somethingos_*`, new strings go in `res/values/somethingos_strings.xml`
@@ -214,7 +219,7 @@ So:
   skips persistent processes (`evenPersistent` is false), so force-stopping
   `com.android.systemui` silently does nothing. Changes SystemUI only loads at
   start-up (like fonts) need a reboot, or a SystemUI change that restarts
-  itself.
+  itself (what our `frameworks_base` fork does for fonts).
 - **Only resource files in resource folders.** `aapt2` treats every file in a
   `res*/` directory as a resource; a `README.md` there fails the build with
   "invalid configuration". Put notes in `Android.bp` comments instead.

@@ -268,14 +268,15 @@ Plan:
      theme. Width: the screen minus 24dp each side, at most 440dp on
      tablets.
 4. **Applying:** running apps keep their old fonts until they restart.
-   After Apply, the dialog asks to **restart**: SystemUI (status bar, Quick
-   Settings, lock screen) is a persistent process, and Android won't let
-   another app restart it (`forceStopPackage` skips persistent processes),
-   so it only switches after a reboot. **Later** restarts Settings and the
-   launcher and reopens *Font and display size*; everything else switches
-   at the next reboot. Once we fork `frameworks_base` (planned for the lock
-   screen), SystemUI can restart itself when the font changes, as in
-   NothingOS, and the prompt can go.
+   Apply restarts Settings and the launcher, reopens *Font and display
+   size* and closes the dialog; other apps switch when they next start.
+   SystemUI (status bar, Quick Settings, lock screen) is a persistent
+   process, and Android won't let another app restart it
+   (`forceStopPackage` skips persistent processes). So our `frameworks_base`
+   fork makes SystemUI restart itself: `SomethingFontRestart` watches the
+   font entry of `theme_customization_overlay_packages` and, when it
+   changes, ends SystemUI's process a second later; Android starts it again
+   straight away, in the new font. No reboot needed, as in NothingOS.
 
 **NType (serif): Old Standard TT, `somethingos-serif`.** NType is Nothing's
 own serif, used for titles such as the Glyph app's, "App drawer & Search"

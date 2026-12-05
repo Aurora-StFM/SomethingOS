@@ -16,7 +16,6 @@ import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
-import android.window.OnBackInvokedDispatcher;
 import android.widget.Toast;
 
 import org.somethingos.fontpicker.FontSwitcher.SystemFont;
@@ -28,9 +27,9 @@ import java.util.concurrent.Executors;
  * The Default font dialog: a Roboto and a Geist option, with Cancel and Apply, shown over
  * Settings > Display > Font and display size.
  *
- * <p>Tapping an option only selects it. Apply installs the font, then the dialog offers a
- * restart: SystemUI (status bar, Quick Settings, lock screen) only switches after one, as no
- * other app may restart it. Later restarts just Settings and the launcher.
+ * <p>Tapping an option only selects it. Apply installs the font, restarts Settings and the
+ * launcher so they use it, and closes. SystemUI (status bar, Quick Settings, lock screen)
+ * restarts itself when it sees the font change (our frameworks_base fork).
  */
 public class FontPickerActivity extends Activity {
 
@@ -49,18 +48,8 @@ public class FontPickerActivity extends Activity {
 
     private View mRobotoOption;
     private View mGeistOption;
-    private View mOptions;
-    private View mRestartMessage;
     private TextView mCancelButton;
     private TextView mApplyButton;
-
-    /** True once the font is applied and the dialog is asking whether to restart. */
-    private boolean mAskingToRestart;
-    /** True while the font is being applied. */
-    private boolean mApplying;
-
-    /** Saved across a rebuild of this activity. */
-    private static final String STATE_ASK_TO_RESTART = "ask_to_restart";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -71,35 +60,13 @@ public class FontPickerActivity extends Activity {
         mSwitcher = new FontSwitcher(this);
         mRobotoOption = findViewById(R.id.option_roboto);
         mGeistOption = findViewById(R.id.option_geist);
-        mOptions = findViewById(R.id.options);
-        mRestartMessage = findViewById(R.id.restart_message);
         mCancelButton = findViewById(R.id.cancel);
         mApplyButton = findViewById(R.id.apply);
 
         mRobotoOption.setOnClickListener(v -> select(SystemFont.ROBOTO));
         mGeistOption.setOnClickListener(v -> select(SystemFont.GEIST));
-        mCancelButton.setOnClickListener(v -> {
-            if (mAskingToRestart) {
-                restartAppsAndClose();
-            } else {
-                finish();
-            }
-        });
-        mApplyButton.setOnClickListener(v -> {
-            if (mAskingToRestart) {
-                mSwitcher.reboot();
-            } else {
-                apply();
-            }
-        });
-
-        // Rebuilt after Apply (the Roboto overlay changes resources): keep asking. A rebuild
-        // while applying also means it worked, as the overlay is switched last.
-        if (savedInstanceState != null
-                && savedInstanceState.getBoolean(STATE_ASK_TO_RESTART, false)) {
-            askToRestart();
-            return;
-        }
+        mCancelButton.setOnClickListener(v -> finish());
+        mApplyButton.setOnClickListener(v -> apply());
 
         // Show the font in use; asking the font service is quick but not instant.
         setControlsEnabled(false);
@@ -111,12 +78,6 @@ public class FontPickerActivity extends Activity {
                 select(current);
             });
         });
-    }
-
-    @Override
-    protected void onSaveInstanceState(Bundle outState) {
-        super.onSaveInstanceState(outState);
-        outState.putBoolean(STATE_ASK_TO_RESTART, mAskingToRestart || mApplying);
     }
 
     @Override
@@ -146,8 +107,9 @@ public class FontPickerActivity extends Activity {
 
     private void apply() {
         SystemFont font = mSelected;
-        mApplying = true;
         setControlsEnabled(false);
+        // Tapping outside mid-apply would leave Settings in the old font.
+        setFinishOnTouchOutside(false);
         mExecutor.execute(() -> {
             int result;
             try {
@@ -157,14 +119,11 @@ public class FontPickerActivity extends Activity {
                 result = FontManager.RESULT_ERROR_FAILED_UPDATE_CONFIG;
             }
             if (result == FontManager.RESULT_SUCCESS) {
-                mMainHandler.post(() -> {
-                    mApplying = false;
-                    askToRestart();
-                });
+                mMainHandler.post(this::restartAppsAndClose);
             } else {
                 final int error = result;
                 mMainHandler.post(() -> {
-                    mApplying = false;
+                    setFinishOnTouchOutside(true);
                     Toast.makeText(this, getString(R.string.error, error), Toast.LENGTH_LONG)
                             .show();
                     setControlsEnabled(true);
@@ -173,23 +132,6 @@ public class FontPickerActivity extends Activity {
             }
         });
     }
-
-    /** Swaps the options for the restart question, with Later / Restart. */
-    private void askToRestart() {
-        mAskingToRestart = true;
-        // Tapping outside would skip both choices, leaving Settings in the old font.
-        setFinishOnTouchOutside(false);
-        mOptions.setVisibility(View.GONE);
-        mRestartMessage.setVisibility(View.VISIBLE);
-        mCancelButton.setText(R.string.later);
-        mApplyButton.setText(R.string.restart);
-        mCancelButton.setEnabled(true);
-        setApplyEnabled(true);
-        // Back now means "later", not "forget it".
-        getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
-                OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::restartAppsAndClose);
-    }
-
 
     /** Restarts Settings and the launcher in the new font and closes this dialog for good. */
     private void restartAppsAndClose() {
