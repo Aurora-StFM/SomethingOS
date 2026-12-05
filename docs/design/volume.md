@@ -39,7 +39,20 @@ Based on NothingOS 5.
   ringer mode button, a main slider and an expand action showing all
   streams, so the structure matches; the dot-track sliders and pill shapes
   are new styling.
-- Positioning is a SystemUI change: place the dialog on the rocker's edge
-  for the current orientation, ignoring 180° rotation. The rocker's
-  position is a per-device value (in `products/`), since it differs
-  between devices.
+- Positioning: LineageOS already has a **Volume panel on left** setting
+  (`LineageSettings.Secure.VOLUME_PANEL_ON_LEFT`), with a per-device
+  default (`def_volume_panel_on_left`, overlaid on
+  `LineageSettingsProvider`). The Phone (1) device tree already sets it to
+  true, as its rocker is on the left. Still to do: keep the panel on the
+  rocker's edge in landscape and when turned 180° (mainly for tablets).
+- In Android 17 the volume dialog is the redesigned one
+  (`packages/SystemUI/src/com/android/systemui/volume/dialog/`); the old
+  `VolumeDialogImpl` is gone.
+  - Layout: `res/layout/volume_dialog.xml` (ringer drawer on top, main
+    slider, settings button at the bottom).
+  - The slider is Jetpack Compose (`sliders/ui/VolumeDialogSliderViewBinder.kt`),
+    so the dot track is a custom Compose track, not a drawable.
+  - The ringer drawer is a `MotionLayout`
+    (`ringer/ui/binder/VolumeDialogRingerViewBinder.kt`).
+  - Android has no expanded state like NothingOS's: its settings button
+    opens the separate Volume Panel sheet. The expanded card is new work.
