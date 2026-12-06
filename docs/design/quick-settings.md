@@ -265,8 +265,7 @@ Built in `frameworks_base` (`packages/SystemUI/src/com/android/systemui/somethin
    closes it. Tap adds at the end; hold and drag fades the picker and drops
    the piece where the finger lets go (a placeholder shows the spot). While
    anything is dragged, faint lines and a rounded frame show the cells.
-   Not yet: the grid scrolling by itself when a dragged piece is held near
-   the top or bottom edge (NothingOS does this).
+   Holding a dragged piece near the top or bottom edge scrolls the grid.
 4. **Cleanup** (done): the edit-grid slider block is gone;
    `EditTileListState` and `TileGridCell` match LineageOS again.
 
