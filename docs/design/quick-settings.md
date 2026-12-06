@@ -179,3 +179,22 @@ have a 56dp icon circle.
    until measured), so the panels look full screen like NothingOS while
    Android's animation and gestures are unchanged. Not yet tested. Combined
    (single shade) still has Android's background.
+6. **Sideways swipe between panels** (`NotificationsShadeOverlayActionsViewModel`,
+   `QuickSettingsShadeOverlayActionsViewModel`): `Swipe.Start` on
+   notifications opens Quick Settings, `Swipe.End` on Quick Settings goes
+   back (not while editing). Not yet tested. The animation is Android's
+   overlay-to-overlay transition, which may not slide sideways yet.
+7. **Edit mode** (to do). NothingOS edits Quick Settings in place:
+   - The panel keeps its normal layout (media card, wide tiles, sliders,
+     small tiles), dimmed slightly; each tile gets a small round badge to
+     remove it. Tiles are dragged to rearrange.
+   - Top bar: a round **+** button and a reset button on the left, a
+     **Save** pill on the right (in place of the header row).
+   - **+** opens a sheet from the bottom, "Tap or hold and drag to add,
+     rearrange tiles", with the available tiles in a four-column grid of
+     round icons with labels underneath; it can be dragged up to full
+     height.
+   Android's edit mode is a separate "Edit tiles" page (current tiles in a
+   box, then available tiles grouped under Connectivity, Utilities…).
+   Build on Android's edit-mode view model (`EditModeViewModel`, the
+   drag-and-drop state in `qs/panels/ui/compose/`) and replace its layout.
