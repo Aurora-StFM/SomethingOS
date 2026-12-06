@@ -105,3 +105,24 @@ bottom. Android already shows these at a fixed width on large screens, so
 they only need restyling. In landscape, anchor them over the Quick Settings
 side rather than the centre of the screen, so they don't straddle both
 panels.
+
+## Progress
+
+Order agreed: tiles, sliders and media card first (Compose, shared with the
+scene container), then a test build with the scene container on, then the
+header, background and Separate mode on whichever shade we keep.
+
+Measured from NothingOS (Phone (4a) Pro, dark): page `#000000`, tiles
+`#1B1B1B`, on `#FFFFFF` with `#111111` icons, off icons `#D0D0D0`, inactive
+icon circle on wide tiles `#303030`, unavailable `#070707` with `#707070`
+icons, media card `#2F302F`. Tiles 72dp tall with 22dp gaps; wide tiles
+have a 56dp icon circle.
+
+1. **Tiles** (`frameworks_base`, `somethingos/SomethingTileColors.kt`,
+   hooked into `qs/panels/ui/compose/infinitegrid/Tile.kt` and
+   `CommonTile.kt`; sizes in `shade_dimens.xml` and `dimens.xml`): round in
+   every state, solid colours, wide tiles keep a dark pill with a round icon
+   background. Not yet tested on a device. Light colours are guesses.
+2. Tall brightness and media volume slider tiles; remove the brightness bar.
+3. Media card, Bluetooth device card, ringer and Modes tiles.
+4. Header row (edit, active apps, settings, power) at the top.
