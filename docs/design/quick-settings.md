@@ -130,7 +130,11 @@ have a 56dp icon circle.
    that start a row (or at the end if there are none). The grid can't span
    rows, so the four tiles and the sliders form one block four columns
    wide. The brightness bar is gone from Quick Settings (still in Quick
-   Quick Settings). Not yet tested on a device. Open: NothingOS's way of
-   switching auto brightness (Android had a button next to the bar).
+   Quick Settings). Confirmed on the Phone (1). Tapping the sun icon
+   switches auto brightness; an "A" beside it shows auto is on.
+   - While dragging brightness, NothingOS fades the whole shade except the
+     slider. Android's brightness mirror does the same for its own bar but
+     hides our slider and blocks touches, so it's off for now; do the fade
+     with the header and background step.
 3. Media card, Bluetooth device card, ringer and Modes tiles.
 4. Header row (edit, active apps, settings, power) at the top.
