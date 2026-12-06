@@ -243,12 +243,15 @@ Built in `frameworks_base` (`packages/SystemUI/src/com/android/systemui/somethin
    pieces out; `InfiniteGridLayout` uses it when the sliders are provided
    (Separate mode). Cards: `Tile(cardHeight = …)` with
    `SomethingCardTileContent` (icon top, labels bottom, 28dp corners).
-3. **Edit mode** (to do): same grid and live tiles, **−** and resize
-   badges, our own drag and drop (long press, move, others make room),
-   sliders draggable and removable, the add sheet; reset also clears
-   `somethingos_qs_layout`.
-4. **Cleanup** (to do): remove the edit-grid slider block
-   (`SomethingSliderCell`, `withSliders` in `EditTileListState`).
+3. **Edit mode** (done, not yet tested): `SomethingFreeFormEditGrid` in
+   `qs/panels/ui/compose/infinitegrid/EditTile.kt`: same grid, live tiles
+   (`SomethingStaticTile` in `Tile.kt`, live tiles provided by the
+   Separate panel as `LocalSomethingLiveTiles`), **−** and resize badges,
+   long-press drag for every piece, removed sliders (index -2) back from
+   the add sheet, reset clears `somethingos_qs_layout`. Not yet: dragging
+   a tile out of the add sheet into the grid (tap adds it at the end).
+4. **Cleanup** (done): the edit-grid slider block is gone;
+   `EditTileListState` and `TileGridCell` match LineageOS again.
 
 Test without edit mode: `adb shell settings put secure somethingos_qs_layout
 '{"cards":["internet"],"volume":-1,"brightness":-1}'` shows the Internet
