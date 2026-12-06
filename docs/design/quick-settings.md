@@ -48,6 +48,23 @@ as on NothingOS phones.
 
 ## How to build it
 
+### What LineageOS 24.0 runs today
+
+Checked on the Phone (1) with
+`adb shell dumpsys activity service com.android.systemui | grep -i scene`:
+`SceneContainerFlag enabled:false`, and `dual_shade` is disabled (it depends
+on `scene_container`). So SystemUI runs the **legacy shade**
+(`shade/NotificationPanelViewController.java`, header in
+`shade/ShadeHeaderController.kt`) with the **Compose Quick Settings**
+(`qs/composefragment/QSFragmentCompose.kt`; the old view-based QS is gone).
+
+- Tiles, the brightness slider and the media card are Compose code in
+  `qs/panels/` and friends, **shared** with the scene container. Restyling
+  them carries over if we turn the scene container on later.
+- The shade background and header are **specific to the legacy shade**; the
+  scene container has its own (Compose) header. Work there would need
+  redoing after a switch.
+
 ### Separate / combined: Android's dual shade
 
 LineageOS 24.0's SystemUI already has a **dual shade** mode
