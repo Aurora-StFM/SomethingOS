@@ -85,6 +85,7 @@ nothing at zero); stream icon 20dp.
    beside the main one (the background stretches into a 20dp-radius card),
    turning the ringer into a mute / vibrate / ring pill and the chevron
    into **See more** (opens Android's volume panel). Replaces Android's
-   vertical ringer drawer. Not yet tested on a device. Still to do: the
+   vertical ringer drawer. Confirmed on the Phone (1). Expanding eases
+   out over 250ms, uncovering the extra sliders as the edge moves. Still to do: the
    Live Caption button below the card when expanded.
 3. **Position** in landscape and at 180° (tablets).
