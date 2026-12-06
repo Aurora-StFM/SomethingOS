@@ -140,7 +140,9 @@ offered (`config_useDualShadeSetting`).
   other paired devices (Sony WH-1000XM4, a speaker, a car), so it seems to
   pick Nothing's own accessories. SomethingOS can't do that; planned: saved
   devices that have a picture in their Bluetooth metadata (Fast Pair).
-- **Ringer tile:** new tile (LineageOS 24.0 has none). 2×1: a pill with
+- **Ringer tile** (built, not yet tested: `SomethingRingerTile` with spec
+  `ringer`, wide face `SomethingRingerSelector`; the "… mode On" text under
+  the header isn't done yet): new tile (LineageOS 24.0 has none). 2×1: a pill with
   three positions, left to right silent, vibrate, ring; the current one is
   a white circle with its icon, the others dots. Tapping a dot or dragging
   the circle slides it there. 1×1: one circle; a tap cycles ring → silent →
