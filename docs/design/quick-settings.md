@@ -185,13 +185,18 @@ have a 56dp icon circle.
    back (not while editing). Confirmed working. These swipes use their own
    transition (`somethingos/SomethingShadeTransitions.kt`, registered in
    `scene/ui/composable/SceneContainerTransitions.kt`): the panels slide
-   sideways with the finger. The swipe-down split between notifications
+   sideways with the finger. They must use `ReplaceByOverlay`: `ShowOverlay` with
+   `hideCurrentOverlays` runs a closing and an opening animation instead of
+   one overlay-to-overlay transition, so the slide never ran. The swipe-down split between notifications
    and Quick Settings is at the centre of the screen
    (`config_invocationGestureSplitRatio` 0.5, Android's is 0.75).
 7. **Edit mode** (first step done, not yet tested:
    `SomethingEditTileGrid` in `qs/panels/ui/compose/infinitegrid/EditTile.kt`,
    used from `InfiniteGridLayout.kt`; remove badges on, no frame, our tile
    colours, add / reset / Save bar, add sheet from the bottom. Still to do:
+   the tall sliders need Android's edit grid (`EditTileListState`, a
+   `LazyVerticalGrid` whose drag and drop works on cell indices and spans
+   columns only) to keep two columns by two rows free for them;
    show the tall sliders and the live tile look in edit mode, and let the
    sheet be dragged to full height). NothingOS edits Quick Settings in place:
    - The panel keeps its normal layout (media card, wide tiles, sliders,
