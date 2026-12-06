@@ -182,8 +182,12 @@ have a 56dp icon circle.
 6. **Sideways swipe between panels** (`NotificationsShadeOverlayActionsViewModel`,
    `QuickSettingsShadeOverlayActionsViewModel`): `Swipe.Start` on
    notifications opens Quick Settings, `Swipe.End` on Quick Settings goes
-   back (not while editing). Not yet tested. The animation is Android's
-   overlay-to-overlay transition, which may not slide sideways yet.
+   back (not while editing). Confirmed working. These swipes use their own
+   transition (`somethingos/SomethingShadeTransitions.kt`, registered in
+   `scene/ui/composable/SceneContainerTransitions.kt`): the panels slide
+   sideways with the finger. The swipe-down split between notifications
+   and Quick Settings is at the centre of the screen
+   (`config_invocationGestureSplitRatio` 0.5, Android's is 0.75).
 7. **Edit mode** (first step done, not yet tested:
    `SomethingEditTileGrid` in `qs/panels/ui/compose/infinitegrid/EditTile.kt`,
    used from `InfiniteGridLayout.kt`; remove badges on, no frame, our tile
