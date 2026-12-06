@@ -250,9 +250,12 @@ Built in `frameworks_base` (`packages/SystemUI/src/com/android/systemui/somethin
    Separate panel as `LocalSomethingLiveTiles`), **−** and resize badges,
    long-press drag for every piece, removed sliders (index -2) back from
    the add sheet, reset clears `somethingos_qs_layout`. The add sheet is a
-   NothingOS-style picker (`SomethingTilePicker`: flat grid of round icons
-   with names, removed sliders first; handle drags it taller). Not yet:
-   dragging a tile out of the picker into the grid (tap adds it at the end).
+   NothingOS-style picker (`SomethingTilePicker`): a black sheet over the
+   whole panel, a flat grid of round icons with names (app icon as a badge
+   on tiles from apps), removed sliders first; dragging the handle down
+   closes it. Tap adds at the end; hold and drag fades the picker and drops
+   the piece where the finger lets go (a placeholder shows the spot). While
+   anything is dragged, faint lines and a rounded frame show the cells.
 4. **Cleanup** (done): the edit-grid slider block is gone;
    `EditTileListState` and `TileGridCell` match LineageOS again.
 
