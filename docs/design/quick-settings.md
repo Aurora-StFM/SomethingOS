@@ -134,8 +134,19 @@ offered (`config_useDualShadeSetting`).
   Device pages show the device's picture top left, its name (scrolling
   sideways when too long) and "53% battery" or "Saved" underneath; the
   status page shows the Bluetooth icon in a white circle and "On". Tapping
-  any page opens the Bluetooth panel. Open question: which paired devices
-  get a page (the recording showed one, though the panel listed two).
+  any page opens the Bluetooth panel; holding a device page opens that
+  device's details, holding the status page opens Connected devices.
+  NothingOS only gave a "Saved" page to the Nothing Ear (a), not to the
+  other paired devices (Sony WH-1000XM4, a speaker, a car), so it seems to
+  pick Nothing's own accessories. SomethingOS can't do that; planned: saved
+  devices that have a picture in their Bluetooth metadata (Fast Pair).
+- **Ringer tile:** new tile (LineageOS 24.0 has none). 2×1: a pill with
+  three positions, left to right silent, vibrate, ring; the current one is
+  a white circle with its icon, the others dots. Tapping a dot or dragging
+  the circle slides it there. 1×1: one circle; a tap cycles ring → silent →
+  vibrate → ring, white for ring and dark for the other two. Each change
+  briefly shows "Ring mode On" / "Vibrate mode On" / "Mute mode On" under
+  the header. Holding either size opens Sound and vibration settings.
 - **Volume and brightness sliders:** brightness already exists in Quick
   Settings; both need the tall vertical style, and volume needs adding.
 - **Media card:** Android's media player, restyled.
