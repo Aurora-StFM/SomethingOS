@@ -19,7 +19,24 @@ Behaviour per orientation:
 - **Landscape:** both panels open together, side by side, regardless of the
   setting. Notifications on the left, Quick Settings on the right.
 
-## Layout (Quick Settings panel)
+In NothingOS the choice is in **Settings → Notifications → Notifications
+and Quick Settings** (summary shows the current style): two illustrations
+of the shade above two radio buttons, **Separate** ("Swipe down from the top
+right to open Quick Settings. Swipe down from the top left to open
+notifications.") and **Combined (classic)** ("Swipe down from the top of
+your screen to access the classic panel that combines notifications and
+Quick Settings."), then a "Looking for other settings?" card linking to
+Quick Settings.
+
+The two styles have **different Quick Settings layouts**:
+
+- **Separate:** the layout below (tall volume and brightness sliders).
+- **Combined (classic):** notifications open with a compact row of large
+  tiles and the device card above them; expanding shows round small tiles,
+  a **horizontal brightness bar** and a large media card, with the active
+  apps pill, settings and power at the bottom. No tall sliders.
+
+## Layout (Quick Settings panel, Separate)
 
 From top to bottom:
 
@@ -66,6 +83,19 @@ on `scene_container`). So SystemUI runs the **legacy shade**
   redoing after a switch.
 
 ### Separate / combined: Android's dual shade
+
+Separate needs the scene container. Both flags are read-only (set at build
+time). LineageOS sets its own flag values for the `cp2a` release in
+`vendor/lineage/release/` (an `aconfig_value_set` added to `cp2a`); the
+build finds any `vendor/*/release/release_config_map.textproto`, so
+SomethingOS can contribute its own values the same way. First test: turn
+on `com.android.systemui.scene_container` and `dual_shade` in a local build
+and check SystemUI still works; then `settings put secure dual_shade 1`
+switches to Separate.
+
+Note: in the scene container, Quick Settings isn't `QSFragmentCompose`
+(the single shade uses the Quick Settings scene, Separate uses
+`QuickSettingsShadeOverlay`), so the tall sliders' provider moves there.
 
 LineageOS 24.0's SystemUI already has a **dual shade** mode
 (`ShadeMode.Dual`): notifications and Quick Settings as independent panels,
