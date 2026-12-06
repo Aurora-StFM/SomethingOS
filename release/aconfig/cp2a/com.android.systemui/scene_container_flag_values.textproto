@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 The SomethingOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+# SystemUI's scene container ("Flexiglass"); needed for the dual shade.
+flag_value {
+  package: "com.android.systemui"
+  name: "scene_container"
+  state: ENABLED
+  permission: READ_ONLY
+}

@@ -88,10 +88,11 @@ Separate needs the scene container. Both flags are read-only (set at build
 time). LineageOS sets its own flag values for the `cp2a` release in
 `vendor/lineage/release/` (an `aconfig_value_set` added to `cp2a`); the
 build finds any `vendor/*/release/release_config_map.textproto`, so
-SomethingOS can contribute its own values the same way. First test: turn
-on `com.android.systemui.scene_container` and `dual_shade` in a local build
-and check SystemUI still works; then `settings put secure dual_shade 1`
-switches to Separate.
+SomethingOS can contribute its own values the same way. Tested on the Phone (1)
+with both flags on: SystemUI works, and Android 17's own **Notifications &
+Quick Settings** page appears under Notifications (Panels: Separate /
+Combined (classic)), so the setting needs restyling, not building. Both
+flags are now on in `release/aconfig/cp2a/com.android.systemui/`.
 
 Note: in the scene container, Quick Settings isn't `QSFragmentCompose`
 (the single shade uses the Quick Settings scene, Separate uses

@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 The SomethingOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+# Adds SomethingOS's aconfig values to the cp2a release (LineageOS defines
+# cp2a and what it inherits; this only contributes to it).
+name: "cp2a"
+aconfig_value_sets: "aconfig_value_set-somethingos-cp2a"

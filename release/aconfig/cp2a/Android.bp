@@ -1,0 +1,10 @@
+// SPDX-FileCopyrightText: 2026 The SomethingOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+// SomethingOS aconfig flag values for cp2a, one folder per flag package.
+aconfig_value_set {
+    name: "aconfig_value_set-somethingos-cp2a",
+    srcs: [
+        "*/Android.bp",
+    ],
+}

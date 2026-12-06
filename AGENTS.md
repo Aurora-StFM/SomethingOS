@@ -34,6 +34,7 @@ config/version.mk          ro.somethingos.version and build type
 products/somethingos_<codename>.mk   one per device
 manifests/somethingos.xml  local manifest: SomethingOS repos and forks (all devices)
 manifests/<codename>.xml   local manifest: one device's device/kernel/vendor trees
+release/                   build-time flag values (aconfig) added to the cp2a release
 rro/                       runtime resource overlays
 apps/<App>/                SomethingOS system apps (e.g. apps/FontPicker)
 fonts/<Font>/              one folder per font: files, OFL.txt, Android.bp
@@ -191,6 +192,21 @@ So:
 - Commit messages: short imperative subject; body explains *why*.
 - Push to `somethingos-24.0`. Don't rewrite published history without the
   maintainer's explicit go-ahead.
+
+## Build-time flags
+
+Many Android features are aconfig flags fixed at build time (read-only).
+SomethingOS sets its own values in `release/`: `release_config_map.textproto`
+contributes the `aconfig_value_set-somethingos-cp2a` value set to the `cp2a`
+release, and `release/aconfig/cp2a/<package>/<flag>_flag_values.textproto`
+holds one value per file. The build finds the map because it matches
+`vendor/*/release/release_config_map.textproto` and applies it after
+LineageOS's (`vendor/lineage/release/`). Check a flag on the device with
+`adb shell dumpsys activity service com.android.systemui | grep -i <flag>`
+(SystemUI flags) or `adb root && adb shell aflags list` (framework flags).
+
+Current values: `com.android.systemui.scene_container` and `dual_shade` on
+(Separate / Combined shade, see `docs/design/quick-settings.md`).
 
 ## Pitfalls already hit
 

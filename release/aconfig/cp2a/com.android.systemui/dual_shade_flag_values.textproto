@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 The SomethingOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+# Dual shade: NothingOS's Separate notifications / Quick Settings panels, offered in Settings > Notifications > Notifications & Quick Settings.
+flag_value {
+  package: "com.android.systemui"
+  name: "dual_shade"
+  state: ENABLED
+  permission: READ_ONLY
+}

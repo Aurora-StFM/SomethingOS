@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 The SomethingOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+# SomethingOS flag values for the cp2a release. The build finds this file
+# because it matches vendor/*/release/release_config_map.textproto
+# (build/make/core/release_config.mk), and adds it after LineageOS's own
+# (vendor/lineage/release/), so our values win.
+
+default_containers: "product"
+default_containers: "system"
+default_containers: "system_ext"
+default_containers: "vendor"
+
+release_config {
+    name: "cp2a"
+    flag_value_files: "release_configs/cp2a.textproto"
+}
