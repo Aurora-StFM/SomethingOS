@@ -84,7 +84,8 @@ nothing at zero); stream icon 20dp.
    the chevron expands the dialog, adding alarm, ring and call sliders
    beside the main one (the background stretches into a 20dp-radius card),
    turning the ringer into a mute / vibrate / ring pill and the chevron
-   into **See more** (opens Android's volume panel). Replaces Android's
+   into **See more** (opens Sound and vibration). The selection circle in
+   the ringer pill slides between modes (200ms, ease in and out). Replaces Android's
    vertical ringer drawer. Confirmed on the Phone (1). Expanding eases
    out over 250ms, uncovering the extra sliders as the edge moves. Still to do: the
    Live Caption button below the card when expanded.
