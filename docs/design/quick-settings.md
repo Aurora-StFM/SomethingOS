@@ -94,9 +94,12 @@ Quick Settings** page appears under Notifications (Panels: Separate /
 Combined (classic)), so the setting needs restyling, not building. Both
 flags are now on in `release/aconfig/cp2a/com.android.systemui/`.
 
-Note: in the scene container, Quick Settings isn't `QSFragmentCompose`
-(the single shade uses the Quick Settings scene, Separate uses
-`QuickSettingsShadeOverlay`), so the tall sliders' provider moves there.
+In the scene container, Quick Settings isn't `QSFragmentCompose`: the
+single shade (Combined) uses the Quick Settings scene, Separate uses
+`compose/features/.../qs/ui/composable/QuickSettingsShadeOverlay.kt`. The
+tall sliders are provided there (Separate only); Combined keeps the
+horizontal brightness bar, like NothingOS's classic style. The provider in
+`QSFragmentCompose` only matters if the scene container is turned off.
 
 LineageOS 24.0's SystemUI already has a **dual shade** mode
 (`ShadeMode.Dual`): notifications and Quick Settings as independent panels,
