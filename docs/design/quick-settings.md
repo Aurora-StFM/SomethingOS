@@ -237,19 +237,22 @@ Built in `frameworks_base` (`packages/SystemUI/src/com/android/systemui/somethin
    default slider position), `SomethingQsLayoutRepository.kt` (secure
    setting `somethingos_qs_layout`, JSON: `cards` = tile specs shown as
    2x2, `volume` / `brightness` = index in the tile list the slider goes
-   before, -1 = default). Android keeps saving the tile order and which
+   before, -1 = default, -2 = removed; `brightnessFirst` = order when both
+   share an index). Android keeps saving the tile order and which
    tiles are wide; a card is a wide tile listed in `cards`.
 2. **Live grid** (done, not yet tested): `SomethingQsGrid.kt` lays the
    pieces out; `InfiniteGridLayout` uses it when the sliders are provided
    (Separate mode). Cards: `Tile(cardHeight = …)` with
    `SomethingCardTileContent` (icon top, labels bottom, 28dp corners).
-3. **Edit mode** (done, not yet tested): `SomethingFreeFormEditGrid` in
+3. **Edit mode** (done, confirmed on the Phone (1)): `SomethingFreeFormEditGrid` in
    `qs/panels/ui/compose/infinitegrid/EditTile.kt`: same grid, live tiles
    (`SomethingStaticTile` in `Tile.kt`, live tiles provided by the
    Separate panel as `LocalSomethingLiveTiles`), **−** and resize badges,
    long-press drag for every piece, removed sliders (index -2) back from
-   the add sheet, reset clears `somethingos_qs_layout`. Not yet: dragging
-   a tile out of the add sheet into the grid (tap adds it at the end).
+   the add sheet, reset clears `somethingos_qs_layout`. The add sheet is a
+   NothingOS-style picker (`SomethingTilePicker`: flat grid of round icons
+   with names, removed sliders first; handle drags it taller). Not yet:
+   dragging a tile out of the picker into the grid (tap adds it at the end).
 4. **Cleanup** (done): the edit-grid slider block is gone;
    `EditTileListState` and `TileGridCell` match LineageOS again.
 
