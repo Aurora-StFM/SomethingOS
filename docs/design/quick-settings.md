@@ -184,7 +184,12 @@ have a 56dp icon circle.
    notifications opens Quick Settings, `Swipe.End` on Quick Settings goes
    back (not while editing). Not yet tested. The animation is Android's
    overlay-to-overlay transition, which may not slide sideways yet.
-7. **Edit mode** (to do). NothingOS edits Quick Settings in place:
+7. **Edit mode** (first step done, not yet tested:
+   `SomethingEditTileGrid` in `qs/panels/ui/compose/infinitegrid/EditTile.kt`,
+   used from `InfiniteGridLayout.kt`; remove badges on, no frame, our tile
+   colours, add / reset / Save bar, add sheet from the bottom. Still to do:
+   show the tall sliders and the live tile look in edit mode, and let the
+   sheet be dragged to full height). NothingOS edits Quick Settings in place:
    - The panel keeps its normal layout (media card, wide tiles, sliders,
      small tiles), dimmed slightly; each tile gets a small round badge to
      remove it. Tiles are dragged to rearrange.
