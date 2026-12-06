@@ -172,3 +172,10 @@ have a 56dp icon circle.
      with the header and background step.
 3. Media card, Bluetooth device card, ringer and Modes tiles.
 4. Header row (edit, active apps, settings, power) at the top.
+5. **Full-screen Separate panels** (`compose/features/.../shade/ui/composable/OverlayShade.kt`):
+   Android draws each Separate panel as a card over a translucent, blurred
+   scrim. The scrim and the panel now share one solid colour
+   (`somethingos_shade_background`: black in dark mode, `#F1F1F1` in light
+   until measured), so the panels look full screen like NothingOS while
+   Android's animation and gestures are unchanged. Not yet tested. Combined
+   (single shade) still has Android's background.
