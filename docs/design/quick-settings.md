@@ -194,9 +194,10 @@ have a 56dp icon circle.
    `SomethingEditTileGrid` in `qs/panels/ui/compose/infinitegrid/EditTile.kt`,
    used from `InfiniteGridLayout.kt`; remove badges on, no frame, our tile
    colours, add / reset / Save bar, add sheet from the bottom. Still to do:
-   the tall sliders need Android's edit grid (`EditTileListState`, a
-   `LazyVerticalGrid` whose drag and drop works on cell indices and spans
-   columns only) to keep two columns by two rows free for them;
+   (sliders now done, not yet tested: `SomethingSliderCell` and
+   `somethingToGridCellsWithSliders` in `qs/panels/ui/model/TileGridCell.kt`
+   lay out the edit grid with the same block rule as Quick Settings; the
+   top slider cell draws the whole two-row slider);
    show the tall sliders and the live tile look in edit mode, and let the
    sheet be dragged to full height). NothingOS edits Quick Settings in place:
    - The panel keeps its normal layout (media card, wide tiles, sliders,
