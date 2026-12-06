@@ -213,3 +213,44 @@ have a 56dp icon circle.
    box, then available tiles grouped under Connectivity, Utilities…).
    Build on Android's edit-mode view model (`EditModeViewModel`, the
    drag-and-drop state in `qs/panels/ui/compose/`) and replace its layout.
+
+## Free-form grid (NothingOS model)
+
+NothingOS's Quick Settings (Separate mode) is a grid of **pieces in a fixed
+order**, each placed in the first free space it fits, scanning left to
+right and top to bottom from just after the previous piece (CSS grid's
+sparse auto-placement). Checked against the Phone (4a) Pro: the placement
+reproduces its layout exactly.
+
+- **Tiles:** 1x1 circle, 2x1 pill or 2x2 card. The resize button cycles
+  small -> wide -> card -> small. Most tiles can be cards; the ringer tile
+  only switches between 1x1 and 2x1.
+- **Sliders:** media volume and brightness, 1x2, fixed size, movable and
+  removable like tiles.
+- **Edit mode** keeps the live look and spacing. Each piece has a **−**
+  badge (top start) to remove it and a resize badge (bottom end); drag to
+  rearrange, other pieces make room.
+
+Built in `frameworks_base` (`packages/SystemUI/src/com/android/systemui/somethingos/`):
+
+1. **Model** (done): `SomethingQsLayout.kt` (sizes, placement, piece order,
+   default slider position), `SomethingQsLayoutRepository.kt` (secure
+   setting `somethingos_qs_layout`, JSON: `cards` = tile specs shown as
+   2x2, `volume` / `brightness` = index in the tile list the slider goes
+   before, -1 = default). Android keeps saving the tile order and which
+   tiles are wide; a card is a wide tile listed in `cards`.
+2. **Live grid** (done, not yet tested): `SomethingQsGrid.kt` lays the
+   pieces out; `InfiniteGridLayout` uses it when the sliders are provided
+   (Separate mode). Cards: `Tile(cardHeight = …)` with
+   `SomethingCardTileContent` (icon top, labels bottom, 28dp corners).
+3. **Edit mode** (to do): same grid and live tiles, **−** and resize
+   badges, our own drag and drop (long press, move, others make room),
+   sliders draggable and removable, the add sheet; reset also clears
+   `somethingos_qs_layout`.
+4. **Cleanup** (to do): remove the edit-grid slider block
+   (`SomethingSliderCell`, `withSliders` in `EditTileListState`).
+
+Test without edit mode: `adb shell settings put secure somethingos_qs_layout
+'{"cards":["internet"],"volume":-1,"brightness":-1}'` shows the Internet
+tile as a card (it must be wide first); `adb shell settings delete secure
+somethingos_qs_layout` resets.
