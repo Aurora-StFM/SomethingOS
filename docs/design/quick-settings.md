@@ -122,7 +122,15 @@ have a 56dp icon circle.
    hooked into `qs/panels/ui/compose/infinitegrid/Tile.kt` and
    `CommonTile.kt`; sizes in `shade_dimens.xml` and `dimens.xml`): round in
    every state, solid colours, wide tiles keep a dark pill with a round icon
-   background. Not yet tested on a device. Light colours are guesses.
-2. Tall brightness and media volume slider tiles; remove the brightness bar.
+   background. Confirmed on the Phone (1), dark and light.
+2. **Tall sliders** (`somethingos/SomethingQsSliders.kt`, block in
+   `qs/panels/ui/compose/infinitegrid/InfiniteGridLayout.kt`, provided from
+   `qs/composefragment/QSFragmentCompose.kt`): media volume and brightness,
+   one column wide and two tiles tall, beside the first four small tiles
+   that start a row (or at the end if there are none). The grid can't span
+   rows, so the four tiles and the sliders form one block four columns
+   wide. The brightness bar is gone from Quick Settings (still in Quick
+   Quick Settings). Not yet tested on a device. Open: NothingOS's way of
+   switching auto brightness (Android had a button next to the bar).
 3. Media card, Bluetooth device card, ringer and Modes tiles.
 4. Header row (edit, active apps, settings, power) at the top.
