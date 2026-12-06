@@ -129,8 +129,13 @@ offered (`config_useDualShadeSetting`).
   size. At 1×1 and 2×1 it's an ordinary tile; at 2×2 it pages through
   connected devices (name and battery, the same data as the Battery lock
   screen widget), Bluetooth status, then paired devices, in that order.
-  Open questions: how pages are changed (swipe, automatic, or both), and
-  what tapping each page does.
+  Pages are changed by swiping up and down, with a vertical page
+  indicator on the right edge (three dots, the current one a short pill).
+  Device pages show the device's picture top left, its name (scrolling
+  sideways when too long) and "53% battery" or "Saved" underneath; the
+  status page shows the Bluetooth icon in a white circle and "On". Tapping
+  any page opens the Bluetooth panel. Open question: which paired devices
+  get a page (the recording showed one, though the panel listed two).
 - **Volume and brightness sliders:** brightness already exists in Quick
   Settings; both need the tall vertical style, and volume needs adding.
 - **Media card:** Android's media player, restyled.
