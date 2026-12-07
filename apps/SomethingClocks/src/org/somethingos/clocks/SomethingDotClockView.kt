@@ -1,0 +1,160 @@
+/*
+ * SPDX-FileCopyrightText: 2026 The SomethingOS Project
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package org.somethingos.clocks
+
+import android.content.Context
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import android.view.View
+import kotlin.math.roundToInt
+
+/**
+ * The Dot matrix face's time: each digit drawn as large dots on a 5 × 5 grid, the hours bright
+ * and the minutes dimmed, with no colon (as on NothingOS). The dots overlap sideways (columns
+ * are closer than a dot is wide) and touch top to bottom, which is what gives the digits their
+ * soft, bubbly look; Doto's evenly spaced dots don't match it, so the digits are drawn here.
+ * The digit shapes are SomethingOS's own.
+ *
+ * Sizing works like [SomethingClockTextView]: the large clock fills [fitFraction] of the width
+ * ([fillWidth]); the small one takes its height from the text size SystemUI asks for.
+ */
+class SomethingDotClockView(
+    context: Context,
+    private val fitFraction: Float,
+    private val fillWidth: Boolean,
+) : View(context), SomethingTimeDisplay {
+
+    private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
+    private var color = Color.WHITE
+    private var digits: String = ""
+    private var requestedSizePx = 0f
+
+    /** Dot diameter in px, worked out in [onMeasure]. */
+    private var dot = 0f
+
+    override fun setTime(time: CharSequence) {
+        val newDigits = time.filter { it.isDigit() }.toString()
+        if (newDigits == digits) return
+        val sizeChanged = newDigits.length != digits.length
+        digits = newDigits
+        contentDescription = time
+        if (sizeChanged) requestLayout()
+        invalidate()
+    }
+
+    override fun requestTextSize(sizePx: Float) {
+        requestedSizePx = sizePx
+        requestLayout()
+    }
+
+    override fun setTimeColor(color: Int) {
+        this.color = color
+        invalidate()
+    }
+
+    /** Width in dot diameters of [count] digits, including the gaps. */
+    private fun widthInDots(count: Int): Float {
+        if (count == 0) return 0f
+        val digitWidth = (COLUMNS - 1) * COLUMN_PITCH + 1f
+        // One gap between hours and minutes, the rest between digits
+        val gaps = if (count > 1) HOURS_MINUTES_GAP + (count - 2) * DIGIT_GAP else 0f
+        return count * digitWidth + gaps
+    }
+
+    private val heightInDots = (ROWS - 1) * ROW_PITCH + 1f
+
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        // Size for four digits whatever the time, so the clock doesn't change size.
+        val units = widthInDots(4)
+        val available = MeasureSpec.getSize(widthMeasureSpec)
+        val byHeight = requestedSizePx * SMALL_HEIGHT_OF_TEXT_SIZE / heightInDots
+        val byWidth =
+            if (MeasureSpec.getMode(widthMeasureSpec) == MeasureSpec.UNSPECIFIED) Float.MAX_VALUE
+            else available * fitFraction / units
+        dot =
+            when {
+                fillWidth && byWidth != Float.MAX_VALUE -> byWidth
+                byHeight > 0f -> minOf(byHeight, byWidth)
+                else -> 0f
+            }
+        val width = (units * dot).roundToInt() + paddingLeft + paddingRight
+        val height = (heightInDots * dot).roundToInt() + paddingTop + paddingBottom
+        setMeasuredDimension(
+            resolveSize(width, widthMeasureSpec),
+            resolveSize(height, heightMeasureSpec),
+        )
+    }
+
+    override fun onDraw(canvas: Canvas) {
+        if (dot <= 0f || digits.isEmpty()) return
+        val radius = dot / 2f
+        // Centre the digits in the view (the small clock may be given more room than it needs).
+        var x = paddingLeft + (width - paddingLeft - paddingRight - widthInDots(digits.length) * dot) / 2f
+        val top = paddingTop + (height - paddingTop - paddingBottom - heightInDots * dot) / 2f
+        val half = digits.length / 2
+        val firstMinute = digits.length - half
+        paint.color = color
+        digits.forEachIndexed { index, c ->
+            // Hours bright, minutes dimmed. The minutes are drawn solid into a layer that's then
+            // faded as a whole, so the overlapping dots don't show darker where they overlap.
+            if (index == firstMinute) {
+                canvas.saveLayerAlpha(null, (255 * MINUTES_ALPHA).toInt())
+            }
+            val glyph = GLYPHS[c - '0']
+            for (row in 0 until ROWS) {
+                for (column in 0 until COLUMNS) {
+                    if (glyph[row][column] == '#') {
+                        canvas.drawCircle(
+                            x + column * COLUMN_PITCH * dot + radius,
+                            top + row * ROW_PITCH * dot + radius,
+                            radius,
+                            paint,
+                        )
+                    }
+                }
+            }
+            x += ((COLUMNS - 1) * COLUMN_PITCH + 1f) * dot
+            if (index < digits.length - 1) {
+                x += (if (index == firstMinute - 1) HOURS_MINUTES_GAP else DIGIT_GAP) * dot
+            }
+        }
+        if (half > 0) canvas.restore()
+    }
+
+    private companion object {
+        const val ROWS = 5
+        const val COLUMNS = 5
+
+        /** Spacing between dot centres, as fractions of a dot's diameter. */
+        const val COLUMN_PITCH = 0.68f
+        const val ROW_PITCH = 1f
+
+        /** Gaps between digits, in dot diameters. */
+        const val DIGIT_GAP = 0.45f
+        const val HOURS_MINUTES_GAP = 1f
+
+        const val MINUTES_ALPHA = 0.55f
+
+        /** The small clock's dot digits are this tall, as a fraction of SystemUI's text size. */
+        const val SMALL_HEIGHT_OF_TEXT_SIZE = 0.72f
+
+        /** Digits 0–9, five rows of five columns; '#' is a dot. */
+        val GLYPHS =
+            listOf(
+                listOf(".###.", "#...#", "#...#", "#...#", ".###."),
+                listOf("..#..", ".##..", "..#..", "..#..", "..#.."),
+                listOf(".###.", "#...#", "...#.", ".##..", "#####"),
+                listOf("####.", "....#", ".###.", "....#", "####."),
+                listOf("...#.", "..##.", ".#.#.", "#####", "...#."),
+                listOf("#####", "#....", "####.", "....#", "####."),
+                listOf(".###.", "#....", "####.", "#...#", ".###."),
+                listOf("#####", "....#", "...#.", "..#..", "..#.."),
+                listOf(".###.", "#...#", ".###.", "#...#", ".###."),
+                listOf(".###.", "#...#", ".####", "....#", ".###."),
+            )
+    }
+}

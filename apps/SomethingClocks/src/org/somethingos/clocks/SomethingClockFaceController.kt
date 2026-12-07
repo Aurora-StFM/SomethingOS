@@ -61,26 +61,44 @@ class SomethingClockFaceController(
     override val config = ClockFaceConfig()
     override var theme = ThemeConfig(isDarkTheme = true, settings.seedColor)
 
-    /** The time itself. */
-    private val timeView: SomethingClockTextView =
-        SomethingClockTextView(
+    /** The time itself: text in the face's font, or drawn dot digits. */
+    private val timeDisplay: SomethingTimeDisplay =
+        if (face.dots) {
+            SomethingDotClockView(
                 pluginCtx,
-                fitFraction = if (isLargeClock) LARGE_FIT_FRACTION else SMALL_FIT_FRACTION,
-                dotColon = isLargeClock && face.dotColon,
+                fitFraction = if (isLargeClock) DOTS_FIT_FRACTION else SMALL_FIT_FRACTION,
                 fillWidth = isLargeClock,
             )
-            .apply {
-            typeface =
-                Typeface.create(face.fontFamily, if (face.bold) Typeface.BOLD else Typeface.NORMAL)
-            if (isLargeClock) letterSpacing = face.letterSpacing
-            // The large clock sits centred under the date, as in NothingOS
-            gravity = if (isLargeClock) Gravity.CENTER else Gravity.START or Gravity.CENTER_VERTICAL
-            includeFontPadding = false
-            setTime(timespecHandler.getText())
-            setTextColor(Color.WHITE)
-            visibility = View.VISIBLE
-            setSingleLine(true)
+        } else {
+            SomethingClockTextView(
+                    pluginCtx,
+                    fitFraction = if (isLargeClock) LARGE_FIT_FRACTION else SMALL_FIT_FRACTION,
+                    dotColon = isLargeClock && face.dotColon,
+                    fillWidth = isLargeClock,
+                )
+                .apply {
+                    typeface =
+                        Typeface.create(
+                            face.fontFamily,
+                            if (face.bold) Typeface.BOLD else Typeface.NORMAL,
+                        )
+                    if (isLargeClock) letterSpacing = face.letterSpacing
+                    // The large clock sits centred under the date, as in NothingOS
+                    gravity =
+                        if (isLargeClock) Gravity.CENTER
+                        else Gravity.START or Gravity.CENTER_VERTICAL
+                    includeFontPadding = false
+                    setSingleLine(true)
+                }
         }
+
+    private val timeView: View = timeDisplay as View
+
+    init {
+        timeDisplay.setTime(timespecHandler.getText())
+        timeDisplay.setTimeColor(Color.WHITE)
+        timeView.visibility = View.VISIBLE
+    }
 
     /** Colour of the time and date: white, or the colour the user picked for the clock. */
     private var textColor = Color.WHITE
@@ -186,7 +204,7 @@ class SomethingClockFaceController(
     }
 
     private fun applyColor() {
-        timeView.setTextColor(textColor)
+        timeDisplay.setTimeColor(textColor)
         dateView?.setTextColor(textColor)
         dateView?.text = dateText()
     }
@@ -194,7 +212,7 @@ class SomethingClockFaceController(
     override val events =
         object : ClockFaceEvents {
             override fun onTimeTick() {
-                timeView.setTime(timespecHandler.getText())
+                timeDisplay.setTime(timespecHandler.getText())
                 dateView?.text = dateText()
             }
 
@@ -206,7 +224,7 @@ class SomethingClockFaceController(
             }
 
             override fun onFontSettingChanged(fontSizePx: Float) {
-                timeView.requestTextSize(fontSizePx)
+                timeDisplay.requestTextSize(fontSizePx)
                 logger.i("Clock text size set to $fontSizePx px")
             }
 
@@ -243,5 +261,7 @@ class SomethingClockFaceController(
         /** How much of the width the large clock may fill (NothingOS: about two thirds). */
         const val LARGE_FIT_FRACTION = 0.68f
         const val SMALL_FIT_FRACTION = 0.92f
+        /** The dot-matrix digits are a little narrower on NothingOS (about 60% of the width). */
+        const val DOTS_FIT_FRACTION = 0.6f
     }
 }

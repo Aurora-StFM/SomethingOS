@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The SomethingOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- Picker thumbnail for the Dot matrix face: a rounded card with three dots (the picker shows
+     a live preview as well). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="48dp"
+    android:viewportWidth="96"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillAlpha="0.15"
+        android:pathData="M12,0h72a12,12 0,0 1,12 12v24a12,12 0,0 1,-12 12h-72a12,12 0,0 1,-12 -12v-24a12,12 0,0 1,12 -12z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M34,24m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0M48,24m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillAlpha="0.55"
+        android:pathData="M62,24m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0" />
+</vector>

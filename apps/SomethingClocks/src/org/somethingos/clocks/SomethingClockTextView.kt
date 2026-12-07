@@ -33,19 +33,21 @@ class SomethingClockTextView(
     private val fitFraction: Float,
     private val dotColon: Boolean,
     private val fillWidth: Boolean,
-) : TextView(context) {
+) : TextView(context), SomethingTimeDisplay {
 
     private var requestedSizePx = 0f
 
-    fun requestTextSize(sizePx: Float) {
+    override fun requestTextSize(sizePx: Float) {
         requestedSizePx = sizePx
         setTextSize(TypedValue.COMPLEX_UNIT_PX, sizePx)
     }
 
     /** Shows [time], with the colon drawn as dots if asked to. */
-    fun setTime(time: CharSequence) {
+    override fun setTime(time: CharSequence) {
         text = styled(time)
     }
+
+    override fun setTimeColor(color: Int) = setTextColor(color)
 
     private fun styled(time: CharSequence): CharSequence {
         if (!dotColon) return time

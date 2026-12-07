@@ -32,6 +32,11 @@ All three layouts share the same clock and the same widget grid.
   small dots (`SomethingColonSpan`), sized to fill two thirds of the width,
   plain white unless a clock colour is picked; above it the date and the
   next alarm ("Mon 7 Dec  ⏰ 06:20") in the system UI font.
+  Second face: Dot matrix (`SOMETHINGOS_DOT_MATRIX`), drawn by
+  `SomethingDotClockView` rather than with a font: our own digit shapes on
+  a 5 × 5 grid of dots that overlap sideways (columns 0.68 of a dot apart)
+  and touch vertically, hours white and minutes at 55 % (faded as one
+  layer), no colon, about 60 % of the width.
   - SystemUI sizes the large clock for its own narrow digits, so our text
     view shrinks the time to fit the width (`SomethingClockTextView`).
   - With the Compose lock screen, a clock can replace a lock screen region

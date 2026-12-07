@@ -10,4 +10,8 @@
     <string name="clock_serif_name">Serif</string>
     <!-- Description of the Serif clock face -->
     <string name="clock_serif_description">Large serif digits</string>
+    <!-- Lock screen clock face: large digits made of dots, the minutes dimmed -->
+    <string name="clock_dot_matrix_name">Dot matrix</string>
+    <!-- Description of the Dot matrix clock face -->
+    <string name="clock_dot_matrix_description">Large dot-matrix digits</string>
 </resources>
