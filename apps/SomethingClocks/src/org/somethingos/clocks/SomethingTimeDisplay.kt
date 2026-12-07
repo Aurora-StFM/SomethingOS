@@ -17,4 +17,7 @@ interface SomethingTimeDisplay {
     fun requestTextSize(sizePx: Float)
 
     fun setTimeColor(color: Int)
+
+    /** Draws the time as outlines (the always-on display) or filled. */
+    fun setOutlined(outlined: Boolean)
 }

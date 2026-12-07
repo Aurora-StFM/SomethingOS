@@ -51,7 +51,7 @@ class SomethingClockFaceController(
     timeFormatter: DigitalFormatter,
     messageBuffer: MessageBuffer,
     face: SomethingClockFace,
-    isLargeClock: Boolean,
+    private val isLargeClock: Boolean,
 ) : ClockFaceController {
 
     private val logger = Logger(messageBuffer, "SomethingClock")
@@ -203,6 +203,29 @@ class SomethingClockFaceController(
         return DateFormat.format(pattern, alarm.triggerTime).toString()
     }
 
+    /** How far into the always-on display we are (0 awake, 1 fully dozing). */
+    private var dozeFraction = 0f
+
+    /**
+     * On the always-on display NothingOS keeps the large clock full size and moves it down the
+     * screen, then slides it back up on waking; the doze fraction drives that here. While
+     * dozing it also drifts by a few pixels each minute so the same pixels aren't lit all
+     * night (what SystemUI's own anti-burn-in does, which we've turned off for the large clock,
+     * see SomethingLargeClockLayout). The small clock keeps SystemUI's handling.
+     */
+    private fun applyDozePosition() {
+        if (!isLargeClock) return
+        val metrics = pluginCtx.resources.displayMetrics
+        val drop = metrics.heightPixels * AOD_DROP_OF_SCREEN
+        // A new small offset each minute, the same one all minute
+        val minute = (System.currentTimeMillis() / 60_000L)
+        val random = java.util.Random(minute)
+        val driftX = (random.nextFloat() * 2f - 1f) * dp(BURN_IN_DRIFT_DP)
+        val driftY = (random.nextFloat() * 2f - 1f) * dp(BURN_IN_DRIFT_DP)
+        view.translationX = driftX * dozeFraction
+        view.translationY = (drop + driftY) * dozeFraction
+    }
+
     private fun applyColor() {
         timeDisplay.setTimeColor(textColor)
         dateView?.setTextColor(textColor)
@@ -212,6 +235,7 @@ class SomethingClockFaceController(
     override val events =
         object : ClockFaceEvents {
             override fun onTimeTick() {
+                applyDozePosition()
                 timeDisplay.setTime(timespecHandler.getText())
                 dateView?.text = dateText()
             }
@@ -237,7 +261,11 @@ class SomethingClockFaceController(
         object : ClockAnimations {
             override fun enter() {}
 
-            override fun doze(fraction: Float) {}
+            override fun doze(fraction: Float) {
+                dozeFraction = fraction
+                timeDisplay.setOutlined(fraction >= OUTLINE_FROM_DOZE)
+                applyDozePosition()
+            }
 
             override fun fold(fraction: Float) {}
 
@@ -261,6 +289,12 @@ class SomethingClockFaceController(
         /** How much of the width the large clock may fill (NothingOS: about two thirds). */
         const val LARGE_FIT_FRACTION = 0.68f
         const val SMALL_FIT_FRACTION = 0.92f
+        /** How far the large clock moves down on the always-on display (NothingOS: ~12%). */
+        const val AOD_DROP_OF_SCREEN = 0.12f
+        /** Most the clock drifts from its place on the always-on display, each way. */
+        const val BURN_IN_DRIFT_DP = 8f
+        /** The time is drawn as outlines once this far into dozing. */
+        const val OUTLINE_FROM_DOZE = 0.5f
         /** The dot-matrix digits are a little narrower on NothingOS (about 60% of the width). */
         const val DOTS_FIT_FRACTION = 0.6f
     }

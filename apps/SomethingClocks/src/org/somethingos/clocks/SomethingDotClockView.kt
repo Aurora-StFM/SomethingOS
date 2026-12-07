@@ -51,6 +51,14 @@ class SomethingDotClockView(
         requestLayout()
     }
 
+    private var outlined = false
+
+    override fun setOutlined(outlined: Boolean) {
+        if (this.outlined == outlined) return
+        this.outlined = outlined
+        invalidate()
+    }
+
     override fun setTimeColor(color: Int) {
         this.color = color
         invalidate()
@@ -91,7 +99,12 @@ class SomethingDotClockView(
 
     override fun onDraw(canvas: Canvas) {
         if (dot <= 0f || digits.isEmpty()) return
-        val radius = dot / 2f
+        // On the always-on display each dot is a ring (as on NothingOS), and the minutes
+        // aren't dimmed.
+        val stroke = dot * RING_WIDTH
+        paint.style = if (outlined) Paint.Style.STROKE else Paint.Style.FILL
+        paint.strokeWidth = stroke
+        val radius = if (outlined) (dot - stroke) / 2f else dot / 2f
         // Centre the digits in the view (the small clock may be given more room than it needs).
         var x = paddingLeft + (width - paddingLeft - paddingRight - widthInDots(digits.length) * dot) / 2f
         val top = paddingTop + (height - paddingTop - paddingBottom - heightInDots * dot) / 2f
@@ -101,7 +114,7 @@ class SomethingDotClockView(
         digits.forEachIndexed { index, c ->
             // Hours bright, minutes dimmed. The minutes are drawn solid into a layer that's then
             // faded as a whole, so the overlapping dots don't show darker where they overlap.
-            if (index == firstMinute) {
+            if (index == firstMinute && !outlined) {
                 canvas.saveLayerAlpha(null, (255 * MINUTES_ALPHA).toInt())
             }
             val glyph = GLYPHS[c - '0']
@@ -109,8 +122,8 @@ class SomethingDotClockView(
                 for (column in 0 until COLUMNS) {
                     if (glyph[row][column] == '#') {
                         canvas.drawCircle(
-                            x + column * COLUMN_PITCH * dot + radius,
-                            top + row * ROW_PITCH * dot + radius,
+                            x + column * COLUMN_PITCH * dot + dot / 2f,
+                            top + row * ROW_PITCH * dot + dot / 2f,
                             radius,
                             paint,
                         )
@@ -122,7 +135,7 @@ class SomethingDotClockView(
                 x += (if (index == firstMinute - 1) HOURS_MINUTES_GAP else DIGIT_GAP) * dot
             }
         }
-        if (half > 0) canvas.restore()
+        if (half > 0 && !outlined) canvas.restore()
     }
 
     private companion object {
@@ -138,6 +151,9 @@ class SomethingDotClockView(
         const val HOURS_MINUTES_GAP = 1f
 
         const val MINUTES_ALPHA = 0.55f
+
+        /** Ring thickness on the always-on display, as a fraction of a dot's diameter. */
+        const val RING_WIDTH = 0.12f
 
         /** The small clock's dot digits are this tall, as a fraction of SystemUI's text size. */
         const val SMALL_HEIGHT_OF_TEXT_SIZE = 0.72f

@@ -49,6 +49,12 @@ class SomethingClockTextView(
 
     override fun setTimeColor(color: Int) = setTextColor(color)
 
+    override fun setOutlined(outlined: Boolean) {
+        paint.style = if (outlined) android.graphics.Paint.Style.STROKE else android.graphics.Paint.Style.FILL
+        paint.strokeWidth = textSize * OUTLINE_WIDTH
+        invalidate()
+    }
+
     private fun styled(time: CharSequence): CharSequence {
         if (!dotColon) return time
         val spannable = SpannableString(time)
@@ -78,5 +84,7 @@ class SomethingClockTextView(
 
     private companion object {
         const val WIDEST_TIME = "88:88"
+        /** Outline thickness on the always-on display, as a fraction of the text size. */
+        const val OUTLINE_WIDTH = 0.012f
     }
 }

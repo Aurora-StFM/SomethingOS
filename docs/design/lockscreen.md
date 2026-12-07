@@ -37,6 +37,14 @@ All three layouts share the same clock and the same widget grid.
   a 5 × 5 grid of dots that overlap sideways (columns 0.68 of a dot apart)
   and touch vertically, hours white and minutes at 55 % (faded as one
   layer), no colon, about 60 % of the width.
+  - **Always-on display:** NothingOS keeps the large clock full size and
+    moves it down (about 12 % of the screen height), sliding it back up on
+    waking; the time is drawn as outlines (rings for the dot face).
+    SystemUI's large clock element applies an anti-burn-in modifier that
+    shrinks the clock, so `SomethingLargeClockLayout` provides its own
+    element without it, and the face moves itself from
+    `ClockAnimations.doze()`, drifting up to 8 dp each minute to spread
+    burn-in.
   - SystemUI sizes the large clock for its own narrow digits, so our text
     view shrinks the time to fit the width (`SomethingClockTextView`).
   - With the Compose lock screen, a clock can replace a lock screen region
