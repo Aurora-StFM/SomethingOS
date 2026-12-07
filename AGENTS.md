@@ -249,6 +249,12 @@ Current values: `com.android.systemui.scene_container` and `dual_shade` on
   `CompositionLocal.current`) compile to. Using one crashes SystemUI with
   `NoSuchMethodError: sourceInformationMarkerStart`. Call only non-inline
   composables and place things with modifiers or inside Android views.
+- **A crashing SystemUI plugin stays off for 24 hours.** SystemUI saves the
+  failure (`shared_prefs/PluginFailure_<class>.xml` in SystemUI's data) and
+  skips the plugin on every start for 24 hours, even after a fixed build is
+  flashed. The reason is in `adb shell dumpsys activity service
+  com.android.systemui/.SystemUIService buffers` ("persisted failure"), not
+  logcat. To retry sooner: `adb root`, delete that file, reboot.
 - **`repo sync` from android.googlesource.com is rate-limited** for anonymous
   users (HTTP 429). Use `-j4` and retry later, or authenticate with
   `.gitcookies`.
