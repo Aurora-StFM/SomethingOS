@@ -162,6 +162,16 @@ offered (`config_useDualShadeSetting`).
   security info, settings, power; media card in the tile colour with
   artwork, title, artist, output switcher and a plain play/pause icon.
   Modes already matched NothingOS.
+- **Combined (classic) panel** (first pass, not yet tested): NothingOS shows
+  the same free-form tiles without the tall sliders, in horizontal pages
+  with dots and an edit pencil beside them, then a brightness bar, the
+  large media card and the toolbar. Collapsed, the top rows of the same
+  layout sit above the notifications. Done: free-form tiles without
+  sliders, tiles before brightness. Not yet: pages sized for 2x2 cards, the
+  collapsed rows, the pencil beside the page dots.
+- **Notification expand button:** plain chevron and count, no pill (done).
+- **Settings page:** both panel styles drawn side by side at the top, the
+  chosen one bright (done, original drawings).
 - **Small tiles are circles:** grid cells are square (row height = column
   width), so small tiles are round and wide tiles are pills.
 - **Volume and brightness sliders:** brightness already exists in Quick
