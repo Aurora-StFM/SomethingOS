@@ -287,3 +287,10 @@ OFL 1.1) is a close open-licence match (regular, italic and bold).
 All three families are registered in our fork of `packages/overlays/Lineage`
 (`fonts/etc/fonts_customization.xml`); the font files live in
 `vendor/somethingos/fonts/<Font>/` with their licences.
+
+- **Portrait on phones:** Settings doesn't rotate on phones (smallest width
+  under 600dp), as in NothingOS; tablets still rotate
+  (`SomethingPortraitOnPhones`, registered in `SettingsApplication`).
+- **Homepage fallbacks:** without a network, Network & internet shows
+  Android's own summary ("Mobile, Wi-Fi, hotspot"); without a connected
+  device, Connected devices shows "Bluetooth, pairing".
