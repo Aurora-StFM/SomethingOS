@@ -7,6 +7,7 @@ package org.somethingos.clocks
 
 import android.content.Context
 import android.graphics.Typeface
+import android.text.format.DateFormat
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
@@ -23,10 +24,13 @@ import com.android.systemui.plugins.keyguard.ui.clocks.ClockAxisStyle
 import com.android.systemui.plugins.keyguard.ui.clocks.ClockFaceConfig
 import com.android.systemui.plugins.keyguard.ui.clocks.ClockFaceController
 import com.android.systemui.plugins.keyguard.ui.clocks.ClockFaceEvents
+import com.android.systemui.plugins.keyguard.ui.clocks.ClockFaceLayout
 import com.android.systemui.plugins.keyguard.ui.clocks.ClockPositionAnimationArgs
 import com.android.systemui.plugins.keyguard.ui.clocks.ClockSettings
 import com.android.systemui.plugins.keyguard.ui.clocks.ClockViewIds
 import com.android.systemui.plugins.keyguard.ui.clocks.ThemeConfig
+import java.util.Date
+import java.util.Locale
 
 /**
  * The small or large version of a text-based [face]: the time in the face's font, in the
@@ -49,8 +53,8 @@ class SomethingClockFaceController(
     override val config = ClockFaceConfig()
     override var theme = ThemeConfig(isDarkTheme = true, settings.seedColor)
 
-    override val view: TextView =
-        TextView(pluginCtx).apply {
+    override val view: SomethingClockTextView =
+        SomethingClockTextView(pluginCtx).apply {
             // DefaultClockFaceLayout finds the clock by these ids
             id =
                 if (isLargeClock) ClockViewIds.LOCKSCREEN_CLOCK_VIEW_LARGE
@@ -64,21 +68,44 @@ class SomethingClockFaceController(
             setSingleLine(true)
         }
 
-    override val layout = DefaultClockFaceLayout(view)
+    /** The date above the large clock ("Mon 7 Dec"), as in NothingOS. */
+    private val dateView: TextView? =
+        if (!isLargeClock) null
+        else
+            TextView(pluginCtx).apply {
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, DATE_TEXT_SIZE_SP)
+                includeFontPadding = false
+                gravity = Gravity.CENTER
+                setSingleLine(true)
+                text = dateText()
+            }
+
+    override val layout: ClockFaceLayout =
+        DefaultClockFaceLayout(view).let { base ->
+            dateView?.let { SomethingLargeClockLayout(base, it, hostCtx) } ?: base
+        }
+
+    private fun dateText(): String {
+        val locale = Locale.getDefault()
+        val pattern = DateFormat.getBestDateTimePattern(locale, "EEEdMMM")
+        return DateFormat.format(pattern, Date()).toString()
+    }
 
     override val events =
         object : ClockFaceEvents {
             override fun onTimeTick() {
                 view.text = timespecHandler.getText()
+                dateView?.text = dateText()
             }
 
             override fun onThemeChanged(theme: ThemeConfig) {
                 this@SomethingClockFaceController.theme = theme
                 view.setTextColor(theme.getDefaultColor(pluginCtx))
+                dateView?.setTextColor(theme.getDefaultColor(pluginCtx))
             }
 
             override fun onFontSettingChanged(fontSizePx: Float) {
-                view.setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSizePx)
+                view.requestTextSize(fontSizePx)
                 logger.i("Clock text size set to $fontSizePx px")
             }
 
@@ -105,4 +132,8 @@ class SomethingClockFaceController(
 
             override fun onFontAxesChanged(style: ClockAxisStyle) {}
         }
+
+    private companion object {
+        const val DATE_TEXT_SIZE_SP = 18f
+    }
 }

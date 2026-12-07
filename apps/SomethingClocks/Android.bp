@@ -15,7 +15,13 @@ android_app {
     resource_dirs: ["res"],
     use_resource_processor: true,
     libs: ["SystemUIPluginLib"],
-    static_libs: ["SystemUIClocks-CommonLib"],
+    static_libs: [
+        "SystemUIClocks-CommonLib",
+        // Listed directly so Soong runs the Compose compiler on our sources
+        // (it only checks direct dependencies). At run time SystemUI's own
+        // copy of Compose is used: plugins share androidx.compose with it.
+        "androidx.compose.runtime_runtime",
+    ],
     kotlincflags: ["-Xjvm-default=all"],
     min_sdk_version: "current",
     system_ext_specific: true,
