@@ -156,6 +156,12 @@ offered (`config_useDualShadeSetting`).
   when tapped, centred in small grey text in the gap under the toolbar
   (edit / active apps / settings / power) for about a second. Built
   (`SomethingTileFeedback`), not yet tested.
+- **Header, toolbar, media card** (built, not yet tested): header without
+  chips (larger clock, status icons and battery; then date and carrier);
+  toolbar with an outlined edit pill, a grey "N apps are active" pill,
+  security info, settings, power; media card in the tile colour with
+  artwork, title, artist, output switcher and a plain play/pause icon.
+  Modes already matched NothingOS.
 - **Small tiles are circles:** grid cells are square (row height = column
   width), so small tiles are round and wide tiles are pills.
 - **Volume and brightness sliders:** brightness already exists in Quick
