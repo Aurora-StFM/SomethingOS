@@ -97,6 +97,10 @@ So:
   - `android_packages_apps_SettingsIntelligence` (the Settings search page):
     NothingOS colours and a flat search field, as overrides in
     `res-somethingos/` (added to `resource_dirs` in `Android.bp`).
+  - `android_packages_apps_ThemePicker` (Wallpaper & style): adds
+    `org.somethingos.clocks` to the clock plugin packages its picker loads
+    (`ClockRegistryProvider.kt`; the picker has its own list, separate from
+    SystemUI's `config_pluginAllowlist`).
   - `android_frameworks_base` (SystemUI and the framework; also the base for
     the lock screen work): SystemUI restarts itself when the font changes
     (`packages/SystemUI/src/com/android/systemui/somethingos/SomethingFontRestart.java`,

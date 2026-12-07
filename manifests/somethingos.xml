@@ -42,6 +42,14 @@
              remote="somethingos"
              revision="somethingos-24.0" />
 
+    <!-- ThemePicker (Wallpaper & style): lets its clock picker load the
+         SomethingOS clock faces (apps/SomethingClocks). -->
+    <remove-project name="LineageOS/android_packages_apps_ThemePicker" />
+    <project name="android_packages_apps_ThemePicker"
+             path="packages/apps/ThemePicker"
+             remote="somethingos"
+             revision="somethingos-24.0" />
+
     <!-- frameworks/base: SystemUI restarts itself when the font changes.
          Shallow (clone-depth 1): the full history is many gigabytes. -->
     <remove-project name="LineageOS/android_frameworks_base" />
