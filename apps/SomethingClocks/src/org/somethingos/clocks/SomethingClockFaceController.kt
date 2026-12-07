@@ -67,6 +67,7 @@ class SomethingClockFaceController(
                 pluginCtx,
                 fitFraction = if (isLargeClock) LARGE_FIT_FRACTION else SMALL_FIT_FRACTION,
                 dotColon = isLargeClock && face.dotColon,
+                fillWidth = isLargeClock,
             )
             .apply {
             typeface =

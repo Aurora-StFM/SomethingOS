@@ -33,8 +33,8 @@ enum class SomethingClockFace(
         descriptionRes = R.string.clock_serif_description,
         thumbnailRes = R.drawable.clock_serif_thumbnail,
         fontFamily = "somethingos-serif",
-        // NothingOS's serif clock is heavy, with the digits nearly touching and a small colon
-        bold = true,
+        // NothingOS's serif clock has its digits nearly touching and a small colon. (Bold
+        // was tried and looked further from it than the regular weight.)
         letterSpacing = -0.05f,
         dotColon = true,
     ),

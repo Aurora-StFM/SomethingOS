@@ -18,18 +18,21 @@ import kotlin.math.abs
 /**
  * The clock's text, at the size SystemUI asks for ([requestTextSize]) unless that would be wider
  * than [fitFraction] of the space it's given, in which case it shrinks to fit. SystemUI picks
- * the large clock's size for its own narrow digits; wider faces (like the serif one) would run
- * off the screen.
+ * the large clock's size for its own digits, so it suits other faces badly: too big for wide
+ * ones, too small for tightly set ones. With [fillWidth] the text is always sized to fill
+ * [fitFraction] of the width, larger or smaller than SystemUI's size.
  *
  * The width is measured with the widest time ("88:88"), not the current one, so the clock
  * doesn't change size from minute to minute.
  *
  * @param dotColon draw the colon as two small dots ([SomethingColonSpan])
+ * @param fillWidth size the text to [fitFraction] of the width, even if larger than asked
  */
 class SomethingClockTextView(
     context: Context,
     private val fitFraction: Float,
     private val dotColon: Boolean,
+    private val fillWidth: Boolean,
 ) : TextView(context) {
 
     private var requestedSizePx = 0f
@@ -62,7 +65,7 @@ class SomethingClockTextView(
             val measurePaint = TextPaint(paint).apply { textSize = requestedSizePx }
             val widest = Layout.getDesiredWidth(styled(WIDEST_TIME), measurePaint)
             val target =
-                if (widest > room && widest > 0f) requestedSizePx * room / widest
+                if (widest > 0f && (widest > room || fillWidth)) requestedSizePx * room / widest
                 else requestedSizePx
             if (abs(target - textSize) > 0.5f) {
                 setTextSize(TypedValue.COMPLEX_UNIT_PX, target)
