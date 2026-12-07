@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 The SomethingOS Project
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- SystemUI plugins that can be loaded on user builds: SystemUI itself (Android's
+         default) and the SomethingOS lock screen clock faces (apps/SomethingClocks). -->
+    <string-array name="config_pluginAllowlist" translatable="false">
+        <item>com.android.systemui</item>
+        <item>org.somethingos.clocks</item>
+    </string-array>
+</resources>

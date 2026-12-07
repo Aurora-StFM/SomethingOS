@@ -1,0 +1,30 @@
+// SPDX-FileCopyrightText: 2026 The SomethingOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+// SomethingOS lock screen clock faces, as a SystemUI clock plugin. Built like
+// SystemUI's own sample plugin (frameworks/base/packages/SystemUI/customization/
+// clocks/sample): a ClockProviderPlugin service, platform-signed and privileged in
+// system_ext, so SystemUI loads it (the package is also in config_pluginAllowlist,
+// see rro/SomethingSystemUIOverlay). Unlike other SomethingOS apps it uses platform
+// APIs, as the plugin interfaces require.
+
+android_app {
+    name: "SomethingClocks",
+    manifest: "AndroidManifest.xml",
+    srcs: ["src/**/*.kt"],
+    resource_dirs: ["res"],
+    use_resource_processor: true,
+    libs: ["SystemUIPluginLib"],
+    static_libs: ["SystemUIClocks-CommonLib"],
+    kotlincflags: ["-Xjvm-default=all"],
+    min_sdk_version: "current",
+    system_ext_specific: true,
+    platform_apis: true,
+    certificate: "platform",
+    privileged: true,
+    // SystemUI finds the provider by name; keep shrinking off rather than
+    // maintaining keep rules for the plugin entry points.
+    optimize: {
+        enabled: false,
+    },
+}

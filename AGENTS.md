@@ -114,6 +114,10 @@ So:
   `sdk_version` (use `system_current` for system APIs; hidden platform APIs
   aren't available). Privileged permissions need a
   `privapp-permissions-<package>.xml` installed to `/product/etc/permissions`.
+  Exception: `apps/SomethingClocks` is a SystemUI clock plugin, built like
+  SystemUI's sample plugin (`system_ext`, platform certificate, platform
+  APIs). SystemUI only loads plugins from packages listed in
+  `config_pluginAllowlist`, set in `rro/SomethingSystemUIOverlay`.
   A Settings entry can be added without forking Settings as a Settings tile
   (`IA_SETTINGS` intent filter plus a `com.android.settings.category`
   meta-data), but only on pages registered in Settings'

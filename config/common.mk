@@ -17,6 +17,12 @@ include vendor/somethingos/config/version.mk
 PRODUCT_PACKAGES += \
     SomethingFrameworkOverlay
 
+# Lock screen clock faces, a SystemUI clock plugin (apps/SomethingClocks), and
+# the SystemUI overlay that lets user builds load it (config_pluginAllowlist)
+PRODUCT_PACKAGES += \
+    SomethingClocks \
+    SomethingSystemUIOverlay
+
 # Fonts (vendor/somethingos/fonts). Registered as font families in
 # fonts_customization.xml, which lives in our fork of packages/overlays/Lineage
 # (see manifests/somethingos.xml):

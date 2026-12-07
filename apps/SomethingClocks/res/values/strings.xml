@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The SomethingOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Name of the app holding the SomethingOS lock screen clock faces -->
+    <string name="app_name">SomethingOS clocks</string>
+    <!-- Lock screen clock face: large high-contrast serif digits -->
+    <string name="clock_serif_name">Serif</string>
+    <!-- Description of the Serif clock face -->
+    <string name="clock_serif_description">Large serif digits</string>
+</resources>

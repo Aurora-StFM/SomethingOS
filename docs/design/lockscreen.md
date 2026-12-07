@@ -24,7 +24,8 @@ All three layouts share the same clock and the same widget grid.
   privileged in `system_ext`. Ours follows it as `apps/SomethingClocks`
   (`org.somethingos.clocks`). User builds only load plugins from packages in
   SystemUI's `config_pluginAllowlist`, so an overlay in `rro/` adds ours.
-  Most self-contained piece, so build it first.
+  Most self-contained piece, so build it first. First face built: Serif
+  (`SOMETHINGOS_SERIF`, Old Standard TT), not yet tested.
 - **Layouts:** SystemUI describes the lock screen with "blueprints".
   - Landscape builds on the existing split-shade lock screen, which already
     puts the clock left and notifications right.
