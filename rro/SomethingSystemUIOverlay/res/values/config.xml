@@ -15,4 +15,11 @@
          face (SOMETHINGOS_SERIF in apps/SomethingClocks). If the plugin can't be loaded,
          SystemUI falls back to its own default clock. -->
     <string name="lockscreen_clock_id_fallback" translatable="false">SOMETHINGOS_SERIF</string>
+
+    <!-- Long-pressing the lock screen offers "Customise lock screen" (clock face, shortcuts),
+         as on NothingOS and Pixels. Off in AOSP. -->
+    <bool name="long_press_keyguard_customize_lockscreen_enabled">true</bool>
+
+    <!-- The two lock screen shortcut buttons can be changed (torch and camera by default). -->
+    <bool name="custom_lockscreen_shortcuts_enabled">true</bool>
 </resources>

@@ -44,7 +44,10 @@ All three layouts share the same clock and the same widget grid.
     shrinks the clock, so `SomethingLargeClockLayout` provides its own
     element without it, and the face moves itself from
     `ClockAnimations.doze()`, drifting up to 8 dp each minute to spread
-    burn-in.
+    burn-in. The dot face draws only the outline of its merged dots
+    (filled in a layer, then a slightly smaller copy of each dot cut out).
+  - Long-press "Customise lock screen" and changeable shortcuts are
+    switched on in `rro/SomethingSystemUIOverlay` (both off in AOSP).
   - SystemUI sizes the large clock for its own narrow digits, so our text
     view shrinks the time to fit the width (`SomethingClockTextView`).
   - With the Compose lock screen, a clock can replace a lock screen region

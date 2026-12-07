@@ -9,6 +9,8 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffXfermode
 import android.view.View
 import kotlin.math.roundToInt
 
@@ -99,34 +101,66 @@ class SomethingDotClockView(
 
     override fun onDraw(canvas: Canvas) {
         if (dot <= 0f || digits.isEmpty()) return
-        // On the always-on display each dot is a ring (as on NothingOS), and the minutes
-        // aren't dimmed.
-        val stroke = dot * RING_WIDTH
-        paint.style = if (outlined) Paint.Style.STROKE else Paint.Style.FILL
-        paint.strokeWidth = stroke
-        val radius = if (outlined) (dot - stroke) / 2f else dot / 2f
-        // Centre the digits in the view (the small clock may be given more room than it needs).
-        var x = paddingLeft + (width - paddingLeft - paddingRight - widthInDots(digits.length) * dot) / 2f
-        val top = paddingTop + (height - paddingTop - paddingBottom - heightInDots * dot) / 2f
         val half = digits.length / 2
         val firstMinute = digits.length - half
         paint.color = color
-        digits.forEachIndexed { index, c ->
-            // Hours bright, minutes dimmed. The minutes are drawn solid into a layer that's then
-            // faded as a whole, so the overlapping dots don't show darker where they overlap.
-            if (index == firstMinute && !outlined) {
-                canvas.saveLayerAlpha(null, (255 * MINUTES_ALPHA).toInt())
+        paint.style = Paint.Style.FILL
+
+        if (outlined) {
+            // On the always-on display only the outline of the merged dots is drawn (as on
+            // NothingOS), with the minutes as bright as the hours. Fill the dots in a layer,
+            // then cut a slightly smaller copy of each dot out of it: what's left is a band
+            // along the outside edge of the combined shape.
+            val ring = dot * RING_WIDTH
+            canvas.saveLayer(null, null)
+            forEachDot { _, cx, cy -> canvas.drawCircle(cx, cy, dot / 2f, paint) }
+            forEachDot { _, cx, cy -> canvas.drawCircle(cx, cy, dot / 2f - ring, cutPaint) }
+            canvas.restore()
+            return
+        }
+
+        // Hours bright, minutes dimmed. The minutes are drawn solid into a layer that's then
+        // faded as a whole, so the overlapping dots don't show darker where they overlap.
+        forEachDot(until = firstMinute) { _, cx, cy -> canvas.drawCircle(cx, cy, dot / 2f, paint) }
+        if (half > 0) {
+            canvas.saveLayerAlpha(null, (255 * MINUTES_ALPHA).toInt())
+            forEachDot(from = firstMinute) { _, cx, cy ->
+                canvas.drawCircle(cx, cy, dot / 2f, paint)
             }
-            val glyph = GLYPHS[c - '0']
-            for (row in 0 until ROWS) {
-                for (column in 0 until COLUMNS) {
-                    if (glyph[row][column] == '#') {
-                        canvas.drawCircle(
-                            x + column * COLUMN_PITCH * dot + dot / 2f,
-                            top + row * ROW_PITCH * dot + dot / 2f,
-                            radius,
-                            paint,
-                        )
+            canvas.restore()
+        }
+    }
+
+    private val cutPaint =
+        Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.FILL
+            xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_OUT)
+        }
+
+    /** Calls [draw] with the centre of every dot of digits [from] until [until]. */
+    private inline fun forEachDot(
+        from: Int = 0,
+        until: Int = digits.length,
+        draw: (index: Int, cx: Float, cy: Float) -> Unit,
+    ) {
+        // Centre the digits in the view (the small clock may be given more room than it needs).
+        var x =
+            paddingLeft +
+                (width - paddingLeft - paddingRight - widthInDots(digits.length) * dot) / 2f
+        val top = paddingTop + (height - paddingTop - paddingBottom - heightInDots * dot) / 2f
+        val firstMinute = digits.length - digits.length / 2
+        digits.forEachIndexed { index, c ->
+            if (index in from until until) {
+                val glyph = GLYPHS[c - '0']
+                for (row in 0 until ROWS) {
+                    for (column in 0 until COLUMNS) {
+                        if (glyph[row][column] == '#') {
+                            draw(
+                                index,
+                                x + column * COLUMN_PITCH * dot + dot / 2f,
+                                top + row * ROW_PITCH * dot + dot / 2f,
+                            )
+                        }
                     }
                 }
             }
@@ -135,7 +169,6 @@ class SomethingDotClockView(
                 x += (if (index == firstMinute - 1) HOURS_MINUTES_GAP else DIGIT_GAP) * dot
             }
         }
-        if (half > 0 && !outlined) canvas.restore()
     }
 
     private companion object {
@@ -152,8 +185,8 @@ class SomethingDotClockView(
 
         const val MINUTES_ALPHA = 0.55f
 
-        /** Ring thickness on the always-on display, as a fraction of a dot's diameter. */
-        const val RING_WIDTH = 0.12f
+        /** Outline thickness on the always-on display, as a fraction of a dot's diameter. */
+        const val RING_WIDTH = 0.1f
 
         /** The small clock's dot digits are this tall, as a fraction of SystemUI's text size. */
         const val SMALL_HEIGHT_OF_TEXT_SIZE = 0.72f
