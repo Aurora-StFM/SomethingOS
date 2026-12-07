@@ -149,9 +149,11 @@ offered (`config_useDualShadeSetting`).
   vibrate → ring, white for ring and dark for the other two. Each change
   briefly shows "Ring mode On" / "Vibrate mode On" / "Mute mode On" under
   the header. Holding either size opens Sound and vibration settings.
-- **State text under the header:** not just the ringer: most tiles (Battery
-  Saver, Torch, Glyph torch…) briefly show "<tile> On/Off" under the header
-  pill when tapped. Planned with the shade header work.
+- **State text under the toolbar:** not just the ringer: most tiles (Battery
+  Saver, Torch, Glyph torch…) briefly show "<tile> On/Off"
+  when tapped, centred in small grey text in the gap under the toolbar
+  (edit / active apps / settings / power) for about a second. Built
+  (`SomethingTileFeedback`), not yet tested.
 - **Small tiles are circles:** grid cells are square (row height = column
   width), so small tiles are round and wide tiles are pills.
 - **Volume and brightness sliders:** brightness already exists in Quick
