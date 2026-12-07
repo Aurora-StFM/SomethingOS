@@ -6,15 +6,13 @@
 package org.somethingos.clocks
 
 import android.content.Context
-import android.view.View
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.dp
 import com.android.compose.animation.scene.ElementContentScope
 import com.android.systemui.customization.clocks.view.DefaultClockFaceLayout
 import com.android.systemui.plugins.keyguard.ui.clocks.ClockFaceLayout
@@ -28,44 +26,43 @@ import com.android.systemui.plugins.keyguard.ui.composable.elements.LockscreenSc
  * The large clock's layout: the default one, plus our own version of the large clock region.
  *
  * SystemUI's region (ClockRegionElementProvider) puts the large clock in the middle of the
- * screen, with the date only if a smartspace plugin is installed (LineageOS has none). NothingOS
- * has the date near the top, with the clock right under it, both centred. A clock can replace a
- * region by providing an element with the same key and a higher [ElementSource], which is what
- * this does.
+ * screen. NothingOS has it near the top, centred, with the date above it (the date is part of
+ * the clock's view, see SomethingClockFaceController). A clock can replace a region by
+ * providing an element with the same key and a higher [ElementSource], which is what this does.
+ *
+ * Careful with Compose here: the plugin's code runs against SystemUI's copy of Compose, which
+ * R8 has stripped of the tracing calls that inline composables (Column, Row, Box,
+ * CompositionLocal.current, ...) compile to. Calling one crashes SystemUI with
+ * NoSuchMethodError (sourceInformationMarkerStart). Only call non-inline composables, and
+ * place things with modifiers.
  */
 class SomethingLargeClockLayout(
     private val base: DefaultClockFaceLayout,
-    private val dateView: View,
     private val hostCtx: Context,
 ) : ClockFaceLayout by base {
 
     override val elements: List<BaseLockscreenElement> by lazy { base.elements + LargeClockRegion() }
 
-    /** SystemUI's top margin for the clock, so we start where its own region would. */
-    private val topMarginPx: Int by lazy {
+    /** SystemUI's top margin for the clock, in dp, so we start where its own region would. */
+    private val topMarginDp: Float by lazy {
         val res = hostCtx.resources
         val id = res.getIdentifier("keyguard_clock_top_margin", "dimen", hostCtx.packageName)
-        if (id != 0) res.getDimensionPixelSize(id) else 0
+        if (id != 0) res.getDimensionPixelSize(id) / res.displayMetrics.density else 0f
     }
 
     private inner class LargeClockRegion : LockscreenElement {
         override val key = LockscreenElementKeys.Region.Clock.Large
-        override val context: Context = dateView.context
+        override val context: Context = base.view.context
         override val source = ElementSource.DYNAMIC
 
         @Composable
         override fun LockscreenScope<ElementContentScope>.LockscreenElement() {
-            val topMargin = with(LocalDensity.current) { topMarginPx.toDp() }
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.fillMaxSize().padding(top = topMargin),
-            ) {
-                DefaultClockFaceLayout.ClockView(
-                    dateView,
-                    Modifier.wrapContentSize().burnInAware(isClock = false).nonAuthUI(),
-                )
-                LockscreenElement(LockscreenElementKeys.Clock.Large, Modifier)
-            }
+            LockscreenElement(
+                LockscreenElementKeys.Clock.Large,
+                Modifier.fillMaxWidth()
+                    .wrapContentWidth(Alignment.CenterHorizontally)
+                    .padding(top = topMarginDp.dp),
+            )
         }
     }
 }

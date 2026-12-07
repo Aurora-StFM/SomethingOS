@@ -31,8 +31,9 @@ All three layouts share the same clock and the same widget grid.
   - With the Compose lock screen, a clock can replace a lock screen region
     by providing an element with the same key and a higher `ElementSource`
     (`DYNAMIC` beats SystemUI's `STANDARD`). Our large faces replace
-    `Region.Clock.Large` (`SomethingLargeClockLayout`): the date, then the
-    clock, centred near the top. SystemUI's own region centres the clock
+    `Region.Clock.Large` (`SomethingLargeClockLayout`) to put the clock
+    centred near the top. The date sits above the time inside the clock's
+    own view, so they move together. SystemUI's own region centres the clock
     vertically and only shows a date if a smartspace plugin is installed,
     which LineageOS doesn't have.
 - **Layouts:** SystemUI describes the lock screen with "blueprints".
