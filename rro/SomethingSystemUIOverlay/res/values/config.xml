@@ -10,4 +10,9 @@
         <item>com.android.systemui</item>
         <item>org.somethingos.clocks</item>
     </string-array>
+
+    <!-- The lock screen clock face used until the user picks one: the SomethingOS Serif
+         face (SOMETHINGOS_SERIF in apps/SomethingClocks). If the plugin can't be loaded,
+         SystemUI falls back to its own default clock. -->
+    <string name="lockscreen_clock_id_fallback" translatable="false">SOMETHINGOS_SERIF</string>
 </resources>

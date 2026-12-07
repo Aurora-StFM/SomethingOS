@@ -25,7 +25,9 @@ All three layouts share the same clock and the same widget grid.
   (`org.somethingos.clocks`). User builds only load plugins from packages in
   SystemUI's `config_pluginAllowlist`, so an overlay in `rro/` adds ours.
   Most self-contained piece, so build it first. First face built: Serif
-  (`SOMETHINGOS_SERIF`, Old Standard TT); it loads on the Phone (1).
+  (`SOMETHINGOS_SERIF`, Old Standard TT); it works on the Phone (1), and is
+  the default face (`lockscreen_clock_id_fallback` in
+  `rro/SomethingSystemUIOverlay`).
   - SystemUI sizes the large clock for its own narrow digits, so our text
     view shrinks the time to fit the width (`SomethingClockTextView`).
   - With the Compose lock screen, a clock can replace a lock screen region
