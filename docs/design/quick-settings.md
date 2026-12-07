@@ -167,8 +167,10 @@ offered (`config_useDualShadeSetting`).
   with dots and an edit pencil beside them, then a brightness bar, the
   large media card and the toolbar. Collapsed, the top rows of the same
   layout sit above the notifications. Done: free-form tiles without
-  sliders, tiles before brightness. Not yet: pages sized for 2x2 cards, the
-  collapsed rows, the pencil beside the page dots.
+  sliders, tiles before brightness, the brightness bar (the tall slider on
+  its side); Android's page dots and pencil already match. Usable; left for
+  later: the collapsed rows (still Android's quick row), the smaller
+  NothingOS header in the expanded panel, and pages sized for 2x2 cards.
 - **Notification expand button:** plain chevron and count, no pill (done).
 - **Settings page:** both panel styles drawn side by side at the top, the
   chosen one bright (done, original drawings).

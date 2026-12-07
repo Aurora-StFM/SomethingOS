@@ -16,9 +16,15 @@ All three layouts share the same clock and the same widget grid.
 ## How to build it
 
 - **Clock:** a lock screen clock plugin (the mechanism Pixels use for their
-  clock styles). Possibly shippable from `vendor/somethingos` with an
-  allowlist overlay and no SystemUI fork; to be confirmed against the 24.0
-  source. Most self-contained piece, so build it first.
+  clock styles). Confirmed against the 24.0 source: SystemUI ships a sample
+  clock plugin app (`packages/SystemUI/customization/clocks/sample`) built
+  as its own APK: a `ClockProviderPlugin` service for the
+  `com.android.systemui.action.PLUGIN_CLOCK_PROVIDER` action, using
+  `SystemUIPluginLib` and `SystemUIClocks-CommonLib`, platform-signed and
+  privileged in `system_ext`. Ours follows it as `apps/SomethingClocks`
+  (`org.somethingos.clocks`). User builds only load plugins from packages in
+  SystemUI's `config_pluginAllowlist`, so an overlay in `rro/` adds ours.
+  Most self-contained piece, so build it first.
 - **Layouts:** SystemUI describes the lock screen with "blueprints".
   - Landscape builds on the existing split-shade lock screen, which already
     puts the clock left and notifications right.
