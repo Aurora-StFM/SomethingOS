@@ -125,7 +125,8 @@ offered (`config_useDualShadeSetting`).
 
 - **Round 1×1 and pill 2×1 tiles:** Android 16+ already has icon-only small
   tiles and wide large tiles, resizable in edit mode. These are restyling.
-- **Bluetooth card:** not a separate tile but the Bluetooth tile at card
+- **Bluetooth card** (built, not yet tested: `SomethingBluetoothCard`):
+  not a separate tile but the Bluetooth tile at card
   size. At 1×1 and 2×1 it's an ordinary tile; at 2×2 it pages through
   connected devices (name and battery, the same data as the Battery lock
   screen widget), Bluetooth status, then paired devices, in that order.
@@ -139,7 +140,8 @@ offered (`config_useDualShadeSetting`).
   NothingOS only gave a "Saved" page to the Nothing Ear (a), not to the
   other paired devices (Sony WH-1000XM4, a speaker, a car), so it seems to
   pick Nothing's own accessories. SomethingOS can't do that; planned: saved
-  devices that have a picture in their Bluetooth metadata (Fast Pair).
+  devices that have a picture in their Bluetooth metadata (Fast Pair);
+  connected devices without one show the icon for their kind of device.
 - **Ringer tile** (built, not yet tested: `SomethingRingerTile` with spec
   `ringer`, wide face `SomethingRingerSelector`): new tile (LineageOS 24.0
   has none). 2×1: a pill with
