@@ -27,7 +27,11 @@ All three layouts share the same clock and the same widget grid.
   Most self-contained piece, so build it first. First face built: Serif
   (`SOMETHINGOS_SERIF`, Old Standard TT); it works on the Phone (1), and is
   the default face (`lockscreen_clock_id_fallback` in
-  `rro/SomethingSystemUIOverlay`).
+  `rro/SomethingSystemUIOverlay`). Matched against NothingOS on the 4a Pro:
+  bold digits set tight (letter spacing -0.05 em) with the colon as two
+  small dots (`SomethingColonSpan`), about two thirds of the screen wide,
+  plain white unless a clock colour is picked; above it the date and the
+  next alarm ("Mon 7 Dec  ⏰ 06:20") in the system UI font.
   - SystemUI sizes the large clock for its own narrow digits, so our text
     view shrinks the time to fit the width (`SomethingClockTextView`).
   - With the Compose lock screen, a clock can replace a lock screen region

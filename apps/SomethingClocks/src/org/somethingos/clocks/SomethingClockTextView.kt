@@ -6,16 +6,31 @@
 package org.somethingos.clocks
 
 import android.content.Context
+import android.text.Layout
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.TextPaint
 import android.util.TypedValue
 import android.view.View.MeasureSpec
 import android.widget.TextView
+import kotlin.math.abs
 
 /**
- * The clock's text, at the size SystemUI asks for ([requestTextSize]) unless the time is wider
- * than the space it's given, in which case it shrinks to fit. SystemUI picks the large clock's
- * size for its own narrow digits; wider faces (like the serif one) would run off the screen.
+ * The clock's text, at the size SystemUI asks for ([requestTextSize]) unless that would be wider
+ * than [fitFraction] of the space it's given, in which case it shrinks to fit. SystemUI picks
+ * the large clock's size for its own narrow digits; wider faces (like the serif one) would run
+ * off the screen.
+ *
+ * The width is measured with the widest time ("88:88"), not the current one, so the clock
+ * doesn't change size from minute to minute.
+ *
+ * @param dotColon draw the colon as two small dots ([SomethingColonSpan])
  */
-class SomethingClockTextView(context: Context) : TextView(context) {
+class SomethingClockTextView(
+    context: Context,
+    private val fitFraction: Float,
+    private val dotColon: Boolean,
+) : TextView(context) {
 
     private var requestedSizePx = 0f
 
@@ -24,18 +39,32 @@ class SomethingClockTextView(context: Context) : TextView(context) {
         setTextSize(TypedValue.COMPLEX_UNIT_PX, sizePx)
     }
 
+    /** Shows [time], with the colon drawn as dots if asked to. */
+    fun setTime(time: CharSequence) {
+        text = styled(time)
+    }
+
+    private fun styled(time: CharSequence): CharSequence {
+        if (!dotColon) return time
+        val spannable = SpannableString(time)
+        time.forEachIndexed { i, c ->
+            if (c == ':') {
+                spannable.setSpan(SomethingColonSpan(), i, i + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            }
+        }
+        return spannable
+    }
+
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val available = MeasureSpec.getSize(widthMeasureSpec)
         if (requestedSizePx > 0f && MeasureSpec.getMode(widthMeasureSpec) != MeasureSpec.UNSPECIFIED) {
-            val room = (available - paddingLeft - paddingRight) * FIT_FRACTION
-            val widthAtRequested = paint.measureText(text, 0, text.length) / textSize * requestedSizePx
+            val room = (available - paddingLeft - paddingRight) * fitFraction
+            val measurePaint = TextPaint(paint).apply { textSize = requestedSizePx }
+            val widest = Layout.getDesiredWidth(styled(WIDEST_TIME), measurePaint)
             val target =
-                if (widthAtRequested > room && widthAtRequested > 0f) {
-                    requestedSizePx * room / widthAtRequested
-                } else {
-                    requestedSizePx
-                }
-            if (kotlin.math.abs(target - textSize) > 0.5f) {
+                if (widest > room && widest > 0f) requestedSizePx * room / widest
+                else requestedSizePx
+            if (abs(target - textSize) > 0.5f) {
                 setTextSize(TypedValue.COMPLEX_UNIT_PX, target)
             }
         }
@@ -43,7 +72,6 @@ class SomethingClockTextView(context: Context) : TextView(context) {
     }
 
     private companion object {
-        /** Leave a little room at the sides. */
-        const val FIT_FRACTION = 0.92f
+        const val WIDEST_TIME = "88:88"
     }
 }

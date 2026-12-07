@@ -12,6 +12,9 @@ package org.somethingos.clocks
  *
  * @param clockId the id SystemUI stores in the lock_screen_custom_clock_face setting
  * @param fontFamily a font family name from fonts_customization.xml
+ * @param bold whether to use the family's bold weight
+ * @param letterSpacing extra space between the large clock's digits, in ems (negative is tighter)
+ * @param dotColon whether the large clock draws its colon as two small dots
  */
 enum class SomethingClockFace(
     val clockId: String,
@@ -19,6 +22,9 @@ enum class SomethingClockFace(
     val descriptionRes: Int,
     val thumbnailRes: Int,
     val fontFamily: String,
+    val bold: Boolean = false,
+    val letterSpacing: Float = 0f,
+    val dotColon: Boolean = false,
 ) {
     /** Large high-contrast serif digits (Old Standard TT), the date above. */
     SERIF(
@@ -27,5 +33,9 @@ enum class SomethingClockFace(
         descriptionRes = R.string.clock_serif_description,
         thumbnailRes = R.drawable.clock_serif_thumbnail,
         fontFamily = "somethingos-serif",
+        // NothingOS's serif clock is heavy, with the digits nearly touching and a small colon
+        bold = true,
+        letterSpacing = -0.05f,
+        dotColon = true,
     ),
 }

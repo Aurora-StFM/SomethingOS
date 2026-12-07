@@ -6,7 +6,13 @@
 package org.somethingos.clocks
 
 import android.content.Context
+import android.app.AlarmManager
+import android.content.res.Resources
+import android.graphics.Color
 import android.graphics.Typeface
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.style.ImageSpan
 import android.text.format.DateFormat
 import android.util.TypedValue
 import android.view.Gravity
@@ -57,25 +63,41 @@ class SomethingClockFaceController(
 
     /** The time itself. */
     private val timeView: SomethingClockTextView =
-        SomethingClockTextView(pluginCtx).apply {
-            typeface = Typeface.create(face.fontFamily, Typeface.NORMAL)
+        SomethingClockTextView(
+                pluginCtx,
+                fitFraction = if (isLargeClock) LARGE_FIT_FRACTION else SMALL_FIT_FRACTION,
+                dotColon = isLargeClock && face.dotColon,
+            )
+            .apply {
+            typeface =
+                Typeface.create(face.fontFamily, if (face.bold) Typeface.BOLD else Typeface.NORMAL)
+            if (isLargeClock) letterSpacing = face.letterSpacing
             // The large clock sits centred under the date, as in NothingOS
             gravity = if (isLargeClock) Gravity.CENTER else Gravity.START or Gravity.CENTER_VERTICAL
             includeFontPadding = false
-            text = timespecHandler.getText()
+            setTime(timespecHandler.getText())
+            setTextColor(Color.WHITE)
             visibility = View.VISIBLE
             setSingleLine(true)
         }
 
-    /** The date above the large clock ("Mon 7 Dec"), as in NothingOS. */
+    /** Colour of the time and date: white, or the colour the user picked for the clock. */
+    private var textColor = Color.WHITE
+
+    /**
+     * The line above the large clock, as in NothingOS: the date ("Mon 7 Dec"), then the next
+     * alarm, if there is one ("⏰ 06:20"). In the system UI font (Geist, or Roboto if chosen).
+     */
     private val dateView: TextView? =
         if (!isLargeClock) null
         else
             TextView(pluginCtx).apply {
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, DATE_TEXT_SIZE_SP)
+                typeface = Typeface.create(systemBodyFontFamily(), Typeface.NORMAL)
                 includeFontPadding = false
                 gravity = Gravity.CENTER
                 setSingleLine(true)
+                setTextColor(Color.WHITE)
                 text = dateText()
             }
 
@@ -91,7 +113,12 @@ class SomethingClockFaceController(
                     clipChildren = false
                     clipToPadding = false
                     addView(date, WRAP_CONTENT, WRAP_CONTENT)
-                    addView(timeView, WRAP_CONTENT, WRAP_CONTENT)
+                    addView(
+                        timeView,
+                        LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply {
+                            topMargin = dp(DATE_GAP_DP)
+                        },
+                    )
                 }
             } ?: timeView)
             .apply {
@@ -106,23 +133,75 @@ class SomethingClockFaceController(
             if (isLargeClock) SomethingLargeClockLayout(base, hostCtx) else base
         }
 
-    private fun dateText(): String {
+    private fun dp(value: Float): Int =
+        TypedValue.applyDimension(
+                TypedValue.COMPLEX_UNIT_DIP,
+                value,
+                pluginCtx.resources.displayMetrics,
+            )
+            .toInt()
+
+    /** The system's UI font family, as set by SomethingOS's font overlays. */
+    private fun systemBodyFontFamily(): String {
+        val res = Resources.getSystem()
+        val id = res.getIdentifier("config_bodyFontFamily", "string", "android")
+        return if (id != 0) res.getString(id) else "sans-serif"
+    }
+
+    private fun dateText(): CharSequence {
         val locale = Locale.getDefault()
         val pattern = DateFormat.getBestDateTimePattern(locale, "EEEdMMM")
-        return DateFormat.format(pattern, Date()).toString()
+        val line = SpannableStringBuilder(DateFormat.format(pattern, Date()))
+        nextAlarmText()?.let { alarm ->
+            val icon = pluginCtx.getDrawable(R.drawable.ic_alarm)?.mutate()
+            if (icon != null) {
+                val size = (dateView?.textSize ?: dp(DATE_TEXT_SIZE_SP).toFloat()).toInt()
+                icon.setBounds(0, 0, size, size)
+                icon.setTint(textColor)
+                line.append(ALARM_GAP)
+                val start = line.length
+                line.append(" ")
+                line.setSpan(
+                    ImageSpan(icon, ImageSpan.ALIGN_CENTER),
+                    start,
+                    start + 1,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE,
+                )
+                line.append(" ")
+            } else {
+                line.append(ALARM_GAP)
+            }
+            line.append(alarm)
+        }
+        return line
+    }
+
+    /** The next alarm's time ("06:20"), or null if no alarm is set. */
+    private fun nextAlarmText(): String? {
+        val alarm =
+            pluginCtx.getSystemService(AlarmManager::class.java)?.nextAlarmClock ?: return null
+        val pattern = if (DateFormat.is24HourFormat(pluginCtx)) "HH:mm" else "h:mm"
+        return DateFormat.format(pattern, alarm.triggerTime).toString()
+    }
+
+    private fun applyColor() {
+        timeView.setTextColor(textColor)
+        dateView?.setTextColor(textColor)
+        dateView?.text = dateText()
     }
 
     override val events =
         object : ClockFaceEvents {
             override fun onTimeTick() {
-                timeView.text = timespecHandler.getText()
+                timeView.setTime(timespecHandler.getText())
                 dateView?.text = dateText()
             }
 
             override fun onThemeChanged(theme: ThemeConfig) {
                 this@SomethingClockFaceController.theme = theme
-                timeView.setTextColor(theme.getDefaultColor(pluginCtx))
-                dateView?.setTextColor(theme.getDefaultColor(pluginCtx))
+                // NothingOS's clock is plain white unless a colour is picked for it
+                textColor = theme.seedColor ?: Color.WHITE
+                applyColor()
             }
 
             override fun onFontSettingChanged(fontSizePx: Float) {
@@ -155,6 +234,13 @@ class SomethingClockFaceController(
         }
 
     private companion object {
-        const val DATE_TEXT_SIZE_SP = 18f
+        const val DATE_TEXT_SIZE_SP = 20f
+        /** Gap between the date line and the time. */
+        const val DATE_GAP_DP = 4f
+        /** Space between the date and the next alarm. */
+        const val ALARM_GAP = "  "
+        /** How much of the width the large clock may fill (NothingOS: about two thirds). */
+        const val LARGE_FIT_FRACTION = 0.68f
+        const val SMALL_FIT_FRACTION = 0.92f
     }
 }
