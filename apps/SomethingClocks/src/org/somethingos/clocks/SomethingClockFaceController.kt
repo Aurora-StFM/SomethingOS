@@ -295,7 +295,10 @@ class SomethingClockFaceController(
         const val BURN_IN_DRIFT_DP = 8f
         /** The time is drawn as outlines once this far into dozing. */
         const val OUTLINE_FROM_DOZE = 0.5f
-        /** The dot-matrix digits are a little narrower on NothingOS (about 60% of the width). */
-        const val DOTS_FIT_FRACTION = 0.6f
+        /**
+         * Most of the width the dot-matrix digits may take. They're sized by their dots (see
+         * SomethingDotClockView), so this only stops the widest times running off the screen.
+         */
+        const val DOTS_FIT_FRACTION = 0.85f
     }
 }

@@ -41,7 +41,8 @@ class SomethingDotClockView(
     override fun setTime(time: CharSequence) {
         val newDigits = time.filter { it.isDigit() }.toString()
         if (newDigits == digits) return
-        val sizeChanged = newDigits.length != digits.length
+        // Digits have different widths, so the small clock's width can change with the time
+        val sizeChanged = !fillWidth && widthInDots(newDigits) != widthInDots(digits)
         digits = newDigits
         contentDescription = time
         if (sizeChanged) requestLayout()
@@ -66,32 +67,39 @@ class SomethingDotClockView(
         invalidate()
     }
 
-    /** Width in dot diameters of [count] digits, including the gaps. */
-    private fun widthInDots(count: Int): Float {
-        if (count == 0) return 0f
-        val digitWidth = (COLUMNS - 1) * COLUMN_PITCH + 1f
-        // One gap between hours and minutes, the rest between digits
-        val gaps = if (count > 1) HOURS_MINUTES_GAP + (count - 2) * DIGIT_GAP else 0f
-        return count * digitWidth + gaps
+    /** Width in dot diameters of [digit]: only the columns it uses (a 1 is narrow). */
+    private fun digitWidth(digit: Char): Float {
+        val (first, last) = GLYPH_COLUMNS[digit - '0']
+        return (last - first) * COLUMN_PITCH + 1f
+    }
+
+    /** Width in dot diameters of [text]'s digits, including the gaps between them. */
+    private fun widthInDots(text: String): Float {
+        if (text.isEmpty()) return 0f
+        val gaps = (text.length - 1).coerceAtLeast(0) * DIGIT_GAP
+        return text.sumOf { digitWidth(it).toDouble() }.toFloat() + gaps
     }
 
     private val heightInDots = (ROWS - 1) * ROW_PITCH + 1f
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
-        // Size for four digits whatever the time, so the clock doesn't change size.
-        val units = widthInDots(4)
         val available = MeasureSpec.getSize(widthMeasureSpec)
-        val byHeight = requestedSizePx * SMALL_HEIGHT_OF_TEXT_SIZE / heightInDots
-        val byWidth =
-            if (MeasureSpec.getMode(widthMeasureSpec) == MeasureSpec.UNSPECIFIED) Float.MAX_VALUE
-            else available * fitFraction / units
+        val bounded = MeasureSpec.getMode(widthMeasureSpec) != MeasureSpec.UNSPECIFIED
+        // The widest possible time must always fit
+        val widestFits = if (bounded) available * fitFraction / widthInDots(WIDEST) else Float.MAX_VALUE
         dot =
-            when {
-                fillWidth && byWidth != Float.MAX_VALUE -> byWidth
-                byHeight > 0f -> minOf(byHeight, byWidth)
-                else -> 0f
+            if (fillWidth && bounded) {
+                // Large clock: dots a fixed share of the width, as on NothingOS, so the clock
+                // keeps its size whatever the time
+                minOf(available * DOT_OF_WIDTH, widestFits)
+            } else {
+                val byHeight = requestedSizePx * SMALL_HEIGHT_OF_TEXT_SIZE / heightInDots
+                if (byHeight > 0f) minOf(byHeight, widestFits) else 0f
             }
-        val width = (units * dot).roundToInt() + paddingLeft + paddingRight
+        // The large clock takes the whole width (digits are centred in it) so it doesn't jump
+        // around as their width changes; the small one is as wide as its digits.
+        val contentWidth = if (fillWidth && bounded) available else (widthInDots(digits) * dot).roundToInt()
+        val width = contentWidth + if (fillWidth && bounded) 0 else paddingLeft + paddingRight
         val height = (heightInDots * dot).roundToInt() + paddingTop + paddingBottom
         setMeasuredDimension(
             resolveSize(width, widthMeasureSpec),
@@ -146,28 +154,26 @@ class SomethingDotClockView(
         // Centre the digits in the view (the small clock may be given more room than it needs).
         var x =
             paddingLeft +
-                (width - paddingLeft - paddingRight - widthInDots(digits.length) * dot) / 2f
+                (width - paddingLeft - paddingRight - widthInDots(digits) * dot) / 2f
         val top = paddingTop + (height - paddingTop - paddingBottom - heightInDots * dot) / 2f
-        val firstMinute = digits.length - digits.length / 2
         digits.forEachIndexed { index, c ->
             if (index in from until until) {
                 val glyph = GLYPHS[c - '0']
+                val firstColumn = GLYPH_COLUMNS[c - '0'].first
                 for (row in 0 until ROWS) {
                     for (column in 0 until COLUMNS) {
                         if (glyph[row][column] == '#') {
                             draw(
                                 index,
-                                x + column * COLUMN_PITCH * dot + dot / 2f,
+                                x + (column - firstColumn) * COLUMN_PITCH * dot + dot / 2f,
                                 top + row * ROW_PITCH * dot + dot / 2f,
                             )
                         }
                     }
                 }
             }
-            x += ((COLUMNS - 1) * COLUMN_PITCH + 1f) * dot
-            if (index < digits.length - 1) {
-                x += (if (index == firstMinute - 1) HOURS_MINUTES_GAP else DIGIT_GAP) * dot
-            }
+            x += digitWidth(c) * dot
+            if (index < digits.length - 1) x += DIGIT_GAP * dot
         }
     }
 
@@ -179,9 +185,14 @@ class SomethingDotClockView(
         const val COLUMN_PITCH = 0.68f
         const val ROW_PITCH = 1f
 
-        /** Gaps between digits, in dot diameters. */
-        const val DIGIT_GAP = 0.45f
-        const val HOURS_MINUTES_GAP = 1f
+        /** Gap between digits, in dot diameters (NothingOS: even, about three quarters). */
+        const val DIGIT_GAP = 0.75f
+
+        /** The large clock's dot diameter as a share of the width (NothingOS: about 4.5%). */
+        const val DOT_OF_WIDTH = 0.045f
+
+        /** The widest time these digits can make. */
+        const val WIDEST = "0000"
 
         const val MINUTES_ALPHA = 0.55f
 
@@ -205,5 +216,12 @@ class SomethingDotClockView(
                 listOf(".###.", "#...#", ".###.", "#...#", ".###."),
                 listOf(".###.", "#...#", ".####", "....#", ".###."),
             )
+
+        /** The first and last column each digit uses. */
+        val GLYPH_COLUMNS: List<Pair<Int, Int>> =
+            GLYPHS.map { rows ->
+                val used = (0 until COLUMNS).filter { column -> rows.any { it[column] == '#' } }
+                used.first() to used.last()
+            }
     }
 }

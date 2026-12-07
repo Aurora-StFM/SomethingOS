@@ -36,7 +36,9 @@ All three layouts share the same clock and the same widget grid.
   `SomethingDotClockView` rather than with a font: our own digit shapes on
   a 5 × 5 grid of dots that overlap sideways (columns 0.68 of a dot apart)
   and touch vertically, hours white and minutes at 55 % (faded as one
-  layer), no colon, about 60 % of the width.
+  layer), no colon. As on NothingOS each digit is only as wide as its dots
+  (a 1 is narrow), digits are evenly spaced (0.75 of a dot) and the dots
+  are 4.5 % of the screen width, so the clock keeps its size all day.
   - **Always-on display:** NothingOS keeps the large clock full size and
     moves it down (about 12 % of the screen height), sliding it back up on
     waking; the time is drawn as outlines (rings for the dot face).
