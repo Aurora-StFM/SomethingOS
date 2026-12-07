@@ -65,6 +65,19 @@ Based on NothingOS 5's options.
 - **Colour:** "default" (no tint) or one of a row of colours taken from the
   wallpaper, scrollable for more.
 
+### Observed on NothingOS (4a Pro recording)
+
+- The Clock face sheet: a sideways carousel of face thumbnails, then a row
+  of four buttons (large / small size, left / centre alignment), then
+  colours (none, white, then colours from the wallpaper).
+- Some faces (e.g. Segmented, Wireframe) have an extra row of two styles
+  and a **Dynamic clock transition** on/off option.
+- **Expand widget area** (in the Widgets sheet) hides the clock face and
+  shows a taller widget grid instead, with only a small "time  date" line
+  at the top; the maintainer uses this day to day.
+- On the always-on display the widgets are drawn as white outlines on
+  black, and the clock face as thin outlines.
+
 ### How to build it
 
 - All faces ship in one SomethingOS clock plugin; SystemUI's clock registry
