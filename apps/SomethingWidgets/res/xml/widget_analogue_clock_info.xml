@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The SomethingOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- A 2 × 2 widget. updatePeriodMillis is 0: it keeps itself up to date (TextClock /
+     AnalogClock), so the system never needs to wake the app. previewLayout shows the real
+     widget, live, in the launcher's picker. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/widget_analogue_clock_description"
+    android:initialLayout="@layout/widget_analogue_clock"
+    android:minWidth="110dp"
+    android:minHeight="110dp"
+    android:previewLayout="@layout/widget_analogue_clock"
+    android:resizeMode="none"
+    android:targetCellWidth="2"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen|keyguard" />

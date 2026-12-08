@@ -23,6 +23,10 @@ PRODUCT_PACKAGES += \
     SomethingClocks \
     SomethingSystemUIOverlay
 
+# Home screen (and later lock screen) widgets (apps/SomethingWidgets)
+PRODUCT_PACKAGES += \
+    SomethingWidgets
+
 # Fonts (vendor/somethingos/fonts). Registered as font families in
 # fonts_customization.xml, which lives in our fork of packages/overlays/Lineage
 # (see manifests/somethingos.xml):

@@ -1,0 +1,19 @@
+//
+// SPDX-FileCopyrightText: 2026 The SomethingOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+// SomethingOS home screen (and, later, lock screen) widgets. Ordinary Android
+// AppWidgets, so any launcher or widget host can show them; see
+// docs/design/widgets.md. No special permissions, so it uses the public SDK.
+android_app {
+    name: "SomethingWidgets",
+    srcs: ["src/**/*.kt"],
+    resource_dirs: ["res"],
+    sdk_version: "current",
+    product_specific: true,
+}

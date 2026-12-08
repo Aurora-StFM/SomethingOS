@@ -93,6 +93,21 @@ fast-updating widgets such as a compass need special handling.
 
 ## Catalogue
 
+Built so far, in `apps/SomethingWidgets` (2 × 2 each, on the home screen
+now and offered for the lock screen once it hosts widgets):
+
+- **Digital clock:** hours over minutes in Doto (`somethingos-dot`), the
+  minutes dimmed; opens the clock app.
+- **Analogue clock:** on a circle, hour ticks, red second hand; opens the
+  clock app.
+- **Date:** day of the week in red over the day of the month in the serif
+  font; opens the calendar app.
+
+They use TextClock and AnalogClock, which the launcher keeps up to date
+itself, so no widget code runs to tick. Colours come from the system
+palette (`system_neutral1_*`), so they follow the SomethingOS style and
+light / dark theme.
+
 | Widget | Notes |
 | --- | --- |
 | Analogue clock | straightforward |

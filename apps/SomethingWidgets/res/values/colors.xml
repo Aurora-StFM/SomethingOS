@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The SomethingOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- Widget colours, from the system palette so they follow the SomethingOS style: in
+     Classic and Translucent SystemUI replaces the palette with NothingOS's greys
+     (SomethingPalette in frameworks_base), in Dynamic it's the wallpaper colours.
+     Light theme here, dark in values-night. -->
+<resources>
+    <color name="widget_background">@android:color/system_neutral1_50</color>
+    <color name="widget_text">@android:color/system_neutral1_900</color>
+    <color name="widget_text_secondary">@android:color/system_neutral1_500</color>
+    <color name="widget_tick">@android:color/system_neutral1_400</color>
+    <!-- Second hand and today's highlight -->
+    <color name="widget_accent">#FFE5322D</color>
+</resources>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The SomethingOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.somethingos.widgets">
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@drawable/ic_widgets"
+        android:supportsRtl="true">
+
+        <!-- Each widget is an AppWidgetProvider (a broadcast receiver) plus an
+             appwidget-provider description in res/xml. -->
+
+        <receiver
+            android:name=".DotClockWidget"
+            android:label="@string/widget_dot_clock"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_dot_clock_info" />
+        </receiver>
+
+        <receiver
+            android:name=".AnalogueClockWidget"
+            android:label="@string/widget_analogue_clock"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_analogue_clock_info" />
+        </receiver>
+
+        <receiver
+            android:name=".DateWidget"
+            android:label="@string/widget_date"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_date_info" />
+        </receiver>
+    </application>
+</manifest>

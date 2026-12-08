@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The SomethingOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- App name, shown as the group heading in the launcher's widget picker -->
+    <string name="app_name">SomethingOS widgets</string>
+    <!-- Widget names and descriptions in the widget picker -->
+    <string name="widget_dot_clock">Digital clock</string>
+    <string name="widget_dot_clock_description">Dot-matrix time</string>
+    <string name="widget_analogue_clock">Analogue clock</string>
+    <string name="widget_analogue_clock_description">Clock face with a second hand</string>
+    <string name="widget_date">Date</string>
+    <string name="widget_date_description">Today\'s day and date</string>
+</resources>
