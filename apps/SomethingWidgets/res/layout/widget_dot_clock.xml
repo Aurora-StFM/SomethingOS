@@ -3,7 +3,8 @@
      SPDX-FileCopyrightText: 2026 The SomethingOS Project
      SPDX-License-Identifier: Apache-2.0
 -->
-<!-- Digital clock: hours over minutes in the dot-matrix font (Doto, family somethingos-dot).
+<!-- Digital clock: hours over minutes, both white, in the dot-matrix font (Doto,
+     family somethingos-dot).
      The root's id is @android:id/background so launchers can animate and clip it. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/background"
@@ -39,5 +40,5 @@
         android:gravity="center"
         android:includeFontPadding="false"
         android:maxLines="1"
-        android:textColor="@color/widget_text_secondary" />
+        android:textColor="@color/widget_text" />
 </LinearLayout>

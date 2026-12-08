@@ -96,34 +96,60 @@ fast-updating widgets such as a compass need special handling.
 Built so far, in `apps/SomethingWidgets` (2 × 2 each, on the home screen
 now and offered for the lock screen once it hosts widgets):
 
-- **Digital clock:** hours over minutes in Doto (`somethingos-dot`), the
-  minutes dimmed; opens the clock app.
-- **Analogue clock:** on a circle, hour ticks, red second hand; opens the
-  clock app.
-- **Date:** day of the week in red over the day of the month in the serif
-  font; opens the calendar app.
+- **Digital clock:** hours over minutes in Doto (`somethingos-dot`), both
+  white; opens the clock app.
+- **Analogue clock:** a plain circle with two thick, rounded hands and a
+  small dot going round the edge for the seconds; opens the clock app.
+- **Date:** the day of the month, large in the serif font; opens the
+  calendar app.
 
 They use TextClock and AnalogClock, which the launcher keeps up to date
 itself, so no widget code runs to tick. Colours come from the system
 palette (`system_neutral1_*`), so they follow the SomethingOS style and
 light / dark theme.
 
-| Widget | Notes |
-| --- | --- |
-| Analogue clock | straightforward |
-| Digital clock | dot-matrix digits; straightforward |
-| World clock | straightforward |
-| Date | straightforward |
-| Countdown | straightforward |
-| Photos | straightforward |
-| Collector | photo cut-out; straightforward |
-| Away Time | timeline bar of time away from the device; needs usage stats (system app) |
-| Screen Time | needs usage stats (system app) |
-| Battery | this device plus connected Bluetooth devices; needs Bluetooth battery info |
-| Quick Settings | toggles such as flashlight and auto-rotate; needs system permissions |
-| Weather | needs a provider; Lineage has none. Open-Meteo is free with no account |
-| Sunrise / sunset curve | same weather provider |
-| Precipitation chance | same weather provider |
-| Pedometer | needs a step-counter sensor; not on the Tab S6 Lite, fine on phones with one |
-| Compass | needs faster updates than a normal widget |
-| Essential Space, Headlines, Fortunes | depend on Nothing's servers; skip or design our own equivalents |
+### NothingOS's widgets
+
+From NothingOS on the Phone (4a) Pro. Sizes are columns × rows; shapes are a
+circle (1 × 1), pill (2 × 1, 4 × 1), rounded square (2 × 2) or wide card
+(4 × 2). Several widgets come in variants of one size.
+
+| Widget | Variants (size) | Notes |
+| --- | --- | --- |
+| Away Time | 1×1, 2×1, 2×2, 4×2 | timeline of time away from the screen; usage stats |
+| Battery | Single 1×1, Multiple 2×2 | this device; Multiple adds Bluetooth devices |
+| Breathing break | For focus, For relax, For calm (2×2) | animated line art; opens a breathing exercise |
+| Camera | Shortcut 2×2 | opens a preset camera mode |
+| Clock | Analogue, Digital, World (2×2) | World: city name top left, time bottom left |
+| Collector | 2×2 (cut-out, square or circle) | photo cut-out of an object |
+| Compass | 1×1, 2×2 | needs fast updates |
+| Countdown | 2×2 | countdowns and count-ups |
+| Date | 2×2 | the day of the month in serif |
+| Essential News, Essential Space, Fortunes, Nothing Headlines, Nothing X | 2×2, Events and tasks 4×2 | Nothing's services; skip or design our own |
+| Glyph Timer | 1×1, 2×1, 2×2 | ties in with the Glyph timer |
+| Media Player | 2×2 | dot-matrix note icon; controls the current media |
+| Pedometer | Count, Progress, Streak (2×1), 2×2 | step counter |
+| Photos | 2×2 square, 2×2 circle | |
+| Quick Look | 2×2, 4×1 | day, date, weather, upcoming events |
+| Quick Settings | 1×1, 2×1, 2×2 | one toggle (flashlight, auto-rotate…) |
+| Recorder | Quick record 2×1 | |
+| Screen Time | Face 1×1, Time 2×1, Usage 2×1, 2×2 | usage stats |
+| Snake Game | 2×2 | playable |
+| Soundscapes | De-stress, Concentration, Sleep (2×2) | plays ambient sound for 30 min |
+| Weather | Conditions 1×1, Circle 2×2, Square 2×2, Combo 2×2, Forecast 4×2, Sunrise and sunset 2×1, Air quality 2×1 | needs a weather provider |
+
+### Widget picker
+
+NothingOS's launcher replaces Android's picker (part of the launcher work,
+see [home-screen.md](home-screen.md)):
+
+- A bottom sheet titled **Widgets** with a search field.
+- Nothing's widgets first, as a two-column grid of tiles: a small icon top
+  left, a cropped preview, the name below.
+- Tapping a tile opens a sheet for that widget: its variants side by side
+  as a swipeable row (page dots below), each with its name, size and a
+  one-line description, and the preview at real proportions.
+- Then other apps' widgets as a list of rows (icon, name, "N widgets"),
+  each expanding.
+- A separate page for community widgets ("Essential Apps"), with an
+  **Explore more** link.

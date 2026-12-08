@@ -17,12 +17,12 @@ class DotClockWidget : SomethingWidget(R.layout.widget_dot_clock) {
     override fun tapIntent(context: Context) = clockIntent()
 }
 
-/** Analogue clock with a red second hand, on a 2×2 circle. Tap: clock app. */
+/** Analogue clock, two thick hands and a seconds dot, on a 2×2 circle. Tap: clock app. */
 class AnalogueClockWidget : SomethingWidget(R.layout.widget_analogue_clock) {
     override fun tapIntent(context: Context) = clockIntent()
 }
 
-/** Day of the week over the day of the month, on a 2×2 square. Tap: the calendar app. */
+/** The day of the month in serif, on a 2×2 square. Tap: the calendar app. */
 class DateWidget : SomethingWidget(R.layout.widget_date) {
     // The calendar app opens on today by itself; a link to a specific day would go stale,
     // as this intent is only set when the widget is added.

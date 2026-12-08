@@ -3,8 +3,10 @@
      SPDX-FileCopyrightText: 2026 The SomethingOS Project
      SPDX-License-Identifier: Apache-2.0
 -->
-<!-- Analogue clock on a circle. AnalogClock turns the hand drawables itself; each hand is
-     drawn pointing at 12 on the same square as the dial. -->
+<!-- Analogue clock on a plain circle (no ticks, as on NothingOS). AnalogClock turns the hand
+     drawables itself; each is drawn pointing at 12 on the same 200 × 200 square. The "second
+     hand" is just a small dot near the edge. AnalogClock needs a dial to size itself from, so
+     the dial is an empty shape. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/background"
     android:layout_width="match_parent"
@@ -17,7 +19,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_gravity="center"
-        android:dial="@drawable/analogue_dial"
+        android:dial="@drawable/analogue_dial_empty"
         android:hand_hour="@drawable/analogue_hand_hour"
         android:hand_minute="@drawable/analogue_hand_minute"
         android:hand_second="@drawable/analogue_hand_second" />

@@ -11,7 +11,4 @@
     <color name="widget_background">@android:color/system_neutral1_50</color>
     <color name="widget_text">@android:color/system_neutral1_900</color>
     <color name="widget_text_secondary">@android:color/system_neutral1_500</color>
-    <color name="widget_tick">@android:color/system_neutral1_400</color>
-    <!-- Second hand and today's highlight -->
-    <color name="widget_accent">#FFE5322D</color>
 </resources>

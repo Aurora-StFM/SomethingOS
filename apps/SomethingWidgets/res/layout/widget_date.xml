@@ -3,7 +3,7 @@
      SPDX-FileCopyrightText: 2026 The SomethingOS Project
      SPDX-License-Identifier: Apache-2.0
 -->
-<!-- Date: the day of the week over the day of the month (serif, as NothingOS's titles). -->
+<!-- Date: the day of the month, large in the serif font, as on NothingOS. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/background"
     android:layout_width="match_parent"
@@ -13,16 +13,6 @@
     android:gravity="center"
     android:orientation="vertical"
     android:padding="@dimen/widget_padding">
-
-    <TextClock
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:format12Hour="EEE"
-        android:format24Hour="EEE"
-        android:includeFontPadding="false"
-        android:textAllCaps="true"
-        android:textColor="@color/widget_accent"
-        android:textSize="16sp" />
 
     <TextClock
         android:layout_width="match_parent"
