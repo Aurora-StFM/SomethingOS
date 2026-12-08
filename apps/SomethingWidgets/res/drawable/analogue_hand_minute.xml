@@ -11,7 +11,7 @@
     android:viewportHeight="200">
     <path
         android:pathData="M100,100L100,30"
-        android:strokeColor="@color/widget_text"
+        android:strokeColor="@color/widget_minute_hand"
         android:strokeWidth="12"
         android:strokeLineCap="round" />
 </vector>

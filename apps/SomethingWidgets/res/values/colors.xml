@@ -11,6 +11,6 @@
     <color name="widget_background">@android:color/system_neutral1_50</color>
     <color name="widget_text">@android:color/system_neutral1_900</color>
     <color name="widget_text_secondary">@android:color/system_neutral1_500</color>
-    <!-- The analogue clock's seconds dot -->
-    <color name="widget_seconds">@android:color/system_neutral1_500</color>
+    <!-- The analogue clock's minute hand: in light theme the same as the hour hand -->
+    <color name="widget_minute_hand">@color/widget_text</color>
 </resources>
