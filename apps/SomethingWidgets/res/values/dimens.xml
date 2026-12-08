@@ -8,4 +8,7 @@
          other widgets on the home screen. -->
     <dimen name="widget_corner_radius">@android:dimen/system_app_widget_background_radius</dimen>
     <dimen name="widget_padding">12dp</dimen>
+    <!-- The digital clock's digits sit well inside the square (about 60% of its width on
+         NothingOS), so it gets more room around them. -->
+    <dimen name="widget_padding_clock">30dp</dimen>
 </resources>
