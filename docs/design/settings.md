@@ -107,6 +107,15 @@ empty:
     dot-matrix font instead of the serif. That's all it changes. Stored in
     `Settings.Secure` `somethingos_dot_titles`; the current page's title
     changes as soon as it's switched.
+  - **Developer info overlay** (SomethingOS only, while in development):
+    a small see-through overlay at the bottom of the screen with the
+    SomethingOS version, device, LineageOS and Android versions, and the
+    commit of each SomethingOS repo in the build (`ro.somethingos.commit.*`,
+    recorded by `config/version.mk`), so screenshots show which build they
+    came from. Drawn by SystemUI (`SomethingDevInfoOverlay`), hidden when
+    the screen is off or on the always-on display. `Settings.Secure`
+    `somethingos_dev_info_overlay`, on unless turned off; remove before a
+    release.
   - NothingOS also lists AirPods support and Glyph Progress here; not
     planned yet.
 - Gestures
