@@ -3,27 +3,48 @@
      SPDX-FileCopyrightText: 2026 The SomethingOS Project
      SPDX-License-Identifier: Apache-2.0
 -->
-<!-- Date: the day of the month, large in the serif font, as on NothingOS. -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@android:id/background"
+<!-- Date, as on NothingOS: the day of the week small and red in the top right corner,
+     the day of the month large in the serif font.
+     The outer frame fills the cell the launcher gives the widget; the inner view
+     (@android:id/background) is sized to a square in code (SomethingWidget), so the widget
+     keeps its shape when the launcher's cells aren't square. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@drawable/widget_background_square"
-    android:clipToOutline="true"
-    android:gravity="center"
-    android:orientation="vertical"
-    android:padding="@dimen/widget_padding">
+    android:layout_height="match_parent">
 
-    <TextClock
+    <FrameLayout
+        android:id="@android:id/background"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:autoSizeTextType="uniform"
-        android:fontFamily="somethingos-serif"
-        android:format12Hour="d"
-        android:format24Hour="d"
-        android:gravity="center"
-        android:includeFontPadding="false"
-        android:maxLines="1"
-        android:textColor="@color/widget_text" />
-</LinearLayout>
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        android:background="@drawable/widget_background_square"
+        android:clipToOutline="true"
+        android:padding="@dimen/widget_padding_date">
+
+        <!-- The day of the week, small and red, top right -->
+        <TextClock
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:fontFamily="somethingos-serif"
+            android:format12Hour="EEE"
+            android:format24Hour="EEE"
+            android:includeFontPadding="false"
+            android:textColor="@color/widget_accent"
+            android:textSize="15sp" />
+
+        <!-- The day of the month, large, filling the middle -->
+        <TextClock
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="@dimen/widget_date_number_margin"
+            android:autoSizeTextType="uniform"
+            android:fontFamily="somethingos-serif"
+            android:format12Hour="d"
+            android:format24Hour="d"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textColor="@color/widget_text" />
+    </FrameLayout>
+</FrameLayout>

@@ -5,40 +5,48 @@
 -->
 <!-- Digital clock: hours over minutes, both white, in the dot-matrix font (Doto,
      family somethingos-dot).
-     The root's id is @android:id/background so launchers can animate and clip it. -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@android:id/background"
+     The outer frame fills the cell the launcher gives the widget; the inner view
+     (@android:id/background) is sized to a square in code (SomethingWidget), so the widget
+     keeps its shape when the launcher's cells aren't square. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@drawable/widget_background_square"
-    android:clipToOutline="true"
-    android:gravity="center"
-    android:orientation="vertical"
-    android:padding="@dimen/widget_padding_clock">
+    android:layout_height="match_parent">
 
-    <TextClock
+    <LinearLayout
+        android:id="@android:id/background"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:autoSizeTextType="uniform"
-        android:fontFamily="somethingos-dot"
-        android:format12Hour="hh"
-        android:format24Hour="HH"
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        android:background="@drawable/widget_background_square"
+        android:clipToOutline="true"
         android:gravity="center"
-        android:includeFontPadding="false"
-        android:maxLines="1"
-        android:textColor="@color/widget_text" />
+        android:orientation="vertical"
+        android:padding="@dimen/widget_padding_clock">
 
-    <TextClock
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:autoSizeTextType="uniform"
-        android:fontFamily="somethingos-dot"
-        android:format12Hour="mm"
-        android:format24Hour="mm"
-        android:gravity="center"
-        android:includeFontPadding="false"
-        android:maxLines="1"
-        android:textColor="@color/widget_text" />
-</LinearLayout>
+        <TextClock
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:autoSizeTextType="uniform"
+            android:fontFamily="somethingos-dot"
+            android:format12Hour="hh"
+            android:format24Hour="HH"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textColor="@color/widget_text" />
+
+        <TextClock
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:autoSizeTextType="uniform"
+            android:fontFamily="somethingos-dot"
+            android:format12Hour="mm"
+            android:format24Hour="mm"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textColor="@color/widget_text" />
+    </LinearLayout>
+</FrameLayout>

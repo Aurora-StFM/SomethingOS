@@ -13,4 +13,6 @@
     <color name="widget_text_secondary">@android:color/system_neutral1_500</color>
     <!-- The analogue clock's minute hand: in light theme the same as the hour hand -->
     <color name="widget_minute_hand">@color/widget_text</color>
+    <!-- The day of the week on the Date widget, the analogue clock's seconds dot -->
+    <color name="widget_accent">#FFE5322D</color>
 </resources>

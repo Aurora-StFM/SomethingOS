@@ -11,4 +11,7 @@
     <!-- The digital clock's digits sit well inside the square (about 60% of its width on
          NothingOS), so it gets more room around them. -->
     <dimen name="widget_padding_clock">30dp</dimen>
+    <dimen name="widget_padding_date">14dp</dimen>
+    <!-- Room above the date's number for the day of the week -->
+    <dimen name="widget_date_number_margin">10dp</dimen>
 </resources>

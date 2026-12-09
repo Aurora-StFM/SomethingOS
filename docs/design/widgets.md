@@ -98,10 +98,15 @@ now and offered for the lock screen once it hosts widgets):
 
 - **Digital clock:** hours over minutes in Doto (`somethingos-dot`), both
   white; opens the clock app.
-- **Analogue clock:** a plain circle with two thick, rounded hands and a
-  small dot going round the edge for the seconds; opens the clock app.
-- **Date:** the day of the month, large in the serif font; opens the
-  calendar app.
+- **Analogue clock:** a plain circle with two thick, rounded hands (the
+  minute hand lighter in dark theme) and a small red dot going round the
+  edge for the seconds; opens the clock app.
+- **Date:** the day of the week, small and red in the serif font, top
+  right; the day of the month large below; opens the calendar app.
+
+Each widget's shape is sized in code to the largest square that fits the
+cell (`SomethingWidget`, one layout per size the launcher may use), so it
+stays a square or circle even where the launcher's cells aren't square.
 
 They use TextClock and AnalogClock, which the launcher keeps up to date
 itself, so no widget code runs to tick. Colours come from the system
