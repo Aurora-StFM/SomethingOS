@@ -113,17 +113,24 @@ first (this trips Knox). Run everything from `out/target/product/gta4xlveu/`.
    ```
 7. **If the old system had a screen lock**, Android 15 and later keep
    factory reset protection (FRP) on after the format, and setting a screen
-   lock fails ("Cannot change credential while factory reset protection is
-   active" in `adb logcat`). LineageOS's setup wizard can't turn it off, so
-   remove the screen lock on the old system before switching, or blank the
-   FRP partition from the recovery (Advanced → Enable ADB); Android formats
-   it again on the next boot:
+   lock fails ("Screen lock already changed", and "Cannot change credential
+   while factory reset protection is active" in `adb logcat`). LineageOS's
+   setup wizard can't turn it off. Remove the screen lock on the old system
+   before switching, or, once SomethingOS is running (userdebug builds),
+   blank the FRP partition and reboot; Android formats it again at boot:
    ```bash
-   adb shell "dd if=/dev/zero of=$(adb shell getprop ro.frp.pst) bs=4096"
+   adb root
+   adb shell settings get global secure_frp_mode   # 1 = FRP on
+   adb shell "dd if=/dev/zero of=\$(getprop ro.frp.pst) bs=4096"
+   adb shell sync
+   adb reboot
    ```
-   `ro.frp.pst` is the FRP partition's path; on the Tab S6 Lite it's
-   `/dev/block/persistent`. Read it while the old system or SomethingOS is
-   running, as the recovery may not set it.
+   `dd` ends with "No space left on device" when it reaches the end of the
+   partition, which is expected. After the reboot `secure_frp_mode` is `0`.
+   Do this from the running system, not the recovery: `ro.frp.pst` points
+   through `/dev/block/bootdevice` (on the Tab S6 Lite,
+   `/dev/block/persistent`), which the LineageOS 24 recovery doesn't have,
+   so `dd` there writes an ordinary file instead.
 8. The first boot takes a few minutes. Check it's SomethingOS:
    `adb shell getprop ro.somethingos.version`.
 
