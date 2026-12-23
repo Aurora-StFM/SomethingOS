@@ -119,8 +119,11 @@ first (this trips Knox). Run everything from `out/target/product/gta4xlveu/`.
    FRP partition from the recovery (Advanced → Enable ADB); Android formats
    it again on the next boot:
    ```bash
-   adb shell "dd if=/dev/zero of=/dev/block/by-name/frp bs=4096"
+   adb shell "dd if=/dev/zero of=$(adb shell getprop ro.frp.pst) bs=4096"
    ```
+   `ro.frp.pst` is the FRP partition's path; on the Tab S6 Lite it's
+   `/dev/block/persistent`. Read it while the old system or SomethingOS is
+   running, as the recovery may not set it.
 8. The first boot takes a few minutes. Check it's SomethingOS:
    `adb shell getprop ro.somethingos.version`.
 

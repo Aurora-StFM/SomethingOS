@@ -322,6 +322,7 @@ somethingos_qs_layout` resets.
   Android's 474dp, capped at half the screen, gave 376dp in portrait on an
   800dp tablet but 474dp in landscape, so every square tile was about a
   quarter bigger in landscape.
-- **Sides:** see [lockscreen.md](lockscreen.md): notifications centred in
-  portrait and on the right in landscape; Quick Settings always opens on the
-  right (Android fixes it there).
+- **Sides:** in landscape the pulled-down notifications are on the left and
+  Quick Settings on the right, as in the sketch; in portrait notifications
+  are centred. The lock screen puts its notifications on the right in
+  landscape (see [lockscreen.md](lockscreen.md)).

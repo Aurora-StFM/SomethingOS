@@ -84,10 +84,12 @@ All three layouts share the same clock and the same widget grid.
       `somethingos_config_notificationShadeCentered` (true from
       `values-w600dp-port` in the `frameworks_base` fork, which adds the
       centred position);
-    - landscape: right, via `config_notificationShadeOnTopEnd` in
-      `rro/SomethingSystemUIOverlay/res/values-land` (Android only does this
-      from 1200dp wide). Quick Settings opens on the right as well (Android
-      fixes it there).
+    - landscape: the pulled-down shade keeps Android's sides (notifications
+      left, Quick Settings right, as in the Quick Settings tablet sketch),
+      but on the lock screen with no shade open notifications go on the
+      right, beside the clock: `somethingos_config_lockscreenNotificationsOnEnd`
+      (true from `values-w600dp-land` in the fork), used by the
+      notification container and the lock screen's pop-up placement.
   - **Sizes** (from the sketch): 8 % of the screen height above the clock
     in both orientations, 32dp between the clock and the notifications in
     portrait. Notifications have their own width,
