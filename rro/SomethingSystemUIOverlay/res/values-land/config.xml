@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The SomethingOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Landscape on wide screens (tablets): notifications on the right, beside the lock
+         screen clock on the left. Moves the lock screen notification list, pop-up
+         notifications and the pulled-down notification shade together. Android only does this
+         from 1200dp wide (values-sw1200dp in SystemUI). Ignored when the shade is full width
+         (narrow screens). -->
+    <bool name="config_notificationShadeOnTopEnd">true</bool>
+</resources>

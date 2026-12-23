@@ -75,6 +75,19 @@ All three layouts share the same clock and the same widget grid.
   - **Landscape:** always two columns, the clock on the left and
     notifications on the right (Android's desktop-mode layouts), so the
     clock doesn't move when notifications arrive.
+  - **Which side notifications go on** isn't part of the lock screen
+    layout: SystemUI decides it once for the lock screen list, pop-up
+    notifications and the pulled-down notification shade
+    (`ShadeModeInteractor.notificationStackHorizontalAlignment`, Dual Shade:
+    left by default). SomethingOS sets it per orientation:
+    - portrait tablets: centred, via our
+      `somethingos_config_notificationShadeCentered` (true from
+      `values-w600dp-port` in the `frameworks_base` fork, which adds the
+      centred position);
+    - landscape: right, via `config_notificationShadeOnTopEnd` in
+      `rro/SomethingSystemUIOverlay/res/values-land` (Android only does this
+      from 1200dp wide). Quick Settings opens on the right as well (Android
+      fixes it there).
   - Phones keep Android's narrow layout: the large clock switches to the
     small one when notifications arrive. To check against NothingOS.
   - Not built yet: the widget grid under the clock (see
