@@ -60,12 +60,28 @@ All three layouts share the same clock and the same widget grid.
     own view, so they move together. SystemUI's own region centres the clock
     vertically and only shows a date if a smartspace plugin is installed,
     which LineageOS doesn't have.
-- **Layouts:** SystemUI describes the lock screen with "blueprints".
-  - Landscape builds on the existing split-shade lock screen, which already
-    puts the clock left and notifications right.
-  - Portrait and phone get a SomethingOS blueprint that keeps the large
-    clock above the widgets and notifications.
-  - Needs our `frameworks_base` fork (in place since the font restart).
+- **Layouts:** the Compose lock screen picks a layout in
+  `LockscreenUpperRegionElementProvider` (`frameworks_base`): a narrow one
+  for phones and a wide one for tablets (dual shade and a window of at least
+  Android's "medium" size). Android's wide layout puts notifications in a
+  left column and moves the clock into a right one as soon as a
+  notification arrives, in both orientations. SomethingOS changes the wide
+  layout for tablets (not desktop mode or split shade):
+  - **Portrait:** one centred column in every state
+    (`SomethingClockAbove_NotifsBelow`): the clock region at its own height
+    at the top, then media and notifications at the notification panel's
+    width. The large clock stays large. Clock faces that fill their region
+    (not ours) are capped at half the screen height.
+  - **Landscape:** always two columns, the clock on the left and
+    notifications on the right (Android's desktop-mode layouts), so the
+    clock doesn't move when notifications arrive.
+  - Phones keep Android's narrow layout: the large clock switches to the
+    small one when notifications arrive. To check against NothingOS.
+  - Not built yet: the widget grid under the clock (see
+    [widgets.md](widgets.md)).
+  - To check on the tablet: on the always-on display the large clock moves
+    down (about 12 % of the screen height); in portrait the notification
+    icons sit just under the clock's normal position, so they may overlap.
 - **Widgets:** see [widgets.md](widgets.md).
 
 ## Clock faces
