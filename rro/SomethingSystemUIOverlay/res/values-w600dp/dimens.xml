@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The SomethingOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- The floating Quick Settings and notification panels are the same width in both
+         orientations. Android uses 412dp or 474dp here, but also limits the panel to half the
+         screen, so on a portrait tablet (800dp) it's 376dp and in landscape it grew to 474dp,
+         enlarging every (square) Quick Settings tile. 376dp is the portrait width, and the width
+         Android itself uses for tablets with desktop sizing. Set for sw600dp, w600dp and w720dp
+         because SystemUI defines it for each. -->
+    <dimen name="shade_panel_width">376dp</dimen>
+</resources>

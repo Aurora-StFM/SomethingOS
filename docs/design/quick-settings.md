@@ -313,3 +313,15 @@ Test without edit mode: `adb shell settings put secure somethingos_qs_layout
 '{"cards":["internet"],"volume":-1,"brightness":-1}'` shows the Internet
 tile as a card (it must be wide first); `adb shell settings delete secure
 somethingos_qs_layout` resets.
+
+## Tablets
+
+- **Panel width:** the floating Quick Settings and notification panels are
+  376dp wide in both orientations (`shade_panel_width` in
+  `rro/SomethingSystemUIOverlay/res/values-{sw600dp,w600dp,w720dp}`).
+  Android's 474dp, capped at half the screen, gave 376dp in portrait on an
+  800dp tablet but 474dp in landscape, so every square tile was about a
+  quarter bigger in landscape.
+- **Sides:** see [lockscreen.md](lockscreen.md): notifications centred in
+  portrait and on the right in landscape; Quick Settings always opens on the
+  right (Android fixes it there).
