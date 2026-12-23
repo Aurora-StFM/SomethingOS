@@ -86,6 +86,20 @@ free resizing, and it shows on a separate page with its own edit screen.
    landscape**.
 6. Phones, after tablets.
 
+**Built (steps 1 to 3, tablets):** `somethingos/SomethingLockscreenWidgets.kt`
+(layout, hosting, tiles) and `SomethingLockscreenWidgetGrid.kt` (drawing) in
+the fork's SystemUI, placed by `LockscreenUpperRegionElementProvider`. With
+no widgets placed nothing is drawn. Until the edit screen exists, the layout
+is set by hand in the secure setting `somethingos_lockscreen_widgets`:
+entries `kind:target@column,row,width,height` separated by `;`, where kind
+is `app` (a provider from `org.somethingos.widgets`; SystemUI adds `#id`
+once bound) or `tile` (a Quick Settings tile spec). For example:
+
+```bash
+adb shell "settings put secure somethingos_lockscreen_widgets 'app:org.somethingos.widgets/.DotClockWidget@0,0,2,2;tile:flashlight@2,0,1,1;tile:rotation@3,0,1,1;tile:wifi@2,1,2,1'"
+adb shell settings delete secure somethingos_lockscreen_widgets   # back to no widgets
+```
+
 ### SomethingOS widgets are ordinary Android widgets
 
 Our widgets ship as standard AppWidgets in their own app (working name
