@@ -96,7 +96,7 @@ is `app` (a provider from `org.somethingos.widgets`; SystemUI adds `#id`
 once bound) or `tile` (a Quick Settings tile spec). For example:
 
 ```bash
-adb shell "settings put secure somethingos_lockscreen_widgets 'app:org.somethingos.widgets/.DotClockWidget@0,0,2,2;tile:flashlight@2,0,1,1;tile:rotation@3,0,1,1;tile:wifi@2,1,2,1'"
+adb shell "settings put secure somethingos_lockscreen_widgets 'app:org.somethingos.widgets/.DotClockWidget@0,0,2,2;tile:flashlight@2,0,1,1;tile:rotation@3,0,1,1;tile:internet@2,1,2,1'"
 adb shell settings delete secure somethingos_lockscreen_widgets   # back to no widgets
 ```
 
