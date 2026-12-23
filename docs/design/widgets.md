@@ -2,79 +2,89 @@
 
 The most important property is **customisability**: users pick, arrange,
 resize and remove widgets freely. Long term we want three kinds of widget
-side by side:
+side by side (on the lock screen, like NothingOS, only our chosen widgets
+at first):
 
 1. Our own SomethingOS widgets (the catalogue below).
 2. Any app's normal Android widgets.
 3. Community widgets.
 
-## Grid and editing
+## How NothingOS does it
 
-- A grid under the clock with four cell shapes: **circle** (1×1),
-  **pill** (1×2 and 2×1) and **rounded square** (2×2).
-- An edit mode: remove button on each widget, drag to rearrange,
-  Cancel / Done, and a **Widgets** sheet (below).
-- **Expand widget area** toggle: hides the main clock and gives its space to
-  widgets.
-- **Expand widget area in landscape** toggle: on tablets in landscape, uses
-  the empty area under the left column for more widgets. Separate from the
-  first toggle, so landscape can have extra widgets while portrait keeps the
-  big clock.
+From screen recordings of NothingOS on the Phone (4a) Pro (December 2026):
 
-## Customising the lock screen
+- **Grid:** 4 columns. Widgets sit at fixed cells; empty cells are allowed.
+  Sizes are 1 × 1, 2 × 1, 1 × 2 and 2 × 2, as circles / pills or rounded
+  squares depending on the widget; each widget offers its own set of sizes.
+- **Normal:** the big clock, then a 4 × 2 grid (for example two 2 × 2
+  widgets side by side).
+- **Expand widget area** (toggle): the big clock is replaced by a small
+  "23:51 Wed 23 Dec" line and the grid gets more rows.
+- **Notifications** go below the grid; the clock and widgets don't move or
+  resize when they arrive.
+- **Look:** the same as the home screen widgets (translucent, tinted by the
+  wallpaper on NothingOS).
+- **Only Nothing's chosen widgets** can be added, not other apps'.
+- **Tapping:** widgets that open an app ask to unlock first; Quick Settings
+  widgets work without unlocking.
+- **Quick Settings widget:** 1 × 1 (circle, icon), 2 × 1 (pill, icon and
+  label) or 2 × 2 (big circle, icon and label). Adding one opens a "Quick
+  settings widget" list of every Quick Settings tile, system and apps'
+  (Wi-Fi, Bluetooth, Torch, Auto-rotate, … and third-party tiles), and the
+  widget then works as that tile.
+
+### Editing
+
+- Long-press the lock screen, unlock, and an edit screen opens over the
+  lock screen's wallpaper: **Cancel** and **Done** at the top, the date line
+  in a frame, the grid in a frame, a red **−** on each widget, a wallpaper
+  button bottom left and a style button bottom right.
+- A **Widgets** sheet at the bottom: the Expand widget area toggle, then a
+  two-column, scrolling picker (icon top left, cropped preview, name).
+- Tapping a widget in the picker opens its sheet: one page per size
+  (swipe, page dots), each with its size and a one-line description, and
+  the preview at real proportions. Drag the size you want into the grid.
+- No room: "Not enough space, please remove a widget first."
+
+### Tablets
 
 ![Tablet lock screen edit sketch, landscape and portrait](lockscreen-edit-tablet.png)
 
-- **Entry:** long-press an empty part of the lock screen until a
-  **Customise lock screen** button pops up; tap it. Android asks for the PIN
-  first, so nobody can change the lock screen of a locked device.
-- The lock screen stays visible while editing, with a sheet over part of
-  it:
-  - **landscape:** a card at the bottom right, leaving the clock and
-    widgets on the left in view;
-  - **portrait:** a card at the bottom centre, below the clock and widgets.
-- The **Widgets** sheet has the two Expand toggles at the top, then the
-  widget picker as a scrollable two-column grid of previews.
-- Tapping the clock opens the **Clock face** sheet in the same card style
-  (see [lockscreen.md](lockscreen.md#clock-faces)).
+- For now the same as NothingOS: the big clock, then a 4 × 2 grid, in the
+  column from [lockscreen.md](lockscreen.md) (portrait: under the clock;
+  landscape: the left column).
+- The edit sheet is a card: bottom right in landscape, bottom centre in
+  portrait, leaving the clock and widgets in view.
+- **Expand widget area in landscape** (second toggle): uses the empty space
+  under the left column for more widgets, so landscape can have extra
+  widgets while portrait keeps the big clock. Exact behaviour to be decided.
 
 ## How to build it
 
-LineageOS 24.0's SystemUI already contains a full lock screen widget system
-(the "glanceable hub", `packages/SystemUI/src/com/android/systemui/communal`),
-switched off by default with `config_communalServiceEnabled`. It already has:
+Our own widget grid in the `frameworks_base` fork, not Android's glanceable
+hub. The hub (`packages/SystemUI/src/com/android/systemui/communal`, its
+flags already on in LineageOS 24.0, off through `config_communalServiceEnabled`)
+stores widgets as an ordered list with a height each, so it can't leave gaps
+or place widgets at fixed cells; it's built around any app's widgets and
+free resizing, and it shows on a separate page with its own edit screen.
 
-- an AppWidget host that runs widgets from any app;
-- a Room database storing the layout, with per-widget spans;
-- an edit activity with picker, remove, rearrange and widget configuration;
-- lock screen rules: widget categories (`WIDGET_CATEGORY_KEYGUARD`) and an
-  allowlist (`config_communalWidgetAllowlist`).
-
-Plan:
-
-1. Turn it on with an overlay in `vendor/somethingos` as a working baseline.
-2. Render its grid inline under the clock instead of as a separate
-   swipe-to page (`frameworks_base` fork).
-3. Restyle cells to the circle / pill / square shapes and the edit mode to
-   the SomethingOS look.
-4. Add the two Expand widget area toggles.
-
-### Edit mode
-
-NothingOS does this the same way Android does: the long-press button opens
-a separate customisation app ("Nothing Wallpaper"), not a screen inside
-SystemUI. We follow that:
-
-- Android's long-press "Customise lock screen" button already launches the
-  wallpaper and customisation app (Wallpaper & style, the AOSP
-  `ThemePicker` / `WallpaperPicker2` apps) after unlocking.
-- SomethingOS forks that app into its own customisation app (working name
-  **Something Wallpaper**) that holds lock screen edit mode, the Widgets and
-  Clock face sheets, wallpapers, and the Theme & Style page (see
-  [theme-and-style.md](theme-and-style.md)).
-- It shows a live preview of the lock screen, which SystemUI already
-  renders for this app, with our sheets over it. Widget changes go through
-  the hub's widget storage, clock changes through the clock settings.
+1. **Grid on the lock screen:** a `somethingos` lock screen element under
+   the clock (where the 32dp gap is in the tablet layout), 4 columns,
+   storing each widget's cell and size (for example as JSON in a secure
+   setting).
+2. **App widgets** (clocks, date, battery, …) stay ordinary Android widgets
+   in `apps/SomethingWidgets`, so the home screen uses the same ones.
+   SystemUI hosts them on the lock screen (an `AppWidgetHost`), and only
+   offers SomethingOS's catalogue. Tapping one asks to unlock, then runs its
+   action.
+3. **Quick Settings widgets** are drawn by SystemUI itself from a Quick
+   Settings tile (any tile, system or app), so they work without unlocking.
+4. **Edit screen:** a SystemUI activity in the NothingOS style, opened by
+   the long-press "Customise lock screen" button after unlocking, reusing
+   the drag-into-a-grid code from the Quick Settings edit mode.
+5. **Expand widget area** and, on tablets, **Expand widget area in
+   landscape**.
+6. Phones, after tablets.
 
 ### SomethingOS widgets are ordinary Android widgets
 
@@ -82,7 +92,8 @@ Our widgets ship as standard AppWidgets in their own app (working name
 **SomethingWidgets**). This means:
 
 - they work on the lock screen *and* the home screen with the same code;
-- third-party widgets work in the same grid;
+- other apps' widgets could be allowed later without a new system (the
+  lock screen offers only our catalogue, as NothingOS does);
 - community widgets are simply apps that provide widgets. We can publish a
   small kit (shape guidelines, sizes, an open-licence dot-matrix font) so
   they fit in.
