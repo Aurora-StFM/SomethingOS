@@ -88,6 +88,12 @@ All three layouts share the same clock and the same widget grid.
       `rro/SomethingSystemUIOverlay/res/values-land` (Android only does this
       from 1200dp wide). Quick Settings opens on the right as well (Android
       fixes it there).
+  - **Sizes** (from the sketch): 8 % of the screen height above the clock
+    in both orientations, 32dp between the clock and the notifications in
+    portrait. Notifications have their own width,
+    `somethingos_notification_panel_width` in `frameworks_base`: 440dp on
+    portrait tablets, 560dp in landscape (also the pop-ups and the
+    pulled-down notification panel); Quick Settings stays 376dp.
   - Phones keep Android's narrow layout: the large clock switches to the
     small one when notifications arrive. To check against NothingOS.
   - Not built yet: the widget grid under the clock (see

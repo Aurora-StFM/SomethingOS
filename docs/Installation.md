@@ -111,7 +111,17 @@ first (this trips Knox). Run everything from `out/target/product/gta4xlveu/`.
    adb shell "dd if=/tmp/dtbo.img of=/dev/block/by-name/dtbo bs=1M && sync"
    adb reboot
    ```
-7. The first boot takes a few minutes. Check it's SomethingOS:
+7. **If the old system had a screen lock**, Android 15 and later keep
+   factory reset protection (FRP) on after the format, and setting a screen
+   lock fails ("Cannot change credential while factory reset protection is
+   active" in `adb logcat`). LineageOS's setup wizard can't turn it off, so
+   remove the screen lock on the old system before switching, or blank the
+   FRP partition from the recovery (Advanced → Enable ADB); Android formats
+   it again on the next boot:
+   ```bash
+   adb shell "dd if=/dev/zero of=/dev/block/by-name/frp bs=4096"
+   ```
+8. The first boot takes a few minutes. Check it's SomethingOS:
    `adb shell getprop ro.somethingos.version`.
 
 If it doesn't boot, boot the recovery, enable ADB and pull
