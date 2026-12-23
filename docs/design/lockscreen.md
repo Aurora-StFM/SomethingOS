@@ -92,9 +92,10 @@ All three layouts share the same clock and the same widget grid.
     small one when notifications arrive. To check against NothingOS.
   - Not built yet: the widget grid under the clock (see
     [widgets.md](widgets.md)).
-  - To check on the tablet: on the always-on display the large clock moves
-    down (about 12 % of the screen height); in portrait the notification
-    icons sit just under the clock's normal position, so they may overlap.
+  - The Tab S6 Lite (LCD) has no always-on display. On a tablet that has
+    one, check portrait: the large clock moves down on the always-on display
+    (about 12 % of the screen height) and the notification icons sit just
+    under its normal position, so they may overlap.
 - **Widgets:** see [widgets.md](widgets.md).
 
 ## Clock faces
