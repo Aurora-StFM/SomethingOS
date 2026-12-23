@@ -101,6 +101,14 @@ So:
     `org.somethingos.clocks` to the clock plugin packages its picker loads
     (`ClockRegistryProvider.kt`; the picker has its own list, separate from
     SystemUI's `config_pluginAllowlist`).
+  - `android_packages_apps_Launcher3` (home screen): phones get only
+    NothingOS's 4 × 7 (default) and 5 × 8 grids (`res/xml/device_profiles.xml`,
+    plus the 4 × 7 database in `LauncherFiles.java`). LineageOS 24.0's
+    launcher is Launcher3 itself; Trebuchet stops at 23.2.
+  - `android_device_samsung_gta4xlveu` (a device tree, so it's listed in
+    `manifests/gta4xlveu.xml`, not `somethingos.xml`; forked from
+    gta4xlve-dev, branch `somethingos-24.0` on their `lineage-24.0`): the
+    install writes `dtbo` through `/dev/block/by-name` (`releasetools.py`).
   - `android_frameworks_base` (SystemUI and the framework; also the base for
     the lock screen work): SystemUI restarts itself when the font changes
     (`packages/SystemUI/src/com/android/systemui/somethingos/SomethingFontRestart.java`,
@@ -218,11 +226,12 @@ Current values: `com.android.systemui.scene_container` and `dual_shade` on
 
 ## Pitfalls already hit
 
-- **Tab S6 Lite installs don't write `dtbo`.** gta4xlve-dev's
-  `releasetools.py` writes `/dev/block/bootdevice/by-name/dtbo`, which the
-  LineageOS 24 recovery doesn't have; the install still reports success and
-  the tablet boots straight to Download mode. Write `dtbo` from the recovery
-  with `dd` (see `docs/Installation.md`), and flash an empty `vbmeta`
+- **Tab S6 Lite: `dtbo` and `vbmeta`.** gta4xlve-dev's `releasetools.py`
+  wrote `/dev/block/bootdevice/by-name/dtbo`, which the LineageOS 24
+  recovery doesn't have; the install still reported success and the tablet
+  booted straight to Download mode. Fixed in our device tree fork; if it
+  ever happens again, the recovery's install log in `/sys/fs/pstore/` shows
+  `package_extract_file` errors. Flash an empty `vbmeta`
   (`avbtool.py make_vbmeta_image --flags 3`), not the build's.
 - **`overrides` doesn't let two modules install the same file.** The build
   still creates install rules for both and kati fails with "overriding

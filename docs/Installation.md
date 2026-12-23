@@ -98,11 +98,13 @@ first (this trips Knox). Run everything from `out/target/product/gta4xlveu/`.
    ```bash
    adb -d sideload lineage-24.0-*-UNOFFICIAL-gta4xlveu.zip
    ```
-6. **Write `dtbo` by hand.** The device tree's install script writes it to
-   `/dev/block/bootdevice/by-name/dtbo`, which doesn't exist in the
-   LineageOS 24 recovery, so the install leaves the old `dtbo` in place and
-   the tablet goes straight to a Samsung logo with a barcode (Download mode)
-   on every normal boot. Still in the recovery:
+6. **Only for builds made before 23 December 2026:** write `dtbo` by hand.
+   Their install script wrote it to `/dev/block/bootdevice/by-name/dtbo`,
+   which doesn't exist in the LineageOS 24 recovery, so the install left
+   the old `dtbo` in place and the tablet went straight to a Samsung logo
+   with a barcode (Download mode) on every normal boot. Newer builds use
+   SomethingOS's fork of the device tree, which fixes this. If you need it,
+   still in the recovery:
    ```bash
    rm -rf /tmp/gta-dtbo && unzip -o lineage-24.0-*-UNOFFICIAL-gta4xlveu.zip dtbo.img -d /tmp/gta-dtbo
    adb push /tmp/gta-dtbo/dtbo.img /tmp/dtbo.img

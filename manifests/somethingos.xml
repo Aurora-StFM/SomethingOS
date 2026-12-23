@@ -50,6 +50,13 @@
              remote="somethingos"
              revision="somethingos-24.0" />
 
+    <!-- Launcher3 (home screen): NothingOS's 4 x 7 and 5 x 8 phone grids. -->
+    <remove-project name="LineageOS/android_packages_apps_Launcher3" />
+    <project name="android_packages_apps_Launcher3"
+             path="packages/apps/Launcher3"
+             remote="somethingos"
+             revision="somethingos-24.0" />
+
     <!-- frameworks/base: SystemUI restarts itself when the font changes.
          Shallow (clone-depth 1): the full history is many gigabytes. -->
     <remove-project name="LineageOS/android_frameworks_base" />

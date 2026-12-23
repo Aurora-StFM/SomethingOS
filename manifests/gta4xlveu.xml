@@ -8,10 +8,14 @@
 <manifest>
     <remote name="gta4xlve-dev" fetch="https://github.com/gta4xlve-dev" />
 
+    <!-- SomethingOS fork of gta4xlve-dev's device tree: the install writes
+         dtbo through /dev/block/by-name (the LineageOS 24 recovery has no
+         /dev/block/bootdevice). The "somethingos" remote is defined in
+         somethingos.xml. -->
     <project name="android_device_samsung_gta4xlveu"
              path="device/samsung/gta4xlveu"
-             remote="gta4xlve-dev"
-             revision="lineage-24.0" />
+             remote="somethingos"
+             revision="somethingos-24.0" />
 
     <project name="android_kernel_samsung_gta4xlve"
              path="kernel/samsung/gta4xlve"

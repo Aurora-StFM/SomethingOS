@@ -35,6 +35,12 @@ A setting lets the user choose between two layouts:
 Phones don't use the square grid. They follow the NothingOS phone home
 screen: the standard grid with Nothing-style widgets, folders and dock.
 
+- **Grids:** like NothingOS, phones offer exactly two, **4 × 7** (default)
+  and **5 × 8**. On tall phones their cells are close to square, so square
+  and round widgets keep their shape. Built: the Launcher3 fork replaces
+  every LineageOS phone grid in `res/xml/device_profiles.xml` with these
+  two (icons 60dp and 54dp, estimated from NothingOS; adjust on a device).
+
 ## How to build it
 
 - Part of the Launcher3 fork. Launcher3 already computes its layout from a
