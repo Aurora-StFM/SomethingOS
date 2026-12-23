@@ -61,16 +61,57 @@ For other devices, follow the same idea using that device's LineageOS
 install guide:
 
 - [Nothing Phone (1)](https://wiki.lineageos.org/devices/Spacewar/install/)
-- Galaxy Tab S6 Lite 2022: the instructions in the
-  [unofficial LineageOS 24 thread on XDA](https://xdaforums.com/t/rom-unofficial-2022-model-lineageos-24-for-galaxy-tab-s6-lite-2022-qualcomm.4806288/).
-  In short: unlock the bootloader (trips Knox), flash their recovery `.tar`
-  (it contains the recovery and a patched `vbmeta`) with Odin in the `AP`
-  slot, then boot straight into recovery and sideload the SomethingOS zip
-  instead of theirs. Format data after installing, as the thread says.
-  - Odin is Windows-only. On Linux, the recovery and `vbmeta` images inside
-    the `.tar` can be flashed with Heimdall
-    (`heimdall flash --RECOVERY recovery.img --VBMETA vbmeta.img`), but
-    Heimdall doesn't work with every Samsung bootloader; if it fails, use
-    Odin on a Windows PC or VM.
-  - If OneUI boots before the recovery has been used once, it replaces the
-    recovery and you have to flash it again.
+- Galaxy Tab S6 Lite 2022: see [below](#galaxy-tab-s6-lite-2022).
+
+### Galaxy Tab S6 Lite 2022
+
+Tested coming from unofficial LineageOS 22.2 (bootloader already unlocked).
+For a first install, unlock the bootloader as described in the
+[unofficial LineageOS 24 thread on XDA](https://xdaforums.com/t/rom-unofficial-2022-model-lineageos-24-for-galaxy-tab-s6-lite-2022-qualcomm.4806288/)
+first (this trips Knox). Run everything from `out/target/product/gta4xlveu/`.
+
+1. Back up the tablet: the install erases it.
+2. Make a `vbmeta` that turns verified boot off and holds no image hashes.
+   Samsung's bootloader refuses to boot when the build's own `vbmeta.img`
+   doesn't match the boot partition, which it doesn't after an install:
+   ```bash
+   python3 ../../../../external/avb/avbtool.py make_vbmeta_image \
+     --flags 3 --padding_size 4096 --output vbmeta-disabled.img
+   ```
+   (Use `external/avb/avbtool.py`, not `out/host/linux-x86/bin/avbtool`:
+   that one is a packaged program and fails under `python3` with "bad magic
+   number".)
+3. Download mode: power off, hold **Volume Up + Volume Down** and plug in
+   the USB cable, then press **Volume Up**. Flash with Heimdall:
+   ```bash
+   heimdall flash --RECOVERY recovery.img --VBMETA vbmeta-disabled.img
+   ```
+   Don't use `--no-reboot`: if a session doesn't end properly, every normal
+   boot goes back to Download mode. Odin on Windows also works: pack the two
+   files with `tar -H ustar -cf recovery.tar recovery.img vbmeta-disabled.img`
+   (rename the second to `vbmeta.img` first) and flash it in the `AP` slot.
+4. As the tablet restarts, hold **Volume Up + Power** (cable plugged in)
+   until the recovery appears. If OneUI or the old system boots first, it
+   may replace the recovery.
+5. **Factory reset → Format data/factory reset**, then **Advanced → Enable
+   ADB**, **Apply update → Apply from ADB**, and:
+   ```bash
+   adb -d sideload lineage-24.0-*-UNOFFICIAL-gta4xlveu.zip
+   ```
+6. **Write `dtbo` by hand.** The device tree's install script writes it to
+   `/dev/block/bootdevice/by-name/dtbo`, which doesn't exist in the
+   LineageOS 24 recovery, so the install leaves the old `dtbo` in place and
+   the tablet goes straight to a Samsung logo with a barcode (Download mode)
+   on every normal boot. Still in the recovery:
+   ```bash
+   rm -rf /tmp/gta-dtbo && unzip -o lineage-24.0-*-UNOFFICIAL-gta4xlveu.zip dtbo.img -d /tmp/gta-dtbo
+   adb push /tmp/gta-dtbo/dtbo.img /tmp/dtbo.img
+   adb shell "dd if=/tmp/dtbo.img of=/dev/block/by-name/dtbo bs=1M && sync"
+   adb reboot
+   ```
+7. The first boot takes a few minutes. Check it's SomethingOS:
+   `adb shell getprop ro.somethingos.version`.
+
+If it doesn't boot, boot the recovery, enable ADB and pull
+`/sys/fs/pstore/`: the logs there are from the previous boot, including the
+recovery's install log (look for `package_extract_file` errors).

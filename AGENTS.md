@@ -218,6 +218,12 @@ Current values: `com.android.systemui.scene_container` and `dual_shade` on
 
 ## Pitfalls already hit
 
+- **Tab S6 Lite installs don't write `dtbo`.** gta4xlve-dev's
+  `releasetools.py` writes `/dev/block/bootdevice/by-name/dtbo`, which the
+  LineageOS 24 recovery doesn't have; the install still reports success and
+  the tablet boots straight to Download mode. Write `dtbo` from the recovery
+  with `dd` (see `docs/Installation.md`), and flash an empty `vbmeta`
+  (`avbtool.py make_vbmeta_image --flags 3`), not the build's.
 - **`overrides` doesn't let two modules install the same file.** The build
   still creates install rules for both and kati fails with "overriding
   commands for target". Fork the owning repo instead.
