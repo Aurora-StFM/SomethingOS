@@ -23,6 +23,7 @@ import android.widget.TextView
 import com.android.systemui.customization.clocks.DigitalFormatter
 import com.android.systemui.customization.clocks.DigitalTimespec
 import com.android.systemui.customization.clocks.DigitalTimespecHandler
+import com.android.systemui.customization.clocks.TimeKeeper
 import com.android.systemui.customization.clocks.view.DefaultClockFaceLayout
 import com.android.systemui.log.core.Logger
 import com.android.systemui.log.core.MessageBuffer
@@ -49,6 +50,7 @@ class SomethingClockFaceController(
     private val pluginCtx: Context,
     settings: ClockSettings,
     timeFormatter: DigitalFormatter,
+    private val timeKeeper: TimeKeeper,
     messageBuffer: MessageBuffer,
     face: SomethingClockFace,
     private val isLargeClock: Boolean,
@@ -235,6 +237,9 @@ class SomethingClockFaceController(
     override val events =
         object : ClockFaceEvents {
             override fun onTimeTick() {
+                // The formatter reads the time keeper's calendar, which only moves when it's
+                // told to: without this the clock stays at the time it was created.
+                timeKeeper.updateTime()
                 applyDozePosition()
                 timeDisplay.setTime(timespecHandler.getText())
                 dateView?.text = dateText()
