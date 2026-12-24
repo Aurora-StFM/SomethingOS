@@ -197,15 +197,22 @@ class WidgetUpdateJob : JobService() {
             )
         }
 
-        /** Updates soon, fetching the weather when there's a network. */
+        /**
+         * Updates as soon as there's a network (fetching the weather). No deadline: Android
+         * warns that a deadline with a network requirement may run without the network.
+         */
         fun runNow(context: Context) {
             val scheduler = context.getSystemService(JobScheduler::class.java) ?: return
-            scheduler.schedule(
-                JobInfo.Builder(JOB_NOW, ComponentName(context, WidgetUpdateJob::class.java))
-                    .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
-                    .setOverrideDeadline(60_000)
-                    .build()
-            )
+            try {
+                scheduler.schedule(
+                    JobInfo.Builder(JOB_NOW, ComponentName(context, WidgetUpdateJob::class.java))
+                        .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+                        .build()
+                )
+            } catch (e: RuntimeException) {
+                // Never crash the widget settings over an update; the half-hourly one follows
+                Log.w("SomethingWeather", "Couldn't schedule an update", e)
+            }
         }
 
         /** Stops the updates once no sun or weather widget is left. */

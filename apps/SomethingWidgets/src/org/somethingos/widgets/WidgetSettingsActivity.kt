@@ -297,7 +297,9 @@ class WidgetSettingsActivity : Activity() {
         fun intent(context: Context, appWidgetId: Int): Intent =
             Intent(context, WidgetSettingsActivity::class.java)
                 .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId)
-                // One task per widget, so two widgets' settings don't share a screen
+                // One task per widget, so two widgets' settings don't share a screen; tapping the
+                // widget again replaces the screen instead of stacking another copy on it
                 .setData(Uri.parse("somethingos-widget://$appWidgetId"))
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
     }
 }

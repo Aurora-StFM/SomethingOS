@@ -8,6 +8,8 @@
 
     <!-- Weather and place search (Open-Meteo) -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Needed to schedule a job that waits for a network (WidgetUpdateJob) -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Sun and weather widgets: the device's location, also when updating in the background.
          Granted by default (etc/default-permissions-org.somethingos.widgets.xml). -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
