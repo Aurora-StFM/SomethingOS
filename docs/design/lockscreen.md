@@ -212,17 +212,22 @@ Sizes and proportions in the sketch are provisional.
   screen (`lockscreenFadeOutTransition`, `LockscreenElementKeys.Root`), and
   the blur only reaches the wallpaper behind SystemUI's window, so they'd
   need a blur of their own.
-- **Next step: logging build.** `somethingos/SomethingPinDebug.kt`
-  (temporary) logs whether the clock and widget grid stay composed, laid out
-  and drawn while the PIN screen is open (`adb logcat -s SomethingPinDebug
-  SceneFramework`). That decides how to keep them visible; then remove it.
-- **First log:** while the PIN screen is open (`idle on: lockscreen,
-  overlays: [bouncer]`) the clock and widget grid stay composed, laid out
-  and drawn, so something above them hides them. The PIN screen's own
-  background is a see-through surface colour over the blurred wallpaper.
-  Second round: the lock screen's alpha is logged, and
-  `persist.somethingos.debug.pin_keep_lockscreen` skips the transition's
-  fades, to tell the two apart.
+- **What hid them (logging builds):** while the PIN screen is open the clock
+  and widgets stay composed, laid out and drawn, and the lock screen's alpha
+  doesn't change. With the transition's fades skipped they stayed visible
+  during the transition and vanished once it finished: the PIN screen's
+  background (`BouncerColors.surfaceColor`, the shade panel colour over its
+  scrim) is nearly opaque.
+- **Built (tablets, smallest width 600dp+; phones unchanged):**
+  - `FromLockscreenToBouncerTransition` doesn't fade or move the lock
+    screen, the clock or the widgets; only the notifications fade.
+  - The PIN screen's background (`Background` in `BouncerOverlay.kt`) is 40%
+    as opaque.
+  - `SomethingLockscreenLayout.bouncerProgress` follows the PIN screen
+    opening (0 to 1, from the scene transition state), and
+    `somethingBehindPin()` in `LockscreenUpperRegionElementProvider` applies
+    it to the clock and widgets: landscape blurs them in place (up to
+    24dp), portrait slides them up out of view and fades them.
 - **Inverted layout** (Settings > Lock screen, the Settings fork; secure
   setting `somethingos_lockscreen_inverted`): mirrors landscape, with the
   clock and widgets on the right and the notifications, pop-ups and PIN pad
