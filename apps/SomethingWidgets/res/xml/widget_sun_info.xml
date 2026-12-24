@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The SomethingOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- A 2 × 1 pill drawn in code, redrawn every half hour by WidgetUpdateJob. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/widget_sun_description_picker"
+    android:initialLayout="@layout/widget_canvas"
+    android:previewLayout="@layout/widget_preview_sun"
+    android:minWidth="110dp"
+    android:minHeight="40dp"
+    android:resizeMode="none"
+    android:targetCellWidth="2"
+    android:targetCellHeight="1"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen|keyguard" />

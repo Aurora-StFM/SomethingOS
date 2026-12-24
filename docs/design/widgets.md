@@ -180,16 +180,43 @@ fast-updating widgets such as a compass need special handling.
 
 ## Catalogue
 
-Built so far, in `apps/SomethingWidgets` (2 × 2 each, on the home screen
-and the lock screen):
+Built so far, in `apps/SomethingWidgets`, on the home screen and the lock screen:
 
-- **Digital clock:** hours over minutes in Doto (`somethingos-dot`), both
-  white; opens the clock app.
-- **Analogue clock:** a plain circle with two thick, rounded hands (the
-  minute hand lighter in dark theme) and a small red dot going round the
-  edge for the seconds; opens the clock app.
-- **Date:** the day of the week, small and red in the serif font, top
+- **Digital clock** (2 × 2 square or 1 × 2 pill): hours over minutes in Doto
+  (`somethingos-dot`); opens the clock app.
+- **Analogue clock** (2 × 2 circle): two thick, rounded hands (the minute hand
+  lighter in dark theme) and a small red dot going round the edge for the
+  seconds, in NothingOS's proportions; opens the clock app.
+- **Date** (2 × 2): the day of the week, small and red in the serif font, top
   right; the day of the month large below; opens the calendar app.
+- **Battery** (2 × 2): this device and up to three connected Bluetooth
+  devices (watch, earbuds, …), each a pie of its charge with the device's icon
+  in the middle and a red bolt when charging; alone, this device's pie top
+  left and its percentage bottom right. SystemUI sends the levels
+  (`SomethingWidgetData` in the `frameworks_base` fork, an explicit broadcast
+  only senders with `BATTERY_STATS` can deliver): a widget app can't follow
+  the battery in the background, and Bluetooth battery levels need system
+  APIs. Opens battery settings.
+- **Sunrise and sunset** (2 × 1 pill): the sun's height over today as a curve,
+  the horizon dotted, the sun as a red dot where it is now, and the sunrise and
+  sunset times above the curve; no times in polar night or midnight sun.
+  Worked out on the device from the location. Opens the widget settings.
+- **Weather** (1 × 1 circle, NothingOS's "multichoice"): the condition
+  (original dot-matrix icons), the temperature, or the chance of rain or snow
+  (icon of the kind and percentage), chosen on its set-up screen when it's
+  added (the lock screen editor opens it too, and tapping the widget in the
+  editor opens it again). Weather from **Open-Meteo** (free, no account,
+  CC BY 4.0, credited in the settings); only the location is sent.
+
+Sun and weather use the device's location (permission granted by default,
+`etc/default-permissions-org.somethingos.widgets.xml`), or, as a Wi-Fi tablet
+without Google services often has none, a place searched for in the widget
+settings (Open-Meteo's place search). `WidgetUpdateJob` redraws them every half
+hour and fetches the weather when it's older than 25 minutes.
+
+Widgets drawn in code (`CanvasWidget`) draw three white layers that the layout
+tints with theme colours, so they follow light and dark theme without being
+drawn again.
 
 Each widget's shape is sized in code to the largest square that fits the
 cell (`SomethingWidget`, one layout per size the launcher may use), so it

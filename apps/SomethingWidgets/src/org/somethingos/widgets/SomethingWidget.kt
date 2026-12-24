@@ -8,6 +8,7 @@ package org.somethingos.widgets
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -16,26 +17,43 @@ import android.util.TypedValue
 import android.widget.RemoteViews
 
 /**
- * Base for SomethingOS widgets that only need their layout set up once.
+ * Base for SomethingOS widgets.
  *
- * Widgets live in another app (the launcher), which draws them from [RemoteViews]: a layout
- * plus a list of changes to apply, sent across processes. Clocks and dates use TextClock and
- * AnalogClock, which the launcher keeps up to date by itself, so these widgets don't need any
- * code running to tick.
+ * Widgets live in another app (the launcher, or SystemUI on the lock screen), which draws them
+ * from [RemoteViews]: a layout plus a list of changes to apply, sent across processes. Clocks and
+ * dates use TextClock and AnalogClock, which the host keeps up to date by itself; widgets that
+ * show data (battery, weather) are sent again when it changes ([refreshAll]).
  *
- * NothingOS's widgets are squares and circles. A launcher's grid cells needn't be square, so
- * each layout has a full-size frame with the visible shape (`@android:id/background`) centred
- * inside it, and here the shape is sized to the largest square that fits. The launcher can
- * show a widget at several sizes (portrait, landscape), so it's given one layout per size
- * and picks the right one itself.
+ * NothingOS's widgets are squares, circles and pills. A host's grid cells needn't match, so each
+ * layout has a full-size frame with the visible shape (`@android:id/background`) inside it, and
+ * here the shape is sized to fit the cell: the largest square for a roughly square cell, or the
+ * whole cell, with fully rounded ends, for a tall (1 × 2) or wide (2 × 1) one. The host can show
+ * a widget at several sizes (portrait, landscape), so it's given one layout per size and picks
+ * the right one itself.
  */
 abstract class SomethingWidget(private val layout: Int) : AppWidgetProvider() {
 
-    /** What tapping the widget opens, or null for nothing. */
-    protected abstract fun tapIntent(context: Context): Intent?
+    /**
+     * Whether this widget comes as a pill (1 x 2 or 2 x 1); the others are always a square or
+     * circle, whatever the cell's shape.
+     */
+    protected open val hasPillSizes = false
 
-    /** Lets a widget size its contents to its [side] dp square, once that's known. */
-    protected open fun sized(views: RemoteViews, side: Float) {}
+    /** What tapping the widget opens, or null for nothing. */
+    protected abstract fun tapIntent(context: Context, appWidgetId: Int): Intent?
+
+    /**
+     * Lets a widget fill in its contents for a shape [width] x [height] dp, once that's known.
+     * [pill] is true for tall or wide shapes (fully rounded ends).
+     */
+    protected open fun sized(
+        context: Context,
+        appWidgetId: Int,
+        views: RemoteViews,
+        width: Float,
+        height: Float,
+        pill: Boolean,
+    ) {}
 
     override fun onUpdate(context: Context, manager: AppWidgetManager, appWidgetIds: IntArray) {
         for (id in appWidgetIds) update(context, manager, id)
@@ -51,6 +69,20 @@ abstract class SomethingWidget(private val layout: Int) : AppWidgetProvider() {
         update(context, manager, appWidgetId)
     }
 
+    /** How many widgets of this kind there are (on any host). */
+    fun count(context: Context): Int =
+        AppWidgetManager.getInstance(context)
+            ?.getAppWidgetIds(ComponentName(context, javaClass))
+            ?.size ?: 0
+
+    /** Sends every widget of this kind again (their data changed). */
+    fun refreshAll(context: Context) {
+        val manager = AppWidgetManager.getInstance(context) ?: return
+        for (id in manager.getAppWidgetIds(ComponentName(context, javaClass))) {
+            update(context, manager, id)
+        }
+    }
+
     private fun update(context: Context, manager: AppWidgetManager, appWidgetId: Int) {
         val sizes =
             manager
@@ -58,32 +90,53 @@ abstract class SomethingWidget(private val layout: Int) : AppWidgetProvider() {
                 .getParcelableArrayList(AppWidgetManager.OPTION_APPWIDGET_SIZES, SizeF::class.java)
         val views =
             if (sizes.isNullOrEmpty()) {
-                // Size not known yet: fill the cell for now, the launcher sends the sizes next
-                views(context, side = null)
+                // Size not known yet: fill the cell for now, the host sends the sizes next
+                views(context, appWidgetId, size = null)
             } else {
-                RemoteViews(sizes.associateWith { size -> views(context, minOf(size.width, size.height)) })
+                RemoteViews(sizes.associateWith { size -> views(context, appWidgetId, size) })
             }
         manager.updateAppWidget(appWidgetId, views)
     }
 
-    /** The layout, with its shape sized to a [side] dp square (or the whole cell if null). */
-    private fun views(context: Context, side: Float?): RemoteViews {
+    /** The layout, with its shape sized to fit [size] dp (or the whole cell if null). */
+    private fun views(context: Context, appWidgetId: Int, size: SizeF?): RemoteViews {
         val views = RemoteViews(context.packageName, layout)
-        if (side != null) {
-            views.setViewLayoutWidth(android.R.id.background, side, TypedValue.COMPLEX_UNIT_DIP)
-            views.setViewLayoutHeight(android.R.id.background, side, TypedValue.COMPLEX_UNIT_DIP)
-            sized(views, side)
+        if (size != null) {
+            val (width, height, pill) = shapeFor(size.width, size.height, hasPillSizes)
+            views.setViewLayoutWidth(android.R.id.background, width, TypedValue.COMPLEX_UNIT_DIP)
+            views.setViewLayoutHeight(android.R.id.background, height, TypedValue.COMPLEX_UNIT_DIP)
+            if (pill) {
+                views.setInt(
+                    android.R.id.background,
+                    "setBackgroundResource",
+                    R.drawable.widget_background_pill,
+                )
+            }
+            sized(context, appWidgetId, views, width, height, pill)
         }
-        tapIntent(context)?.let { intent ->
+        tapIntent(context, appWidgetId)?.let { intent ->
             val pending =
                 PendingIntent.getActivity(
                     context,
-                    0,
+                    appWidgetId,
                     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                     PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
                 )
             views.setOnClickPendingIntent(android.R.id.background, pending)
         }
         return views
+    }
+
+    companion object {
+        /** A cell this much longer one way than the other is a pill (1 x 2 or 2 x 1). */
+        private const val PILL_RATIO = 1.5f
+
+        /** The visible shape for a [width] x [height] dp cell: width, height, and if a pill. */
+        fun shapeFor(width: Float, height: Float, allowPill: Boolean): Triple<Float, Float, Boolean> =
+            when {
+                allowPill && (height >= width * PILL_RATIO || width >= height * PILL_RATIO) ->
+                    Triple(width, height, true)
+                else -> minOf(width, height).let { Triple(it, it, false) }
+            }
     }
 }

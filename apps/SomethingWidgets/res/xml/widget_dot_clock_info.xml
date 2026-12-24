@@ -3,7 +3,7 @@
      SPDX-FileCopyrightText: 2026 The SomethingOS Project
      SPDX-License-Identifier: Apache-2.0
 -->
-<!-- A 2 × 2 widget. updatePeriodMillis is 0: it keeps itself up to date (TextClock /
+<!-- A 2 × 2 widget, or a 1 × 2 pill when resized (DotClockWidget draws both). updatePeriodMillis is 0: it keeps itself up to date (TextClock /
      AnalogClock), so the system never needs to wake the app. previewLayout shows the real
      widget, live, in the launcher's picker. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
@@ -12,7 +12,9 @@
     android:minWidth="110dp"
     android:minHeight="110dp"
     android:previewLayout="@layout/widget_dot_clock"
-    android:resizeMode="none"
+    android:minResizeWidth="40dp"
+    android:minResizeHeight="110dp"
+    android:resizeMode="horizontal|vertical"
     android:targetCellWidth="2"
     android:targetCellHeight="2"
     android:updatePeriodMillis="0"

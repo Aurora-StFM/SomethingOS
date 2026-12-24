@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The SomethingOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- Widgets drawn in code (battery, sun, weather). Each layer is a white picture drawn by the
+     widget and tinted here with a theme colour, so the widget follows light and dark theme
+     without being drawn again: the track (battery pies) in a mid grey, the foreground (icons,
+     text, curves) in the text colour, and the accent (sun, charging bolt) in red. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <FrameLayout
+        android:id="@android:id/background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        android:background="@drawable/widget_background_square"
+        android:clipToOutline="true">
+
+        <ImageView
+            android:id="@+id/layer_track"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitXY"
+            android:tint="@color/widget_track"
+            android:importantForAccessibility="no" />
+
+        <ImageView
+            android:id="@+id/layer_foreground"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitXY"
+            android:tint="@color/widget_text"
+            android:importantForAccessibility="no" />
+
+        <ImageView
+            android:id="@+id/layer_accent"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitXY"
+            android:tint="@color/widget_accent"
+            android:importantForAccessibility="no" />
+    </FrameLayout>
+</FrameLayout>

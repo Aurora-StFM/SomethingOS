@@ -7,13 +7,23 @@ package {
     default_applicable_licenses: ["Android-Apache-2.0"],
 }
 
-// SomethingOS home screen (and, later, lock screen) widgets. Ordinary Android
+// SomethingOS widgets, for the home screen and the lock screen. Ordinary Android
 // AppWidgets, so any launcher or widget host can show them; see
-// docs/design/widgets.md. No special permissions, so it uses the public SDK.
+// docs/design/widgets.md. Only public APIs, so it uses the public SDK (battery levels
+// come from SystemUI by broadcast, weather from Open-Meteo).
 android_app {
     name: "SomethingWidgets",
     srcs: ["src/**/*.kt"],
     resource_dirs: ["res"],
     sdk_version: "current",
+    product_specific: true,
+    required: ["default-permissions_org.somethingos.widgets"],
+}
+
+// Location for the sun and weather widgets, granted by default
+prebuilt_etc {
+    name: "default-permissions_org.somethingos.widgets",
+    src: "etc/default-permissions-org.somethingos.widgets.xml",
+    sub_dir: "default-permissions",
     product_specific: true,
 }

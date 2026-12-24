@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The SomethingOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- Preview of the Battery widget for widget pickers: this device and a watch. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp" android:height="100dp"
+    android:viewportWidth="100" android:viewportHeight="100">
+    <path android:fillColor="@color/widget_track" android:pathData="M28,28L28,8A20,20 0,1,1 13.42,14.31Z" />
+    <path android:fillColor="@color/widget_track" android:pathData="M72,72L72,52A20,20 0,1,1 58.31,86.58Z" />
+    <path android:fillColor="@color/widget_text" android:pathData="M25.20,18.00H30.80A2.20,2.20 0,0 1,33.00,20.20V35.80A2.20,2.20 0,0 1,30.80,38.00H25.20A2.20,2.20 0,0 1,23.00,35.80V20.20A2.20,2.20 0,0 1,25.20,18.00Z" />
+    <path android:strokeColor="@color/widget_text" android:strokeWidth="1.2"
+        android:pathData="M66.00,72.00a6.00,6.00 0,1 1,12.00,0a6.00,6.00 0,1 1,-12.00,0" />
+    <path android:fillColor="@color/widget_text"
+        android:pathData="M69.80,62.00H74.20A0.60,0.60 0,0 1,74.80,62.60V65.00A0.60,0.60 0,0 1,74.20,65.60H69.80A0.60,0.60 0,0 1,69.20,65.00V62.60A0.60,0.60 0,0 1,69.80,62.00ZM69.80,78.40H74.20A0.60,0.60 0,0 1,74.80,79.00V81.40A0.60,0.60 0,0 1,74.20,82.00H69.80A0.60,0.60 0,0 1,69.20,81.40V79.00A0.60,0.60 0,0 1,69.80,78.40Z" />
+</vector>

@@ -6,6 +6,15 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="org.somethingos.widgets">
 
+    <!-- Weather and place search (Open-Meteo) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Sun and weather widgets: the device's location, also when updating in the background.
+         Granted by default (etc/default-permissions-org.somethingos.widgets.xml). -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <!-- Keeps the half-hourly widget update scheduled across reboots -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
     <application
         android:label="@string/app_name"
         android:icon="@drawable/ic_widgets"
@@ -28,7 +37,7 @@
                 android:resource="@xml/widget_dot_clock_info" />
             <meta-data
                 android:name="org.somethingos.widget.sizes"
-                android:value="2x2" />
+                android:value="2x2,1x2" />
             <meta-data
                 android:name="org.somethingos.widget.shape"
                 android:value="square" />
@@ -69,5 +78,85 @@
                 android:name="org.somethingos.widget.shape"
                 android:value="square" />
         </receiver>
+        <receiver
+            android:name=".BatteryWidget"
+            android:label="@string/widget_battery"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_battery_info" />
+            <meta-data
+                android:name="org.somethingos.widget.sizes"
+                android:value="2x2" />
+            <meta-data
+                android:name="org.somethingos.widget.shape"
+                android:value="square" />
+        </receiver>
+        <receiver
+            android:name=".SunWidget"
+            android:label="@string/widget_sun"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_sun_info" />
+            <meta-data
+                android:name="org.somethingos.widget.sizes"
+                android:value="2x1" />
+            <meta-data
+                android:name="org.somethingos.widget.shape"
+                android:value="square" />
+        </receiver>
+        <receiver
+            android:name=".WeatherWidget"
+            android:label="@string/widget_weather"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_weather_info" />
+            <meta-data
+                android:name="org.somethingos.widget.sizes"
+                android:value="1x1" />
+            <meta-data
+                android:name="org.somethingos.widget.shape"
+                android:value="circle" />
+        </receiver>
+
+        <!-- Battery levels from SystemUI (SomethingWidgetData). Only senders holding
+             BATTERY_STATS (SystemUI) can deliver it. -->
+        <receiver
+            android:name=".BatteryDataReceiver"
+            android:exported="true"
+            android:permission="android.permission.BATTERY_STATS">
+            <intent-filter>
+                <action android:name="org.somethingos.widgets.action.BATTERY" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Half-hourly update of the sun and weather widgets -->
+        <service
+            android:name=".WidgetUpdateJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <!-- Sun and weather widget settings; also the weather widget's set-up screen -->
+        <activity
+            android:name=".WidgetSettingsActivity"
+            android:exported="true"
+            android:label="@string/widget_settings_title"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar"
+            android:excludeFromRecents="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
     </application>
 </manifest>

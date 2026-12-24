@@ -3,7 +3,7 @@
      SPDX-FileCopyrightText: 2026 The SomethingOS Project
      SPDX-License-Identifier: Apache-2.0
 -->
-<resources>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- App name, shown as the group heading in the launcher's widget picker -->
     <string name="app_name">SomethingOS widgets</string>
     <!-- Widget names and descriptions in the widget picker -->
@@ -13,4 +13,45 @@
     <string name="widget_analogue_clock_description">Clock face with a second hand</string>
     <string name="widget_date">Date</string>
     <string name="widget_date_description">Today\'s day and date</string>
+    <string name="widget_battery">Battery</string>
+    <string name="widget_battery_description">This device and connected Bluetooth devices</string>
+    <!-- Screen reader: a device's battery, e.g. "Pixel Watch, 62%" -->
+    <string name="widget_battery_level"><xliff:g id="device" example="Watch">%1$s</xliff:g>, <xliff:g id="level" example="62">%2$d</xliff:g>%%</string>
+    <string name="widget_battery_this_device">This device</string>
+    <string name="widget_battery_percent"><xliff:g id="level" example="64">%1$d</xliff:g>%%</string>
+    <string name="widget_sun">Sunrise and sunset</string>
+    <string name="widget_sun_description_picker">The sun\'s path today</string>
+    <!-- Screen reader: e.g. "Sunrise 09:18, sunset 15:13" -->
+    <string name="widget_sun_description">Sunrise <xliff:g id="rise" example="09:18">%1$s</xliff:g>, sunset <xliff:g id="set" example="15:13">%2$s</xliff:g></string>
+    <string name="widget_sun_preview_rise" translatable="false">08:12</string>
+    <string name="widget_sun_preview_set" translatable="false">16:04</string>
+    <string name="widget_weather">Weather</string>
+    <string name="widget_weather_description">Condition, temperature or chance of rain</string>
+    <string name="widget_weather_none">Weather not loaded yet</string>
+    <string name="widget_weather_loading">Loading…</string>
+    <string name="widget_weather_temperature"><xliff:g id="degrees" example="21">%1$d</xliff:g> degrees</string>
+    <string name="widget_weather_chance"><xliff:g id="percent" example="40">%1$d</xliff:g>%% chance of rain or snow</string>
+    <string name="widget_weather_clear">Clear</string>
+    <string name="widget_weather_partly_cloudy">Partly cloudy</string>
+    <string name="widget_weather_cloudy">Cloudy</string>
+    <string name="widget_weather_fog">Fog</string>
+    <string name="widget_weather_rain">Rain</string>
+    <string name="widget_weather_snow">Snow</string>
+    <string name="widget_weather_thunder">Thunderstorm</string>
+    <string name="widget_set_location">Set a location</string>
+    <string name="widget_set_location_short">Location</string>
+    <!-- Widget settings screen (sun and weather widgets) -->
+    <string name="widget_settings_title">Widget settings</string>
+    <string name="widget_settings_show">Show</string>
+    <string name="widget_settings_condition">Weather condition</string>
+    <string name="widget_settings_temperature">Temperature</string>
+    <string name="widget_settings_precipitation">Chance of rain or snow</string>
+    <string name="widget_settings_location">Location</string>
+    <string name="widget_settings_device_location">This device\'s location</string>
+    <string name="widget_settings_no_location">No location yet: use this device\'s location or search for a place</string>
+    <string name="widget_settings_use_device">Use this device\'s location</string>
+    <string name="widget_settings_search_hint">Search for a place</string>
+    <string name="widget_settings_search_failed">Couldn\'t search. Check the internet connection.</string>
+    <string name="widget_settings_attribution">Weather data and place search by Open-Meteo.com (CC BY 4.0). Only the location is sent.</string>
+    <string name="widget_settings_done">Done</string>
 </resources>
