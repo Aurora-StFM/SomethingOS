@@ -57,6 +57,7 @@ Not buildable yet; listed so the plan is visible.
 | --- | --- | --- | --- |
 | OnePlus Nord CE 5G | `ebba` | Snapdragon 750G | official, LineageOS 24.0 sources available |
 | Nokia 8 Sirocco | `A1N` | Snapdragon 835 | no LineageOS sources; would need a port |
+| Microsoft Surface Pro X | to be decided | Microsoft SQ1 / SQ2 (Snapdragon 8cx based) | no official sources; our own port in progress ([surface-pro-x-lineage-os](https://github.com/Aurora-StFM/surface-pro-x-lineage-os)) |
 
 The Nord CE 5G is officially supported by LineageOS 24.0, so adding it
 should follow the same steps as the Phone (1).
@@ -65,6 +66,12 @@ The Nokia 8 Sirocco has no LineageOS device tree. The closest starting point
 is the Nokia 8 (`NB1`), which has the same chip and was supported by
 LineageOS up to 22.2, but porting it to the Sirocco and to Android 17 is a
 much larger job.
+
+The Surface Pro X waits for its LineageOS port to work. It's arm64 on the
+same LineageOS 24.0 base, so it would be a device on the main branch, not a
+branch of its own. It's a 13" tablet that's mostly used with a keyboard cover,
+so it would get a slightly more desktop-oriented layout (landscape first,
+pointer and keyboard friendly), kept in its own product and overlay files.
 
 The SomethingOS layer is kept device-agnostic so more LineageOS-supported
 devices can be added later.
