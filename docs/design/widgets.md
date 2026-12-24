@@ -125,7 +125,9 @@ free resizing, and it shows on a separate page with its own edit screen.
   remove a widget first."
 - **Expand widget area** is Android's own small-clock setting
   (`lockscreen_use_double_line_clock` = 0), so the rest of SystemUI agrees
-  on the clock size; the grid gets 4 rows. **Expand widget area in
+  on the clock size; the grid gets 4 rows. The clock becomes NothingOS's
+  plain "14:09  Thu 24 Dec" line, drawn by SystemUI (`SmallClockLine`), not
+  the clock face's small clock. **Expand widget area in
   landscape** (`somethingos_lockscreen_expand_landscape`, tablets) does the
   same in landscape only.
 - **Clock face:** the faces (thumbnails from the clock plugins) for the big
