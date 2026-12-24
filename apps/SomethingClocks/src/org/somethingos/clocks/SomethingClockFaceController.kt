@@ -63,18 +63,36 @@ class SomethingClockFaceController(
     override val config = ClockFaceConfig()
     override var theme = ThemeConfig(isDarkTheme = true, settings.seedColor)
 
+    /**
+     * Tablets: the lock screen puts the large clock in a column as wide as the widgets and
+     * notifications below it (frameworks_base fork), and the clock fills that column.
+     */
+    private val isTablet = pluginCtx.resources.configuration.smallestScreenWidthDp >= 600
+
     /** The time itself: text in the face's font, or drawn dot digits. */
     private val timeDisplay: SomethingTimeDisplay =
         if (face.dots) {
             SomethingDotClockView(
                 pluginCtx,
-                fitFraction = if (isLargeClock) DOTS_FIT_FRACTION else SMALL_FIT_FRACTION,
+                fitFraction =
+                    when {
+                        !isLargeClock -> SMALL_FIT_FRACTION
+                        isTablet -> TABLET_FIT_FRACTION
+                        else -> DOTS_FIT_FRACTION
+                    },
                 fillWidth = isLargeClock,
+                dotOfWidth =
+                    if (isTablet) Float.MAX_VALUE else SomethingDotClockView.DOT_OF_WIDTH,
             )
         } else {
             SomethingClockTextView(
                     pluginCtx,
-                    fitFraction = if (isLargeClock) LARGE_FIT_FRACTION else SMALL_FIT_FRACTION,
+                    fitFraction =
+                        when {
+                            !isLargeClock -> SMALL_FIT_FRACTION
+                            isTablet -> TABLET_FIT_FRACTION
+                            else -> LARGE_FIT_FRACTION
+                        },
                     dotColon = isLargeClock && face.dotColon,
                     fillWidth = isLargeClock,
                 )
@@ -305,5 +323,10 @@ class SomethingClockFaceController(
          * SomethingDotClockView), so this only stops the widest times running off the screen.
          */
         const val DOTS_FIT_FRACTION = 0.85f
+        /**
+         * Tablets: the widest time fills the lock screen column, minus the widget grid's inset
+         * (6dp each side of 440dp), so the clock lines up with the widgets below it.
+         */
+        const val TABLET_FIT_FRACTION = 0.97f
     }
 }

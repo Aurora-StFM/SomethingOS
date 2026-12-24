@@ -28,6 +28,12 @@ class SomethingDotClockView(
     context: Context,
     private val fitFraction: Float,
     private val fillWidth: Boolean,
+    /**
+     * The large clock's dot diameter as a share of the width. Float.MAX_VALUE sizes the dots so
+     * the widest time fills [fitFraction] of the width (tablets, where the clock fills the lock
+     * screen column).
+     */
+    private val dotOfWidth: Float = DOT_OF_WIDTH,
 ) : View(context), SomethingTimeDisplay {
 
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
@@ -91,7 +97,7 @@ class SomethingDotClockView(
             if (fillWidth && bounded) {
                 // Large clock: dots a fixed share of the width, as on NothingOS, so the clock
                 // keeps its size whatever the time
-                minOf(available * DOT_OF_WIDTH, widestFits)
+                minOf(available * dotOfWidth, widestFits)
             } else {
                 val byHeight = requestedSizePx * SMALL_HEIGHT_OF_TEXT_SIZE / heightInDots
                 if (byHeight > 0f) minOf(byHeight, widestFits) else 0f
@@ -177,7 +183,7 @@ class SomethingDotClockView(
         }
     }
 
-    private companion object {
+    internal companion object {
         const val ROWS = 5
         const val COLUMNS = 5
 

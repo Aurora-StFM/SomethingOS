@@ -34,6 +34,9 @@ abstract class SomethingWidget(private val layout: Int) : AppWidgetProvider() {
     /** What tapping the widget opens, or null for nothing. */
     protected abstract fun tapIntent(context: Context): Intent?
 
+    /** Lets a widget size its contents to its [side] dp square, once that's known. */
+    protected open fun sized(views: RemoteViews, side: Float) {}
+
     override fun onUpdate(context: Context, manager: AppWidgetManager, appWidgetIds: IntArray) {
         for (id in appWidgetIds) update(context, manager, id)
     }
@@ -69,6 +72,7 @@ abstract class SomethingWidget(private val layout: Int) : AppWidgetProvider() {
         if (side != null) {
             views.setViewLayoutWidth(android.R.id.background, side, TypedValue.COMPLEX_UNIT_DIP)
             views.setViewLayoutHeight(android.R.id.background, side, TypedValue.COMPLEX_UNIT_DIP)
+            sized(views, side)
         }
         tapIntent(context)?.let { intent ->
             val pending =
