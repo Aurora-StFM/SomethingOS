@@ -16,7 +16,6 @@ import java.time.ZoneId
 import java.util.Date
 import kotlin.math.PI
 import kotlin.math.cos
-import kotlin.math.max
 import kotlin.math.sin
 
 /**
@@ -79,10 +78,11 @@ object SunMath {
 }
 
 /**
- * NothingOS's Sunrise/sunset widget (2 × 1 pill): the sun's height over today as a curve, the
- * horizon as a dotted line, the sun as a red dot where it is now, and the sunrise and sunset
- * times above the curve. In polar night or midnight sun there are no times (the curve stays
- * below or above the line). Needs only a location ([LocationStore]); tap: widget settings.
+ * NothingOS's Sunrise/sunset widget (2 × 1 pill): a fixed wave for the day with the horizon
+ * dotted through it, the sun as a red dot placed by the real sunrise and sunset (rising at the
+ * left crossing, setting at the right one), and the sunrise and sunset times above the curve.
+ * In polar night or midnight sun there are no times. Needs only a location ([LocationStore]);
+ * tap: widget settings.
  */
 class SunWidget : CanvasWidget() {
     override val hasPillSizes = true
@@ -113,28 +113,18 @@ class SunWidget : CanvasWidget() {
             drawCentredText(layers, context.getString(R.string.widget_set_location), w, h)
             return
         }
-        val zone = ZoneId.systemDefault()
-        val today = LocalDate.now(zone)
-        val start = today.atStartOfDay(zone).toInstant().toEpochMilli()
-        val dayLength = today.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli() - start
+        // A fixed curve, the same everywhere (NothingOS): one wave over the day, the horizon
+        // through its middle, so it crosses the horizon a quarter and three quarters along.
+        // Measured from the Phone (4a) Pro (shares of the height): peak 0.375, troughs 0.765,
+        // horizon 0.578, the curve inset 0.2 of the height from each end.
+        val left = h * INSET
+        val right = w - h * INSET
+        val middle = h * (PEAK + TROUGH) / 2
+        val amplitude = h * (TROUGH - PEAK) / 2
+        fun x(f: Float) = left + (right - left) * f
+        fun y(f: Float) = (middle - amplitude * cos(2 * PI * (f - 0.5))).toFloat()
 
-        // The curve sits in the lower part, the times above it (the user's NothingOS layout)
-        val left = h * 0.45f
-        val right = w - h * 0.45f
-        val top = h * 0.42f
-        val bottom = h * 0.86f
-        val samples = (0..SAMPLES).map { i ->
-            SunMath.elevation(place.latitude, place.longitude, start + dayLength * i / SAMPLES)
-        }
-        // Scaled to the day's own range, horizon (0°) mapped in proportion, so even a low
-        // winter sun fills the height
-        val highest = max(samples.maxOrNull() ?: 1.0, 1.0)
-        val lowest = minOf(samples.minOrNull() ?: -1.0, -1.0)
-        fun y(elevation: Double) =
-            (bottom - (elevation - lowest) / (highest - lowest) * (bottom - top)).toFloat()
-        fun x(fraction: Double) = (left + (right - left) * fraction).toFloat()
-
-        val horizonY = y(0.0).coerceIn(top, bottom)
+        val horizonY = h * HORIZON
         val dotted =
             layers.paint(Paint.Style.STROKE, alpha = 170).apply {
                 strokeWidth = layers.dp(1.5f)
@@ -143,32 +133,45 @@ class SunWidget : CanvasWidget() {
         layers.foregroundCanvas.drawLine(left, horizonY, right, horizonY, dotted)
 
         val curve = Path()
-        samples.forEachIndexed { i, elevation ->
-            val px = x(i.toDouble() / SAMPLES)
-            val py = y(elevation)
-            if (i == 0) curve.moveTo(px, py) else curve.lineTo(px, py)
+        for (i in 0..SAMPLES) {
+            val f = i.toFloat() / SAMPLES
+            if (i == 0) curve.moveTo(x(f), y(f)) else curve.lineTo(x(f), y(f))
         }
         layers.foregroundCanvas.drawPath(
             curve,
             layers.paint(Paint.Style.STROKE, alpha = 150).apply { strokeWidth = layers.dp(1.5f) },
         )
 
-        // The sun, now
+        // The sun: sunrise at the left crossing, noon at the peak, sunset at the right crossing,
+        // the night either side; without a sunrise or sunset (polar night, midnight sun) it just
+        // follows the clock.
+        val zone = ZoneId.systemDefault()
+        val today = LocalDate.now(zone)
+        val start = today.atStartOfDay(zone).toInstant().toEpochMilli()
+        val end = today.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli()
         val now = System.currentTimeMillis()
-        val fraction = ((now - start).toDouble() / dayLength).coerceIn(0.0, 1.0)
-        val sunElevation = SunMath.elevation(place.latitude, place.longitude, now)
-        layers.accentCanvas.drawCircle(x(fraction), y(sunElevation), h * 0.055f, layers.paint())
+        val (rise, set) = SunMath.riseAndSet(place.latitude, place.longitude, today, zone)
+        val f =
+            (if (rise != null && set != null && set > rise) {
+                when {
+                    now < rise -> 0.25f * (now - start) / (rise - start).coerceAtLeast(1)
+                    now < set -> 0.25f + 0.5f * (now - rise) / (set - rise).coerceAtLeast(1)
+                    else -> 0.75f + 0.25f * (now - set) / (end - set).coerceAtLeast(1)
+                }
+            } else {
+                (now - start).toFloat() / (end - start)
+            }).coerceIn(0f, 1f)
+        layers.accentCanvas.drawCircle(x(f), y(f), h * 0.055f, layers.paint())
 
         // Sunrise and sunset above the curve, left and right
-        val (rise, set) = SunMath.riseAndSet(place.latitude, place.longitude, today, zone)
         val text = layers.textPaint(h * 0.15f)
         if (rise != null) {
             text.textAlign = Paint.Align.LEFT
-            layers.foregroundCanvas.drawText(time(context, rise), left, h * 0.3f, text)
+            layers.foregroundCanvas.drawText(time(context, rise), left, h * 0.27f, text)
         }
         if (set != null) {
             text.textAlign = Paint.Align.RIGHT
-            layers.foregroundCanvas.drawText(time(context, set), right, h * 0.3f, text)
+            layers.foregroundCanvas.drawText(time(context, set), right, h * 0.27f, text)
         }
     }
 
@@ -176,8 +179,13 @@ class SunWidget : CanvasWidget() {
         DateFormat.getTimeFormat(context).format(Date(epochMillis))
 
     private companion object {
-        /** Points on the day's curve (every 15 minutes). */
+        /** Points drawn along the curve. */
         const val SAMPLES = 96
+        /** The curve, as shares of the widget's height (NothingOS). */
+        const val PEAK = 0.375f
+        const val TROUGH = 0.765f
+        const val HORIZON = 0.57f
+        const val INSET = 0.2f
     }
 }
 

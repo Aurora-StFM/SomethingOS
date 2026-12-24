@@ -202,10 +202,12 @@ Built so far, in `apps/SomethingWidgets`, on the home screen and the lock screen
   only senders with `BATTERY_STATS` can deliver): a widget app can't follow
   the battery in the background, and Bluetooth battery levels need system
   APIs. Opens battery settings.
-- **Sunrise and sunset** (2 × 1 pill): the sun's height over today as a curve,
-  the horizon dotted, the sun as a red dot where it is now, and the sunrise and
-  sunset times above the curve; no times in polar night or midnight sun.
-  Worked out on the device from the location. Opens the widget settings.
+- **Sunrise and sunset** (2 × 1 pill): a fixed wave (the same everywhere, as on
+  NothingOS) with the horizon dotted through it; the sun is a red dot placed by
+  the real sunrise and sunset (left crossing at sunrise, peak at midday, right
+  crossing at sunset), and the times are above the curve; no times in polar
+  night or midnight sun. Worked out on the device from the location. Opens the
+  widget settings.
 - **Weather** (1 × 1 circle, NothingOS's "multichoice"): the condition
   (original dot-matrix icons), the temperature, or the chance of rain or snow
   (icon of the kind and percentage), chosen on its set-up screen when it's
