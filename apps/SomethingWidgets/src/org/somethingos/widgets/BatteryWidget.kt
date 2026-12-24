@@ -5,6 +5,7 @@
 
 package org.somethingos.widgets
 
+import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -16,11 +17,20 @@ import android.graphics.RectF
 import android.os.BatteryManager
 import android.os.Bundle
 import android.provider.Settings
+import android.widget.RemoteViews
+import android.util.TypedValue
+import android.view.View
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** One device on the Battery widget. */
-data class BatteryDevice(val name: String, val level: Int, val kind: String, val charging: Boolean)
+/** One device on the Battery widget; [address] is empty for this device. */
+data class BatteryDevice(
+    val name: String,
+    val level: Int,
+    val kind: String,
+    val charging: Boolean,
+    val address: String = "",
+)
 
 /**
  * Battery levels for the Battery widget, sent by SystemUI (SomethingWidgetData in the
@@ -35,6 +45,17 @@ object BatteryData {
     private const val EXTRA_DEVICES = "devices"
     private const val EXTRA_NAME = "name"
     private const val EXTRA_KIND = "kind"
+    private const val EXTRA_ADDRESS = "address"
+    private const val EXTRA_DETAILS = "details"
+
+    /**
+     * Each Bluetooth device's "open its Settings page" link, made by SystemUI (it has the
+     * Bluetooth permission the page needs). Links can't be saved, so they're kept while this
+     * app runs; without one a device opens the Bluetooth settings.
+     */
+    private val details = mutableMapOf<String, PendingIntent>()
+
+    fun detailsIntent(address: String): PendingIntent? = details[address]
 
     private const val PREFS = "battery"
     private const val KEY_DEVICES = "devices"
@@ -44,8 +65,11 @@ object BatteryData {
         val others =
             intent.getParcelableArrayListExtra(EXTRA_DEVICES, Bundle::class.java) ?: arrayListOf()
         for (device in others) {
+            val address = device.getString(EXTRA_ADDRESS).orEmpty()
+            device.getParcelable(EXTRA_DETAILS, PendingIntent::class.java)?.let { details[address] = it }
             devices.put(
                 JSONObject()
+                    .put(EXTRA_ADDRESS, address)
                     .put(EXTRA_NAME, device.getString(EXTRA_NAME).orEmpty())
                     .put(EXTRA_LEVEL, device.getInt(EXTRA_LEVEL))
                     .put(EXTRA_KIND, device.getString(EXTRA_KIND) ?: "other")
@@ -73,6 +97,7 @@ object BatteryData {
                         device.optInt(EXTRA_LEVEL),
                         device.optString(EXTRA_KIND, "other"),
                         charging = false,
+                        address = device.optString(EXTRA_ADDRESS),
                     )
                 }
             } catch (e: Exception) {
@@ -111,9 +136,11 @@ class BatteryDataReceiver : BroadcastReceiver() {
 /**
  * NothingOS's Battery widget (2 × 2): this device and up to three connected Bluetooth devices
  * (watch, earbuds, …), each a pie showing its charge with the device's icon in the middle.
- * Alone, this device's pie sits top left with its percentage bottom right. Charging adds a red
- * bolt. Measured from the Phone (4a) Pro: pies 0.4 of the widget across, centred at 0.28 / 0.72.
- * Tap: battery settings.
+ * Alone, this device's pie sits top left with its percentage bottom right in the dot font.
+ * Charging adds a red badge with a bolt under the icon. Measured from the Phone (4a) Pro: pies
+ * 0.4 of the widget across, centred at 0.28 / 0.72.
+ *
+ * Tap this device: battery settings. Tap a Bluetooth device: its page in Settings.
  */
 class BatteryWidget : CanvasWidget() {
 
@@ -132,50 +159,121 @@ class BatteryWidget : CanvasWidget() {
     override fun draw(context: Context, appWidgetId: Int, layers: WidgetLayers) {
         val devices = BatteryData.load(context).take(SLOTS.size)
         val side = minOf(layers.width, layers.height).toFloat()
-        val slots = if (devices.size == 2) listOf(SLOTS[0], SLOTS[1]) else SLOTS
+        val alone = devices.size == 1
         devices.forEachIndexed { index, device ->
-            val (cx, cy) = slots[index]
-            drawPie(layers, cx * side, cy * side, side * PIE_RADIUS, device)
+            val (cx, cy) = SLOTS[index]
+            drawPie(layers, cx * side, cy * side, side * PIE_RADIUS, device, alone)
         }
-        if (devices.size == 1) {
-            // Alone: the percentage, bottom right
+        if (alone) {
+            // Alone: the percentage, bottom right, in the dot font
             val text = context.getString(R.string.widget_battery_percent, devices[0].level)
-            val paint = layers.textPaint(side * PERCENT_SIZE).apply { textAlign = Paint.Align.RIGHT }
-            layers.foregroundCanvas.drawText(text, side * 0.88f, side * 0.86f, paint)
+            val paint =
+                layers.textPaint(side * PERCENT_SIZE, dots = true).apply {
+                    textAlign = Paint.Align.RIGHT
+                }
+            layers.foregroundCanvas.drawText(text, side * 0.9f, side * 0.86f, paint)
         }
     }
 
-    private fun drawPie(layers: WidgetLayers, cx: Float, cy: Float, r: Float, device: BatteryDevice) {
-        // The charged share, clockwise from 12 o'clock
+    /** A tap area over each device: battery settings for this one, Settings' page for others. */
+    override fun decorate(
+        context: Context,
+        appWidgetId: Int,
+        views: RemoteViews,
+        width: Float,
+        height: Float,
+    ) {
+        val devices = BatteryData.load(context).take(SLOTS.size)
+        val side = minOf(width, height)
+        val size = side * PIE_RADIUS * 2
+        devices.forEachIndexed { index, device ->
+            val id = SLOT_IDS[index]
+            val (cx, cy) = SLOTS[index]
+            views.setViewVisibility(id, View.VISIBLE)
+            views.setViewLayoutWidth(id, size, TypedValue.COMPLEX_UNIT_DIP)
+            views.setViewLayoutHeight(id, size, TypedValue.COMPLEX_UNIT_DIP)
+            views.setViewLayoutMargin(id, RemoteViews.MARGIN_START, cx * side - size / 2, TypedValue.COMPLEX_UNIT_DIP)
+            views.setViewLayoutMargin(id, RemoteViews.MARGIN_TOP, cy * side - size / 2, TypedValue.COMPLEX_UNIT_DIP)
+            val pending =
+                if (index == 0) {
+                    PendingIntent.getActivity(
+                        context,
+                        appWidgetId,
+                        Intent(Intent.ACTION_POWER_USAGE_SUMMARY).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+                    )
+                } else {
+                    BatteryData.detailsIntent(device.address)
+                        ?: PendingIntent.getActivity(
+                            context,
+                            appWidgetId * 10 + index,
+                            Intent(Settings.ACTION_BLUETOOTH_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+                        )
+                }
+            views.setOnClickPendingIntent(id, pending)
+            views.setContentDescription(
+                id,
+                context.getString(
+                    R.string.widget_battery_level,
+                    device.name.ifEmpty { context.getString(R.string.widget_battery_this_device) },
+                    device.level,
+                ),
+            )
+        }
+    }
+
+    private fun drawPie(
+        layers: WidgetLayers,
+        cx: Float,
+        cy: Float,
+        r: Float,
+        device: BatteryDevice,
+        alone: Boolean,
+    ) {
+        // A faint full disc, and the charged share over it, clockwise from 12 o'clock
         val oval = RectF(cx - r, cy - r, cx + r, cy + r)
-        layers.trackCanvas.drawArc(oval, -90f, 360f * device.level.coerceIn(0, 100) / 100f, true, layers.paint())
-        // The device's icon, a little high when charging to leave room for the bolt
-        val iconCy = if (device.charging) cy - r * 0.12f else cy
-        DeviceIcons.draw(layers, device.kind, cx, iconCy, r * 0.5f)
-        if (device.charging) {
-            drawBolt(layers, cx, cy + r * 0.55f, r * 0.14f)
-        }
+        layers.trackCanvas.drawCircle(cx, cy, r, layers.paint(alpha = 110))
+        layers.trackCanvas.drawArc(
+            oval,
+            -90f,
+            360f * device.level.coerceIn(0, 100) / 100f,
+            true,
+            layers.paint(),
+        )
+        // The device's icon, raised when charging to make room for the badge
+        val iconCy = if (device.charging) cy - r * 0.2f else cy
+        DeviceIcons.draw(layers, device.kind, cx, iconCy, r * if (alone) 0.42f else 0.5f)
+        if (device.charging) drawChargingBadge(layers, cx, cy + r * 0.4f, r * 0.24f)
     }
 
-    private fun drawBolt(layers: WidgetLayers, cx: Float, cy: Float, size: Float) {
-        val path =
-            Path().apply {
-                moveTo(cx + size * 0.2f, cy - size)
-                lineTo(cx - size * 0.6f, cy + size * 0.15f)
-                lineTo(cx, cy + size * 0.15f)
-                lineTo(cx - size * 0.2f, cy + size)
-                lineTo(cx + size * 0.6f, cy - size * 0.15f)
-                lineTo(cx, cy - size * 0.15f)
-                close()
-            }
-        layers.accentCanvas.drawPath(path, layers.paint())
+    /** A red circle with a bolt cut through it, the bolt in the text colour. */
+    private fun drawChargingBadge(layers: WidgetLayers, cx: Float, cy: Float, radius: Float) {
+        layers.accentCanvas.drawCircle(cx, cy, radius, layers.paint())
+        val bolt = boltPath(cx, cy, radius * 0.55f)
+        layers.accentCanvas.drawPath(bolt, layers.paint().apply { xfermode = CLEAR })
+        layers.foregroundCanvas.drawPath(bolt, layers.paint())
     }
+
+    private fun boltPath(cx: Float, cy: Float, size: Float) =
+        Path().apply {
+            moveTo(cx + size * 0.2f, cy - size)
+            lineTo(cx - size * 0.6f, cy + size * 0.15f)
+            lineTo(cx, cy + size * 0.15f)
+            lineTo(cx - size * 0.2f, cy + size)
+            lineTo(cx + size * 0.6f, cy - size * 0.15f)
+            lineTo(cx, cy - size * 0.15f)
+            close()
+        }
 
     private companion object {
         /** Pie centres (shares of the side): this device top left, then bottom right, ... */
         val SLOTS = listOf(0.28f to 0.28f, 0.72f to 0.72f, 0.72f to 0.28f, 0.28f to 0.72f)
+        val SLOT_IDS = intArrayOf(R.id.slot_0, R.id.slot_1, R.id.slot_2, R.id.slot_3)
         const val PIE_RADIUS = 0.2f
-        const val PERCENT_SIZE = 0.2f
+        /** The percentage's font size (dot font: digits 0.69 of it, about 0.1 of the side). */
+        const val PERCENT_SIZE = 0.155f
+        val CLEAR = android.graphics.PorterDuffXfermode(android.graphics.PorterDuff.Mode.CLEAR)
     }
 }
 

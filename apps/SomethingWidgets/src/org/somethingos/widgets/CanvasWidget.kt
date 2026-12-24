@@ -98,7 +98,17 @@ abstract class CanvasWidget : SomethingWidget(R.layout.widget_canvas) {
         views.setImageViewBitmap(R.id.layer_foreground, layers.foreground)
         views.setImageViewBitmap(R.id.layer_accent, layers.accent)
         views.setContentDescription(android.R.id.background, describe(context, appWidgetId))
+        decorate(context, appWidgetId, views, width, height)
     }
+
+    /** Adds anything beyond the picture, such as tap areas, for a [width] x [height] dp shape. */
+    protected open fun decorate(
+        context: Context,
+        appWidgetId: Int,
+        views: RemoteViews,
+        width: Float,
+        height: Float,
+    ) {}
 
     private companion object {
         const val MAX_SIDE_PX = 900f
