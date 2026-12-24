@@ -59,9 +59,11 @@ screen: the standard grid with Nothing-style widgets, folders and dock.
   works out, so the cells are square and the grid is centred with room for
   the widget area (hooked in `DeviceProfile`).
 - `somethingos/SomethingWidgetArea.kt`: the widget area, placed from the
-  workspace's position, for any app's widgets. Long-press the empty area to
-  add one (Android's widget picker, then the widget's set-up screen if it
-  has one); long-press a widget to remove it. Saved in portrait cells;
+  grid's position, for any app's widgets. Long-press the empty area to add
+  one (Android's widget picker, then the widget's set-up screen if it has
+  one). Long-press a widget and drag to move it; let go without moving to
+  edit it (`somethingos/SomethingAreaEditFrame.kt`: resize handles, Remove,
+  Settings), like widgets on the home grid. Saved in portrait cells;
   landscape swaps rows and columns. It has its own widget host, because the
   launcher deletes ids on its own host that aren't on the workspace.
 - Themed (monochrome) icons by default on the home screen and in the app
@@ -70,5 +72,6 @@ screen: the standard grid with Nothing-style widgets, folders and dock.
   there to switch.
 
 Not built yet: the dock as a column on the right in landscape (it stays at
-the bottom), moving widgets within the area, and the app drawer card
+the bottom), dragging widgets between the area and the grid, and the rest of
+the app drawer card
 ([app-drawer.md](app-drawer.md)).
