@@ -65,9 +65,9 @@ taskbar; navigation uses the normal gesture bar.
   bar, moving and resizing. The minimised preview is closest to Android's
   picture-in-picture-style window shrinking and needs the most new work.
   Check what LineageOS 24.0 enables on the Tab S6 Lite and the Phone (1).
-- **No taskbar in apps (built):** with gesture navigation, Launcher3's tablet
-  taskbar is "transient": hidden behind the gesture handle in apps and shown
-  by a short swipe up. The Launcher3 fork no longer adds the input consumer
-  that does that (`InputConsumerUtils.kt`, `somethingos/SomethingTaskbar.kt`),
-  so the swipe goes home as on phones, and the taskbar tutorial tooltips are
-  off. A pinned taskbar or three-button navigation is left alone.
+- **No taskbar (built):** LineageOS has an "Enable taskbar" setting
+  (`LineageSettings.System.ENABLE_TASKBAR`); with it off, Launcher3 draws its
+  bar in phone mode, only the gesture handle, and the home screen dock is an
+  ordinary hotseat. The Launcher3 fork reads that setting as off whatever is
+  stored (`util/SettingsCache.java`), and its switch in LineageParts is
+  hidden (fork `android_packages_apps_LineageParts`, `ButtonSettings.java`).

@@ -71,7 +71,12 @@ screen: the standard grid with Nothing-style widgets, folders and dock.
 - If a grid was picked before (Wallpaper & style > App grid), pick 5 × 5
   there to switch.
 
-Not built yet: the dock as a column on the right in landscape (it stays at
-the bottom), dragging widgets between the area and the grid, and the rest of
-the app drawer card
+- The dock as a column on the right in landscape (`Hotseat.java`, using the
+  hotseat's own vertical layout as on phones, with
+  `SomethingSquareGrid.verticalDock()`; Launcher's cell mapping and the
+  model callbacks follow it). It needs the taskbar off
+  ([recents.md](recents.md)).
+
+Not built yet: dragging widgets between the area and the grid, and the rest
+of the app drawer card
 ([app-drawer.md](app-drawer.md)).
