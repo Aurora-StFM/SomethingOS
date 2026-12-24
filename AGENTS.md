@@ -118,9 +118,9 @@ So:
     (`packages/SystemUI/src/com/android/systemui/somethingos/SomethingFontRestart.java`,
     started from `theme/ThemeOverlayController.java`). The lock screen
     widget grid and the NothingOS-style lock screen editor are
-    `somethingos/SomethingLockscreen*` (docs/design/widgets.md); a long-press
-    on the lock screen opens the editor (`KeyguardTouchHandlingInteractor`,
-    `KeyguardSettingsViewBinder`). Cloned with `clone-depth="1"`, as the
+    `somethingos/SomethingLockscreen*` (docs/design/widgets.md); the
+    long-press "Customise lock screen" pop-up opens the editor
+    (`KeyguardSettingsViewBinder`). Cloned with `clone-depth="1"`, as the
     full history is huge.
 
     New code goes in the `somethingos` package, new resources are named

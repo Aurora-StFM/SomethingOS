@@ -35,7 +35,8 @@ From screen recordings of NothingOS on the Phone (4a) Pro (December 2026):
 
 ### Editing
 
-- Long-press the lock screen, unlock, and an edit screen opens over the
+- Long-press the lock screen: a **Customise lock screen** pop-up appears.
+  Tap it, unlock, and an edit screen opens over the
   lock screen's wallpaper: **Cancel** and **Done** at the top, the clock in
   a frame, the grid in a frame (faint cell lines), a red **−** on each
   widget, a wallpaper thumbnail bottom left and a layers button bottom
@@ -98,7 +99,7 @@ free resizing, and it shows on a separate page with its own edit screen.
 3. **Quick Settings widgets** are drawn by SystemUI itself from a Quick
    Settings tile (any tile, system or app), so they work without unlocking.
 4. **Edit screen:** a SystemUI activity in the NothingOS style, opened by
-   a long-press on the lock screen after unlocking.
+   the long-press "Customise lock screen" pop-up, after unlocking.
 5. **Expand widget area** and, on tablets, **Expand widget area in
    landscape**.
 6. Phones, after tablets.
@@ -112,9 +113,8 @@ free resizing, and it shows on a separate page with its own edit screen.
   drawn.
 - `SomethingLockscreenEditorActivity.kt`, `…EditorModel.kt` (the draft,
   saved on Done), `…Editor.kt` (the screen) and `…EditorSheets.kt`.
-  Long-press goes straight to it, after unlocking
-  (`KeyguardTouchHandlingInteractor`, `KeyguardSettingsViewBinder`); Android's
-  "Customise lock screen" pop-up isn't shown.
+  Android's long-press "Customise lock screen" pop-up opens it, after
+  unlocking, instead of Wallpaper & style (`KeyguardSettingsViewBinder`).
 - **Widgets:** tap the widget area for the Widgets sheet (the Expand
   toggles, then our widgets and the Quick settings widget), tap one for its
   sizes (swipe between them), then drag a size into the grid or tap it to
