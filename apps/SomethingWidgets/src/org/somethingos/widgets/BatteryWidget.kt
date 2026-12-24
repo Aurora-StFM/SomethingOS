@@ -231,20 +231,35 @@ class BatteryWidget : CanvasWidget() {
         device: BatteryDevice,
         alone: Boolean,
     ) {
-        // A faint full disc, and the charged share over it, clockwise from 12 o'clock
-        val oval = RectF(cx - r, cy - r, cx + r, cy + r)
-        layers.trackCanvas.drawCircle(cx, cy, r, layers.paint(alpha = 110))
-        layers.trackCanvas.drawArc(
-            oval,
-            -90f,
-            360f * device.level.coerceIn(0, 100) / 100f,
-            true,
-            layers.paint(),
-        )
+        val sweep = 360f * device.level.coerceIn(0, 100) / 100f
+        if (layers.aod) {
+            // AOD (NothingOS): a thin ring as long as the charge, clockwise from 12 o'clock
+            val stroke = layers.dp(1.5f)
+            val ring = RectF(cx - r + stroke, cy - r + stroke, cx + r - stroke, cy + r - stroke)
+            layers.foregroundCanvas.drawArc(
+                ring,
+                -90f,
+                sweep,
+                false,
+                layers.paint(Paint.Style.STROKE).apply { strokeWidth = stroke },
+            )
+        } else {
+            // A faint full disc, and the charged share over it, clockwise from 12 o'clock
+            val oval = RectF(cx - r, cy - r, cx + r, cy + r)
+            layers.trackCanvas.drawCircle(cx, cy, r, layers.paint(alpha = 110))
+            layers.trackCanvas.drawArc(oval, -90f, sweep, true, layers.paint())
+        }
         // The device's icon, raised when charging to make room for the badge
         val iconCy = if (device.charging) cy - r * 0.2f else cy
         DeviceIcons.draw(layers, device.kind, cx, iconCy, r * if (alone) 0.42f else 0.5f)
-        if (device.charging) drawChargingBadge(layers, cx, cy + r * 0.4f, r * 0.24f)
+        if (device.charging) {
+            if (layers.aod) {
+                // Just the bolt on the AOD
+                layers.foregroundCanvas.drawPath(boltPath(cx, cy + r * 0.4f, r * 0.14f), layers.paint())
+            } else {
+                drawChargingBadge(layers, cx, cy + r * 0.4f, r * 0.24f)
+            }
+        }
     }
 
     /** A red circle with a bolt cut through it, the bolt in the text colour. */

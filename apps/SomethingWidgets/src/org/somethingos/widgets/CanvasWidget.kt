@@ -5,6 +5,7 @@
 
 package org.somethingos.widgets
 
+import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -18,7 +19,13 @@ import kotlin.math.roundToInt
  * mid grey, foreground: text colour, accent: red), so one drawing works in light and dark theme.
  * Sizes are in pixels; [dp] converts.
  */
-class WidgetLayers(val width: Int, val height: Int, val density: Float) {
+class WidgetLayers(
+    val width: Int,
+    val height: Int,
+    val density: Float,
+    /** On the always-on display (SomethingOS lock screen): draw outlines, not fills. */
+    val aod: Boolean = false,
+) {
     val track: Bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ALPHA_8)
     val foreground: Bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ALPHA_8)
     val accent: Bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ALPHA_8)
@@ -87,11 +94,17 @@ abstract class CanvasWidget : SomethingWidget(R.layout.widget_canvas) {
         // Drawn at the real size; capped so a huge launcher cell can't exceed the memory a
         // widget may send.
         val scale = minOf(density, MAX_SIDE_PX / maxOf(width, height))
+        // SystemUI sets this option while the lock screen is on the always-on display
+        val aod =
+            AppWidgetManager.getInstance(context)
+                ?.getAppWidgetOptions(appWidgetId)
+                ?.getBoolean(OPTION_AOD, false) ?: false
         val layers =
             WidgetLayers(
                 (width * scale).roundToInt().coerceAtLeast(1),
                 (height * scale).roundToInt().coerceAtLeast(1),
                 scale,
+                aod,
             )
         draw(context, appWidgetId, layers)
         views.setImageViewBitmap(R.id.layer_track, layers.track)
@@ -112,5 +125,7 @@ abstract class CanvasWidget : SomethingWidget(R.layout.widget_canvas) {
 
     private companion object {
         const val MAX_SIDE_PX = 900f
+        /** Must match SomethingLockscreenWidgets.OPTION_AOD in SystemUI. */
+        const val OPTION_AOD = "org.somethingos.widget.AOD"
     }
 }

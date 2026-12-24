@@ -145,6 +145,11 @@ free resizing, and it shows on a separate page with its own edit screen.
 - **AOD:** widgets are drawn as white outlines on black: Quick Settings
   widgets as a dashed outline (solid when on), app widgets turned white on
   black with an outline in their shape.
+  SystemUI also sets the app widget option `org.somethingos.widget.AOD`
+  while dozing, so widgets can draw an AOD look of their own (the Battery
+  widget's pies become rings as long as the charge).
+- **Tapping an app widget** asks to unlock first, then runs its action
+  (`dismissKeyguardThenExecute`).
 - Our widgets declare their sizes and shape in their manifest meta-data
   (`org.somethingos.widget.sizes`, `org.somethingos.widget.shape`).
 

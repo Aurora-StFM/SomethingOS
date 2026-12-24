@@ -121,9 +121,19 @@ object WeatherStore {
         }
     }
 
-    /** Places that use Fahrenheit. */
-    private fun usesFahrenheit(): Boolean =
-        Locale.getDefault().country in setOf("US", "LR", "MM", "BS", "BZ", "KY", "PW")
+    /**
+     * Fahrenheit or Celsius: the temperature unit set in Settings > System > Languages >
+     * Regional preferences if there is one (Android puts it in the locale as "mu"), otherwise
+     * what the region usually uses.
+     */
+    private fun usesFahrenheit(): Boolean {
+        val locale = Locale.getDefault()
+        when (locale.getUnicodeLocaleType("mu")) {
+            "fahrenhe" -> return true
+            "celsius", "kelvin" -> return false
+        }
+        return locale.country in setOf("US", "LR", "MM", "BS", "BZ", "KY", "PW")
+    }
 
     /** Rain, snow or sleet, from a WMO weather code (what Open-Meteo uses). */
     private fun precipitationKind(code: Int): String =
