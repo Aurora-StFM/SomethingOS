@@ -104,7 +104,9 @@ So:
   - `android_packages_apps_ThemePicker` (Wallpaper & style): adds
     `org.somethingos.clocks` to the clock plugin packages its picker loads
     (`ClockRegistryProvider.kt`; the picker has its own list, separate from
-    SystemUI's `config_pluginAllowlist`).
+    SystemUI's `config_pluginAllowlist`), and the **Theme & Style** sheet (style,
+    dark theme, icon pack: `src/com/android/customization/picker/somethingos/`,
+    option `SOMETHINGOS_THEME_STYLE`).
   - `android_packages_apps_Launcher3` (home screen): phones get only
     NothingOS's 4 × 7 (default) and 5 × 8 grids (`res/xml/device_profiles.xml`,
     plus the 4 × 7 database in `LauncherFiles.java`). Tablets get the square

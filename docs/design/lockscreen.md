@@ -205,6 +205,17 @@ Sizes and proportions in the sketch are provisional.
   other. We show the blurred lock screen in that other half instead.
 - Portrait uses the standard centred layout; the clock and widgets sliding
   up is an animation on the lock screen side as the PIN screen appears.
+- **Found on the tablet:** the blur is already on (`bouncer_ui_revamp` and
+  `bouncer_ui_revamp_2` are enabled, read-only, in LineageOS 24.0), and the
+  landscape pad already sits on the right half. What's missing is the clock
+  and widgets: the lockscreen-to-bouncer transition fades the whole lock
+  screen (`lockscreenFadeOutTransition`, `LockscreenElementKeys.Root`), and
+  the blur only reaches the wallpaper behind SystemUI's window, so they'd
+  need a blur of their own.
+- **Next step: logging build.** `somethingos/SomethingPinDebug.kt`
+  (temporary) logs whether the clock and widget grid stay composed, laid out
+  and drawn while the PIN screen is open (`adb logcat -s SomethingPinDebug
+  SceneFramework`). That decides how to keep them visible; then remove it.
 - **Inverted layout** (Settings > Lock screen, the Settings fork; secure
   setting `somethingos_lockscreen_inverted`): mirrors landscape, with the
   clock and widgets on the right and the notifications, pop-ups and PIN pad

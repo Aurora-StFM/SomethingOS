@@ -33,10 +33,34 @@ Also on the page:
   with the values measured for the Settings restyle. Dynamic leaves Android's
   palette alone. Every app that uses the system colours follows this.
 - The style is the secure setting `somethingos_theme_style`: `classic`
-  (default when unset), `translucent` or `dynamic`. Until the Theme & Style
-  page exists, test with
-  `adb shell settings put secure somethingos_theme_style dynamic` and
-  `adb shell settings delete secure somethingos_theme_style`.
+  (default when unset), `translucent` or `dynamic`.
+
+## Built
+
+- **Theme & Style sheet** (ThemePicker fork,
+  `src/com/android/customization/picker/somethingos/`): the first entry on
+  Wallpaper & style's home screen tab, under its live preview. On tablets
+  Wallpaper & style opens inside Settings, so the page is there; on phones
+  it's the separate Wallpaper & style app. The sheet has the style (Classic,
+  Translucent, Dynamic), Dark theme and the icon pack; nothing changes until
+  Apply, like the picker's other sheets. Android's Colours entry only shows
+  for Dynamic.
+- **Icon packs** (Launcher3 fork, `somethingos/SomethingIconPack.kt`): the
+  common format most launchers read (an activity for `org.adw.launcher.THEMES`,
+  `com.novalauncher.THEME` and similar, and an `appfilter.xml`). The chosen
+  pack is the secure setting `somethingos_icon_pack` (its package name).
+  Apps the pack has no icon for keep their own; plain pack images are made
+  adaptive so they aren't shrunk into a coloured shape.
+
+Not built yet:
+
+- **Translucent's look**: the launcher, folders and our widgets don't read
+  the style yet, so Translucent looks like Classic for now (both keep the
+  system greys).
+- **Apply icons to Home screen only**: the launcher has one icon cache for
+  the home screen, drawer and recents, so a pack applies to all of them.
+- Packs' extra parts (icon backgrounds and masks for apps the pack doesn't
+  cover, calendar icons with the date) aren't read.
 
 ## Open questions
 
