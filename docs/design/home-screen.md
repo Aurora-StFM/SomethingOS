@@ -50,3 +50,25 @@ screen: the standard grid with Nothing-style widgets, folders and dock.
 - The widget area is a separate small grid (5×2 / 2×5) that reuses the
   launcher's widget hosting. Rotation maps each cell to its rotated
   position, so placed widgets keep their size and relative arrangement.
+
+**Built (first part, Launcher3 fork):**
+
+- The `somethingos_5_by_5` grid option (`res/xml/device_profiles.xml`), the
+  tablet default: 5 × 5, the same 24dp gap both ways, four dock icons.
+  `somethingos/SomethingSquareGrid.kt` grows the workspace padding Launcher3
+  works out, so the cells are square and the grid is centred with room for
+  the widget area (hooked in `DeviceProfile`).
+- `somethingos/SomethingWidgetArea.kt`: the widget area, placed from the
+  workspace's position, for any app's widgets. Long-press the empty area to
+  add one (Android's widget picker, then the widget's set-up screen if it
+  has one); long-press a widget to remove it. Saved in portrait cells;
+  landscape swaps rows and columns. It has its own widget host, because the
+  launcher deletes ids on its own host that aren't on the workspace.
+- Themed (monochrome) icons by default on the home screen and in the app
+  drawer, applied once so turning them off in Wallpaper & style sticks.
+- If a grid was picked before (Wallpaper & style > App grid), pick 5 × 5
+  there to switch.
+
+Not built yet: the dock as a column on the right in landscape (it stays at
+the bottom), moving widgets within the area, and the app drawer card
+([app-drawer.md](app-drawer.md)).
