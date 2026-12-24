@@ -81,7 +81,7 @@ object SunMath {
  * NothingOS's Sunrise/sunset widget (2 × 1 pill): a fixed wave for the day with the horizon
  * dotted through it, the sun as a red dot placed by the real sunrise and sunset (rising at the
  * left crossing, setting at the right one), and the sunrise and sunset times above the curve.
- * In polar night or midnight sun there are no times. Needs only a location ([LocationStore]);
+ * In polar night or midnight sun there are no times and no dot. Needs only a location ([LocationStore]);
  * tap: widget settings.
  */
 class SunWidget : CanvasWidget() {
@@ -143,25 +143,23 @@ class SunWidget : CanvasWidget() {
         )
 
         // The sun: sunrise at the left crossing, noon at the peak, sunset at the right crossing,
-        // the night either side; without a sunrise or sunset (polar night, midnight sun) it just
-        // follows the clock.
+        // the night either side. Without a sunrise or sunset (polar night, midnight sun) there's
+        // no dot, as on NothingOS.
         val zone = ZoneId.systemDefault()
         val today = LocalDate.now(zone)
         val start = today.atStartOfDay(zone).toInstant().toEpochMilli()
         val end = today.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli()
         val now = System.currentTimeMillis()
         val (rise, set) = SunMath.riseAndSet(place.latitude, place.longitude, today, zone)
-        val f =
-            (if (rise != null && set != null && set > rise) {
+        if (rise != null && set != null && set > rise) {
+            val f =
                 when {
                     now < rise -> 0.25f * (now - start) / (rise - start).coerceAtLeast(1)
                     now < set -> 0.25f + 0.5f * (now - rise) / (set - rise).coerceAtLeast(1)
                     else -> 0.75f + 0.25f * (now - set) / (end - set).coerceAtLeast(1)
-                }
-            } else {
-                (now - start).toFloat() / (end - start)
-            }).coerceIn(0f, 1f)
-        layers.accentCanvas.drawCircle(x(f), y(f), h * 0.055f, layers.paint())
+                }.coerceIn(0f, 1f)
+            layers.accentCanvas.drawCircle(x(f), y(f), h * 0.055f, layers.paint())
+        }
 
         // Sunrise and sunset above the curve, left and right
         val text = layers.textPaint(h * 0.15f)

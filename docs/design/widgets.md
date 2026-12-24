@@ -205,8 +205,8 @@ Built so far, in `apps/SomethingWidgets`, on the home screen and the lock screen
 - **Sunrise and sunset** (2 × 1 pill): a fixed wave (the same everywhere, as on
   NothingOS) with the horizon dotted through it; the sun is a red dot placed by
   the real sunrise and sunset (left crossing at sunrise, peak at midday, right
-  crossing at sunset), and the times are above the curve; no times in polar
-  night or midnight sun. Worked out on the device from the location. Opens the
+  crossing at sunset), and the times are above the curve; no times and no dot
+  in polar night or midnight sun. Worked out on the device from the location. Opens the
   widget settings.
 - **Weather** (1 × 1 circle, NothingOS's "multichoice"): the condition
   (original dot-matrix icons), the temperature, or the chance of rain or snow
