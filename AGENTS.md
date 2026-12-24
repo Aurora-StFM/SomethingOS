@@ -89,6 +89,10 @@ So:
       `res/xml/somethingos_*.xml`, an entry in each `top_level_settings*.xml`);
     - serif / dot-matrix page titles (`somethingos/SomethingTitles.java`,
       hooked into `core/SettingsBaseActivity.java`);
+    - Lock screen page: the **Inverted layout** switch
+      (`somethingos/LockscreenInvertedPreferenceController.java`, in
+      `security_lockscreen_settings.xml`), and Android's "Widgets on lock
+      screen" hidden (`display/WidgetsOnLockscreenPreferenceController.java`);
     - the NothingOS-style restyle: overrides of SettingsLib resources in
       `res-somethingos/` (added to `resource_dirs` in `Android.bp`). Same name
       and qualifier as the SettingsLib resource replaces it, so SettingsLib's

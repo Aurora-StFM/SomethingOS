@@ -61,6 +61,10 @@ From screen recordings of NothingOS on the Phone (4a) Pro (December 2026):
 
 ## How to build it
 
+Android's own "Widgets on lock screen" setting (the glanceable hub) is hidden
+in the Settings fork (`WidgetsOnLockscreenPreferenceController`), as
+NothingOS has no such setting.
+
 Our own widget grid in the `frameworks_base` fork, not Android's glanceable
 hub. The hub (`packages/SystemUI/src/com/android/systemui/communal`, its
 flags already on in LineageOS 24.0, off through `config_communalServiceEnabled`)
