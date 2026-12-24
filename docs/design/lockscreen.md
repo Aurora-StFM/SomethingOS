@@ -216,6 +216,13 @@ Sizes and proportions in the sketch are provisional.
   (temporary) logs whether the clock and widget grid stay composed, laid out
   and drawn while the PIN screen is open (`adb logcat -s SomethingPinDebug
   SceneFramework`). That decides how to keep them visible; then remove it.
+- **First log:** while the PIN screen is open (`idle on: lockscreen,
+  overlays: [bouncer]`) the clock and widget grid stay composed, laid out
+  and drawn, so something above them hides them. The PIN screen's own
+  background is a see-through surface colour over the blurred wallpaper.
+  Second round: the lock screen's alpha is logged, and
+  `persist.somethingos.debug.pin_keep_lockscreen` skips the transition's
+  fades, to tell the two apart.
 - **Inverted layout** (Settings > Lock screen, the Settings fork; secure
   setting `somethingos_lockscreen_inverted`): mirrors landscape, with the
   clock and widgets on the right and the notifications, pop-ups and PIN pad
