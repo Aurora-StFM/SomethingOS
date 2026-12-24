@@ -57,7 +57,8 @@ Not buildable yet; listed so the plan is visible.
 | --- | --- | --- | --- |
 | OnePlus Nord CE 5G | `ebba` | Snapdragon 750G | official, LineageOS 24.0 sources available |
 | Nokia 8 Sirocco | `A1N` | Snapdragon 835 | no LineageOS sources; would need a port |
-| Microsoft Surface Pro X | to be decided | Microsoft SQ1 / SQ2 (Snapdragon 8cx based) | no official sources; our own port in progress ([surface-pro-x-lineage-os](https://github.com/Aurora-StFM/surface-pro-x-lineage-os)) |
+| Microsoft Surface Pro X | `lambda` | Microsoft SQ1 / SQ2 (Snapdragon 8cx based) | no official sources; our own port in progress ([surface-pro-x-lineage-os](https://github.com/Aurora-StFM/surface-pro-x-lineage-os)) |
+| ASUS ProArt PX13 | `iota` | AMD Ryzen AI (x86_64) | not supported by LineageOS (x86); Android-x86 base such as Bliss OS |
 
 The Nord CE 5G is officially supported by LineageOS 24.0, so adding it
 should follow the same steps as the Phone (1).
@@ -76,7 +77,11 @@ pointer and keyboard friendly), kept in its own product and overlay files.
 The SomethingOS layer is kept device-agnostic so more LineageOS-supported
 devices can be added later.
 
-**x86 (long-term):** The **ASUS ProArt PX13** (a 2-in-1
+Both codenames are our own, as neither device has a public one: the Surface
+Pro X looks like a λ (lambda) on its stand, and the PX13 like an ι (iota)
+folded flat as a tablet.
+
+**x86 (long-term):** The **ASUS ProArt PX13** (`iota`, a 2-in-1
 x86 laptop that folds into a tablet), will be the first x86 target.
 LineageOS doesn't support x86 PCs, so x86 builds will likely start from an
 Android-x86 base such as Bliss OS rather than LineageOS. Because branches
