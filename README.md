@@ -77,10 +77,6 @@ pointer and keyboard friendly), kept in its own product and overlay files.
 The SomethingOS layer is kept device-agnostic so more LineageOS-supported
 devices can be added later.
 
-Both codenames are our own, as neither device has a public one: the Surface
-Pro X looks like a λ (lambda) on its stand, and the PX13 like an ι (iota)
-folded flat as a tablet.
-
 **x86 (long-term):** The **ASUS ProArt PX13** (`iota`, a 2-in-1
 x86 laptop that folds into a tablet), will be the first x86 target.
 LineageOS doesn't support x86 PCs, so x86 builds will likely start from an
