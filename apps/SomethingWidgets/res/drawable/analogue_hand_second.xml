@@ -10,6 +10,6 @@
     android:viewportWidth="200"
     android:viewportHeight="200">
     <path
-        android:pathData="M100,14m-5,0a5,5 0,1 1,10 0a5,5 0,1 1,-10 0"
+        android:pathData="M100,11m-4.6,0a4.6,4.6 0,1 1,9.2 0a4.6,4.6 0,1 1,-9.2 0"
         android:fillColor="@color/widget_accent" />
 </vector>
