@@ -200,7 +200,10 @@ Sizes and proportions in the sketch are provisional.
   up is an animation on the lock screen side as the PIN screen appears.
 - The number pad is locked to the right in landscape for now. Stock
   Android lets the user double-tap the empty side to move the PIN pad there
-  for one-handed use; we disable that.
+  for one-handed use; we disable that. Built: `SomethingDefaults` sets
+  `Settings.Global.ONE_HANDED_KEYGUARD_SIDE` to right on every start
+  (Android's default is left) and `BouncerOverlayContentViewModel.onDoubleTap`
+  ignores double-taps (`frameworks_base` fork).
 - The blur uses Android's window blur, which depends on the device's GPU
   support. Check that it's enabled on the Tab S6 Lite; otherwise fall back
   to a dimmed, non-blurred lock screen.
