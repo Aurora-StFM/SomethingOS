@@ -12,7 +12,9 @@
         android:supportsRtl="true">
 
         <!-- Each widget is an AppWidgetProvider (a broadcast receiver) plus an
-             appwidget-provider description in res/xml. -->
+             appwidget-provider description in res/xml. The lock screen editor (SystemUI) also
+             reads two SomethingOS meta-data values: the sizes it offers, in grid cells
+             ("2x2,1x2"), and the shape ("square" or "circle"), which the AOD outline follows. -->
 
         <receiver
             android:name=".DotClockWidget"
@@ -24,6 +26,12 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_dot_clock_info" />
+            <meta-data
+                android:name="org.somethingos.widget.sizes"
+                android:value="2x2" />
+            <meta-data
+                android:name="org.somethingos.widget.shape"
+                android:value="square" />
         </receiver>
 
         <receiver
@@ -36,6 +44,12 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_analogue_clock_info" />
+            <meta-data
+                android:name="org.somethingos.widget.sizes"
+                android:value="2x2" />
+            <meta-data
+                android:name="org.somethingos.widget.shape"
+                android:value="circle" />
         </receiver>
 
         <receiver
@@ -48,6 +62,12 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_date_info" />
+            <meta-data
+                android:name="org.somethingos.widget.sizes"
+                android:value="2x2" />
+            <meta-data
+                android:name="org.somethingos.widget.shape"
+                android:value="square" />
         </receiver>
     </application>
 </manifest>

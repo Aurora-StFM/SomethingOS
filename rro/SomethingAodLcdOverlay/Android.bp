@@ -1,0 +1,17 @@
+//
+// SPDX-FileCopyrightText: 2026 The SomethingOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Always-on display for devices with an LCD panel (no AOD of their own), such as the
+// Galaxy Tab S6 Lite. Only added by those devices' product makefiles, not config/common.mk.
+//
+// It makes Android's "Always show time and info" switch (Settings > Lock screen) available,
+// off by default. An LCD can't switch pixels off, so in AOD the panel stays on with the
+// backlight at its doze level (config_screenBrightnessDoze): black shows as very dark grey and
+// the battery drains faster than with the screen off.
+runtime_resource_overlay {
+    name: "SomethingAodLcdOverlay",
+    certificate: "platform",
+    product_specific: true,
+}

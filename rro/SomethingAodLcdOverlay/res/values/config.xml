@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 The SomethingOS Project
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- SystemUI's doze service. Devices without AOD (the Tab S6 Lite's tree) often leave this
+         empty, which hides every ambient display option. -->
+    <string name="config_dozeComponent" translatable="false">com.android.systemui/com.android.systemui.doze.DozeService</string>
+    <!-- Offer always-on display even though the panel has no low-power mode. The display
+         HAL then keeps the panel on (doze falls back to "on") at the doze brightness. -->
+    <bool name="config_dozeAlwaysOnDisplayAvailable">true</bool>
+    <!-- Off until the user turns it on: it costs noticeably more battery on an LCD. -->
+    <bool name="config_dozeAlwaysOnEnabled">false</bool>
+    <!-- Backlight level in AOD (0-255). Android's default of 1 is nearly invisible on an LCD;
+         this is dim but readable. Raise it if the AOD is too dark to read. -->
+    <integer name="config_screenBrightnessDoze">12</integer>
+</resources>

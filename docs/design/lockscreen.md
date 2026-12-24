@@ -106,12 +106,17 @@ All three layouts share the same clock and the same widget grid.
     (Settings can still switch to compact).
   - Phones keep Android's narrow layout: the large clock switches to the
     small one when notifications arrive. To check against NothingOS.
-  - Not built yet: the widget grid under the clock (see
-    [widgets.md](widgets.md)).
-  - The Tab S6 Lite (LCD) has no always-on display. On a tablet that has
-    one, check portrait: the large clock moves down on the always-on display
-    (about 12 % of the screen height) and the notification icons sit just
-    under its normal position, so they may overlap.
+  - The widget grid sits under the clock (see [widgets.md](widgets.md)).
+  - **Always-on display on LCD tablets:** the Tab S6 Lite has an LCD and no
+    always-on display of its own. `rro/SomethingAodLcdOverlay` (added only
+    by `products/somethingos_gta4xlveu.mk`) makes Android's **Always show
+    time and info** switch (Settings > Lock screen) available, off by
+    default. An LCD can't switch pixels off, so the panel stays on at the
+    doze brightness: black shows as very dark grey and the battery drains
+    faster than with the screen off.
+  - Check portrait with AOD on: the large clock moves down on the always-on
+    display (about 12 % of the screen height) and the notification icons sit
+    just under its normal position, so they may overlap.
 - **Widgets:** see [widgets.md](widgets.md).
 
 ## Clock faces
@@ -166,7 +171,9 @@ Based on NothingOS 5's options.
   style app's clock picker already offers for clock plugins (face list,
   size, colour from the wallpaper palette). Restyle it as the sheet above.
 - **Alignment** isn't a stock option: it's a setting read by our lock screen
-  layouts (see Layouts above).
+  layouts (see Layouts above). Built for the small clock line
+  (`somethingos_lockscreen_small_clock_centred`, in the lock screen editor's
+  Clock face sheet, see [widgets.md](widgets.md)).
 - **Fonts:** every face needs an open-licence font or custom-drawn digits;
   none of Nothing's fonts can be used. The Dot matrix face does **not**
   use the same dot font as the Settings titles: its dots are spaced

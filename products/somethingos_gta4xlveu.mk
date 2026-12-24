@@ -14,4 +14,7 @@ $(call inherit-product, device/samsung/$(SOMETHINGOS_DEVICE)/lineage_$(SOMETHING
 # SomethingOS layer on top
 $(call inherit-product, vendor/somethingos/config/common.mk)
 
+# Always-on display, off by default (LCD panel: see rro/SomethingAodLcdOverlay)
+PRODUCT_PACKAGES += SomethingAodLcdOverlay
+
 PRODUCT_NAME := somethingos_$(SOMETHINGOS_DEVICE)

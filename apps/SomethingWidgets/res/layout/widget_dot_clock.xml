@@ -9,7 +9,8 @@
      (@android:id/background) is sized to a square in code (SomethingWidget), so the widget
      keeps its shape when the launcher's cells aren't square.
      Once the size is known, DotClockWidget sets the text size and each row's position so the
-     digits fill the square; the values here are only used until then. -->
+     digits fill the square. The values here are only used until then and in previews (the
+     launcher's and the lock screen editor's): they're what that code gives for a 160dp square. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -27,27 +28,27 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="top|center_horizontal"
-            android:layout_marginTop="@dimen/widget_padding_clock"
+            android:layout_marginTop="5dp"
             android:fontFamily="somethingos-dot"
             android:format12Hour="hh"
             android:format24Hour="HH"
             android:includeFontPadding="false"
             android:maxLines="1"
             android:textColor="@color/widget_text"
-            android:textSize="40sp" />
+            android:textSize="72dp" />
 
         <TextClock
             android:id="@+id/clock_minutes"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="top|center_horizontal"
-            android:layout_marginTop="80dp"
+            android:layout_marginTop="68dp"
             android:fontFamily="somethingos-dot"
             android:format12Hour="mm"
             android:format24Hour="mm"
             android:includeFontPadding="false"
             android:maxLines="1"
             android:textColor="@color/widget_text"
-            android:textSize="40sp" />
+            android:textSize="72dp" />
     </FrameLayout>
 </FrameLayout>

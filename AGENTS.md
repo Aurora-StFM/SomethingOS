@@ -116,8 +116,12 @@ So:
   - `android_frameworks_base` (SystemUI and the framework; also the base for
     the lock screen work): SystemUI restarts itself when the font changes
     (`packages/SystemUI/src/com/android/systemui/somethingos/SomethingFontRestart.java`,
-    started from `theme/ThemeOverlayController.java`). Cloned with
-    `clone-depth="1"`, as the full history is huge.
+    started from `theme/ThemeOverlayController.java`). The lock screen
+    widget grid and the NothingOS-style lock screen editor are
+    `somethingos/SomethingLockscreen*` (docs/design/widgets.md); a long-press
+    on the lock screen opens the editor (`KeyguardTouchHandlingInteractor`,
+    `KeyguardSettingsViewBinder`). Cloned with `clone-depth="1"`, as the
+    full history is huge.
 
     New code goes in the `somethingos` package, new resources are named
     `somethingos_*`, new strings go in `res/values/somethingos_strings.xml`

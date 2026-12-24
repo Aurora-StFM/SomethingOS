@@ -36,9 +36,23 @@ From screen recordings of NothingOS on the Phone (4a) Pro (December 2026):
 ### Editing
 
 - Long-press the lock screen, unlock, and an edit screen opens over the
-  lock screen's wallpaper: **Cancel** and **Done** at the top, the date line
-  in a frame, the grid in a frame, a red **−** on each widget, a wallpaper
-  button bottom left and a style button bottom right.
+  lock screen's wallpaper: **Cancel** and **Done** at the top, the clock in
+  a frame, the grid in a frame (faint cell lines), a red **−** on each
+  widget, a wallpaper thumbnail bottom left and a layers button bottom
+  right, each above one of the two lock screen shortcuts.
+- **Clock** (tap its frame): a **Clock face** sheet. With the small clock
+  line (Expand widget area on): two placements, the line on the left or
+  centred; with the big clock: the faces. Then colours: none, white, then
+  colours from the wallpaper.
+- **Shortcuts** (tap a bottom corner): a **Shortcuts** sheet listing
+  Camera, Do Not Disturb, Torch, Glyph torch, Device controls, … with a
+  radio each; the one in the other corner says "Already in use".
+- **Wallpaper** (the thumbnail): a **Wallpaper gallery** sheet with a
+  close button: Current, My photos, Wallpaper Studio (AI), Nothing's
+  wallpapers and plain colours.
+- **Layers button:** a pop-up with **Depth (Beta)** and **No effect**
+  (Depth cuts the wallpaper's subject out to show it over the clock).
+- While a sheet is open the rest of the screen is dimmed.
 - A **Widgets** sheet at the bottom: the Expand widget area toggle, then a
   two-column, scrolling picker (icon top left, cropped preview, name).
 - Tapping a widget in the picker opens its sheet: one page per size
@@ -84,20 +98,62 @@ free resizing, and it shows on a separate page with its own edit screen.
 3. **Quick Settings widgets** are drawn by SystemUI itself from a Quick
    Settings tile (any tile, system or app), so they work without unlocking.
 4. **Edit screen:** a SystemUI activity in the NothingOS style, opened by
-   the long-press "Customise lock screen" button after unlocking, reusing
-   the drag-into-a-grid code from the Quick Settings edit mode.
+   a long-press on the lock screen after unlocking.
 5. **Expand widget area** and, on tablets, **Expand widget area in
    landscape**.
 6. Phones, after tablets.
 
-**Built (steps 1 to 3, tablets):** `somethingos/SomethingLockscreenWidgets.kt`
-(layout, hosting, tiles) and `SomethingLockscreenWidgetGrid.kt` (drawing) in
-the fork's SystemUI, placed by `LockscreenUpperRegionElementProvider`. With
-no widgets placed nothing is drawn. Until the edit screen exists, the layout
-is set by hand in the secure setting `somethingos_lockscreen_widgets`:
+**Built (steps 1 to 5, tablets):** in the `frameworks_base` fork's SystemUI,
+`somethingos/`:
+
+- `SomethingLockscreenWidgets.kt`: the layout, app widget hosting and
+  tiles; `SomethingLockscreenWidgetGrid.kt`: drawing it, placed by
+  `LockscreenUpperRegionElementProvider`. With no widgets placed nothing is
+  drawn.
+- `SomethingLockscreenEditorActivity.kt`, `…EditorModel.kt` (the draft,
+  saved on Done), `…Editor.kt` (the screen) and `…EditorSheets.kt`.
+  Long-press goes straight to it, after unlocking
+  (`KeyguardTouchHandlingInteractor`, `KeyguardSettingsViewBinder`); Android's
+  "Customise lock screen" pop-up isn't shown.
+- **Widgets:** tap the widget area for the Widgets sheet (the Expand
+  toggles, then our widgets and the Quick settings widget), tap one for its
+  sizes (swipe between them), then drag a size into the grid or tap it to
+  add it at the first free spot. A new Quick settings widget then asks for
+  its tile (every system tile and every app's tile service); tapping a
+  Quick settings widget in the editor changes its tile. Long-press and drag
+  moves a widget; the red − removes it. No room: "Not enough space, please
+  remove a widget first."
+- **Expand widget area** is Android's own small-clock setting
+  (`lockscreen_use_double_line_clock` = 0), so the rest of SystemUI agrees
+  on the clock size; the grid gets 4 rows. **Expand widget area in
+  landscape** (`somethingos_lockscreen_expand_landscape`, tablets) does the
+  same in landscape only.
+- **Clock face:** the faces (thumbnails from the clock plugins) for the big
+  clock, left or centred (`somethingos_lockscreen_small_clock_centred`) for
+  the small clock line, and colours (default, white, then light and deep
+  shades of the wallpaper's main colours). Saved in Android's clock setting
+  through the clock registry, as Wallpaper & style does.
+- **Shortcuts:** Android's lock screen shortcuts (keyguard quick
+  affordances); choosing the one in the other corner moves it.
+- **Wallpaper gallery:** Current, My photos (the system photo picker) and
+  plain colours; set as the lock screen wallpaper on Done. SomethingOS has
+  no wallpapers of its own yet; they'll go here.
+- **Layers button:** Depth (Beta) is shown greyed out (we have no subject
+  cut-out); No effect is the only choice.
+- **AOD:** widgets are drawn as white outlines on black: Quick Settings
+  widgets as a dashed outline (solid when on), app widgets turned white on
+  black with an outline in their shape.
+- Our widgets declare their sizes and shape in their manifest meta-data
+  (`org.somethingos.widget.sizes`, `org.somethingos.widget.shape`).
+
+Phones: the editor opens, but the phone lock screen doesn't draw the grid
+yet (step 6).
+
+The layout is kept in the secure setting `somethingos_lockscreen_widgets`:
 entries `kind:target@column,row,width,height` separated by `;`, where kind
 is `app` (a provider from `org.somethingos.widgets`; SystemUI adds `#id`
-once bound) or `tile` (a Quick Settings tile spec). For example:
+once bound) or `tile` (a Quick Settings tile spec). It can also be set by
+hand:
 
 ```bash
 adb shell "settings put secure somethingos_lockscreen_widgets 'app:org.somethingos.widgets/.DotClockWidget@0,0,2,2;tile:flashlight@2,0,1,1;tile:rotation@3,0,1,1;tile:internet@2,1,2,1'"
@@ -123,7 +179,7 @@ fast-updating widgets such as a compass need special handling.
 ## Catalogue
 
 Built so far, in `apps/SomethingWidgets` (2 × 2 each, on the home screen
-now and offered for the lock screen once it hosts widgets):
+and the lock screen):
 
 - **Digital clock:** hours over minutes in Doto (`somethingos-dot`), both
   white; opens the clock app.
