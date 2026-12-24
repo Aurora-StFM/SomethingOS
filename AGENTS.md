@@ -107,8 +107,15 @@ So:
     SystemUI's `config_pluginAllowlist`).
   - `android_packages_apps_Launcher3` (home screen): phones get only
     NothingOS's 4 × 7 (default) and 5 × 8 grids (`res/xml/device_profiles.xml`,
-    plus the 4 × 7 database in `LauncherFiles.java`). LineageOS 24.0's
+    plus the 4 × 7 database in `LauncherFiles.java`). Tablets get the square
+    5 × 5 grid with the widget area, editor, dock column and drawer card
+    (`src/com/android/launcher3/somethingos/`, hooks marked "SomethingOS:"). LineageOS 24.0's
     launcher is Launcher3 itself; Trebuchet stops at 23.2.
+  - `android_packages_apps_LineageParts` (LineageOS settings): the
+    **Enable taskbar** switch is hidden and kept out of search
+    (`input/ButtonSettings.java`); the Launcher3 fork reads that setting as
+    off (`util/SettingsCache.java`), so SomethingOS has no taskbar and the
+    landscape dock can be a column.
   - `android_device_samsung_gta4xlveu` (a device tree, so it's listed in
     `manifests/gta4xlveu.xml`, not `somethingos.xml`; forked from
     gta4xlve-dev, branch `somethingos-24.0` on their `lineage-24.0`): the

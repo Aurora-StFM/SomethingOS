@@ -50,10 +50,19 @@
              remote="somethingos"
              revision="somethingos-24.0" />
 
-    <!-- Launcher3 (home screen): NothingOS's 4 x 7 and 5 x 8 phone grids. -->
+    <!-- Launcher3 (home screen): NothingOS's phone grids, the square tablet
+         grid with its widget area, dock column and drawer card, no taskbar. -->
     <remove-project name="LineageOS/android_packages_apps_Launcher3" />
     <project name="android_packages_apps_Launcher3"
              path="packages/apps/Launcher3"
+             remote="somethingos"
+             revision="somethingos-24.0" />
+
+    <!-- LineageParts (LineageOS settings): hides the Enable taskbar switch,
+         as SomethingOS has no taskbar. -->
+    <remove-project name="LineageOS/android_packages_apps_LineageParts" />
+    <project name="android_packages_apps_LineageParts"
+             path="packages/apps/LineageParts"
              remote="somethingos"
              revision="somethingos-24.0" />
 
