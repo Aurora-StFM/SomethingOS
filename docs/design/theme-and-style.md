@@ -37,37 +37,42 @@ Also on the page:
 
 ## Built
 
-- **Theme & Style sheet** (ThemePicker fork,
-  `src/com/android/customization/picker/somethingos/`): the first entry on
-  Wallpaper & style's home screen tab, under its live preview. On tablets
-  Wallpaper & style opens inside Settings, so the page is there; on phones
-  it's the separate Wallpaper & style app. The sheet has the style (Classic,
-  Translucent, Dynamic), Dark theme and the icon pack; nothing changes until
-  Apply, like the picker's other sheets. Android's Colours entry only shows
-  for Dynamic.
+- **Wallpaper & style laid out as on NothingOS** (ThemePicker fork,
+  `src/com/android/customization/picker/somethingos/`). On tablets it opens
+  inside Settings; on phones it's the separate app. Under the preview there's
+  a row of round buttons, then the wallpapers:
+  - lock screen: Widgets (SystemUI's lock screen editor), Shortcuts, More;
+  - home screen: Theme & Style, Layout, Icons (Icons kept, as the picker's
+    icon style has nowhere else to go).
+  Android's own rows are kept, as the picker's binders look them up, but
+  hidden.
+- **Theme & Style page**: a Translucent / Classic / Dynamic switch and one
+  card of rows. Each choice applies at once, as on NothingOS (the Apply
+  button is hidden):
+  - Translucent: Dark theme, Colour (the wallpaper's colours, secure setting
+    `somethingos_translucent_colour`), Icon Pack, Apply icons to Home screen
+    only;
+  - Classic: Dark theme, Apply icons to Home screen only;
+  - Dynamic: Dark theme, palettes (the wallpaper's seeds, then presets,
+    written to `theme_customization_overlay_packages` like the picker's
+    colour sheet, keeping the font entry), Icon Pack, Apply icons to Home
+    screen only.
 - **Icon packs** (Launcher3 fork, `somethingos/SomethingIconPack.kt`): the
   common format most launchers read (an activity for `org.adw.launcher.THEMES`,
   `com.novalauncher.THEME` and similar, and an `appfilter.xml`). The chosen
   pack is the secure setting `somethingos_icon_pack` (its package name).
   Apps the pack has no icon for keep their own; plain pack images are made
   adaptive so they aren't shrunk into a coloured shape.
+- **Apply icons to Home screen only** (`somethingos_icon_pack_home_only`,
+  default on): the drawer and recents keep the apps' own icons
+  (`somethingos/SomethingDrawerIcons.kt`; recents through
+  `SomethingIconPack.withoutPack` in `TaskIconCache`).
 
 Not built yet:
 
 - **Translucent's look**: the launcher, folders and our widgets don't read
-  the style yet, so Translucent looks like Classic for now (both keep the
-  system greys).
-- **Apply icons to Home screen only**: the launcher has one icon cache for
-  the home screen, drawer and recents, so a pack applies to all of them.
+  the style or the colour yet, so Translucent looks like Classic for now.
 - Packs' extra parts (icon backgrounds and masks for apps the pack doesn't
   cover, calendar icons with the date) aren't read.
-
-## Open questions
-
-- The Settings fork still hard-codes the same greys (`res-somethingos/`),
-  so Settings stays grey under Dynamic. Remove those overrides once the
-  system palette is confirmed, so Settings follows the system.
-- The palette's roles were measured in Settings; Quick Settings, the lock
-  screen and other apps may use some roles differently (e.g. surface
-  container as a card colour rather than the page). Check while restyling
-  them.
+- Recents keeps icons it already loaded until they drop out of its cache
+  after the switch changes.
