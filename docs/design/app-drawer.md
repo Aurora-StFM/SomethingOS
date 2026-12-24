@@ -19,6 +19,15 @@
   card stays where it is and the **search bar jumps to the top** of the
   card, above the results, so the keyboard doesn't cover it.
 
+**Built (first part, Launcher3 fork):** the Default layout as a card. On the
+square grid, Launcher3's tablet drawer sheet is padded to cover exactly the
+grid (`somethingos/SomethingDrawerCard.kt`, used in
+`ActivityAllAppsContainerView`), rounded on all corners and opaque. The search
+bar sits at the bottom of the card and moves to the top while searching. The
+home screen doesn't zoom out behind it. Not yet: the ⋮ menu, categories, and
+the dock and widget area are still dimmed by Launcher3's scrim while the
+drawer is open (the scrim also draws the card).
+
 ### Opening a category
 
 As in NothingOS:
