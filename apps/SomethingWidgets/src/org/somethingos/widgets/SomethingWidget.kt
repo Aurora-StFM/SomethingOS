@@ -39,6 +39,12 @@ abstract class SomethingWidget(private val layout: Int) : AppWidgetProvider() {
      */
     protected open val hasPillSizes = false
 
+    /**
+     * A layout for the always-on display (SomethingOS lock screen), or null to keep [layout].
+     * SystemUI sets the app widget option [OPTION_AOD] while dozing.
+     */
+    protected open val aodLayout: Int? = null
+
     /** What tapping the widget opens, or null for nothing. */
     protected abstract fun tapIntent(context: Context, appWidgetId: Int): Intent?
 
@@ -84,23 +90,23 @@ abstract class SomethingWidget(private val layout: Int) : AppWidgetProvider() {
     }
 
     private fun update(context: Context, manager: AppWidgetManager, appWidgetId: Int) {
+        val options = manager.getAppWidgetOptions(appWidgetId)
         val sizes =
-            manager
-                .getAppWidgetOptions(appWidgetId)
-                .getParcelableArrayList(AppWidgetManager.OPTION_APPWIDGET_SIZES, SizeF::class.java)
+            options.getParcelableArrayList(AppWidgetManager.OPTION_APPWIDGET_SIZES, SizeF::class.java)
+        val layoutNow = aodLayout?.takeIf { options.getBoolean(OPTION_AOD, false) } ?: layout
         val views =
             if (sizes.isNullOrEmpty()) {
                 // Size not known yet: fill the cell for now, the host sends the sizes next
-                views(context, appWidgetId, size = null)
+                views(context, appWidgetId, size = null, layoutNow)
             } else {
-                RemoteViews(sizes.associateWith { size -> views(context, appWidgetId, size) })
+                RemoteViews(sizes.associateWith { size -> views(context, appWidgetId, size, layoutNow) })
             }
         manager.updateAppWidget(appWidgetId, views)
     }
 
     /** The layout, with its shape sized to fit [size] dp (or the whole cell if null). */
-    private fun views(context: Context, appWidgetId: Int, size: SizeF?): RemoteViews {
-        val views = RemoteViews(context.packageName, layout)
+    private fun views(context: Context, appWidgetId: Int, size: SizeF?, layoutId: Int): RemoteViews {
+        val views = RemoteViews(context.packageName, layoutId)
         if (size != null) {
             val (width, height, pill) = shapeFor(size.width, size.height, hasPillSizes)
             views.setViewLayoutWidth(android.R.id.background, width, TypedValue.COMPLEX_UNIT_DIP)
@@ -128,6 +134,9 @@ abstract class SomethingWidget(private val layout: Int) : AppWidgetProvider() {
     }
 
     companion object {
+        /** Must match SomethingLockscreenWidgets.OPTION_AOD in SystemUI. */
+        const val OPTION_AOD = "org.somethingos.widget.AOD"
+
         /** A cell this much longer one way than the other is a pill (1 x 2 or 2 x 1). */
         private const val PILL_RATIO = 1.5f
 

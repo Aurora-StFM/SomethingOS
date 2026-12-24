@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The SomethingOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- The hour hand as an outline (AOD): the same capsule as analogue_hand_hour, drawn as a
+     line around it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+    <path
+        android:pathData="M90.75,52 A9.25,9.25 0,0 1,109.25,52 L109.25,100 A9.25,9.25 0,0 1,90.75,100 Z"
+        android:strokeColor="@color/widget_text"
+        android:strokeWidth="2.5" />
+</vector>

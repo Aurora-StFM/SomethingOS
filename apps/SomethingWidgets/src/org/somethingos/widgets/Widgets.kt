@@ -77,6 +77,9 @@ class DotClockWidget : SomethingWidget(R.layout.widget_dot_clock) {
 
 /** Analogue clock, two thick hands and a red seconds dot, on a 2×2 circle. Tap: clock app. */
 class AnalogueClockWidget : SomethingWidget(R.layout.widget_analogue_clock) {
+    // AOD, as on NothingOS: no seconds dot, the hour hand as an outline
+    override val aodLayout = R.layout.widget_analogue_clock_aod
+
     override fun tapIntent(context: Context, appWidgetId: Int) = clockIntent()
 }
 

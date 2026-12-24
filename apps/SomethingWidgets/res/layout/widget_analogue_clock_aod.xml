@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The SomethingOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- The analogue clock on the always-on display (AnalogueClockWidget.aodLayout): no seconds
+     dot and the hour hand as an outline, as on NothingOS; otherwise widget_analogue_clock.
+
+     Analogue clock on a plain circle (no ticks, as on NothingOS): a thick white hour
+     hand, a lighter minute hand on top, and a red dot going round the edge for the seconds.
+     AnalogClock turns the hand drawables itself; each is drawn pointing at 12 on the same
+     200 × 200 square as the (empty) dial, which AnalogClock sizes the hands from. The square
+     is the whole circle (no padding), so the hands' sizes are shares of the circle, measured
+     from NothingOS on the Phone (4a) Pro: hour hand 0.29 of the diameter from the centre and
+     0.105 thick, minute hand 0.37 and 0.04, seconds dot 0.045 across at 0.445 from the
+     centre.
+     The outer frame fills the cell the launcher gives the widget; the inner view
+     (@android:id/background) is sized to a square in code (SomethingWidget), so the widget
+     keeps its shape when the launcher's cells aren't square. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <FrameLayout
+        android:id="@android:id/background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        android:background="@drawable/widget_background_circle"
+        android:clipToOutline="true">
+
+        <AnalogClock
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:dial="@drawable/analogue_dial_empty"
+            android:hand_hour="@drawable/analogue_hand_hour_outline"
+            android:hand_minute="@drawable/analogue_hand_minute"
+            android:hand_second="@drawable/analogue_hand_none" />
+    </FrameLayout>
+</FrameLayout>
