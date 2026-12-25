@@ -100,7 +100,8 @@ Also on the page:
 - **The three styles on screen**:
   - **Widgets** (`apps/SomethingWidgets`, `WidgetStyle.kt`): Classic keeps the
     layouts' colours (solid greys, red accents). Translucent makes the shape
-    see-through (the surface grey at about 55%) with accents (the Date
+    see-through (a black wash at about 43%, white in light theme, over a
+    light blur, matched to NothingOS with the same wallpaper) with accents (the Date
     widget's day, the analogue clock's seconds dot, battery and weather
     accents) in the picked Colour. Dynamic uses Android's wallpaper colours
     (`widget_*_dynamic`: neutral2 surfaces, accent1 accents), resolved by the

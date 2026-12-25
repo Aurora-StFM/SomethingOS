@@ -36,10 +36,13 @@ enum class WidgetStyle {
         private const val STYLE_SETTING = "somethingos_theme_style"
         private const val COLOUR_SETTING = "somethingos_translucent_colour"
 
-        /** Translucent: how much of the surface colour covers the blurred wallpaper. */
-        private const val TRANSLUCENT_ALPHA = 0x8C
-        private const val DARK_SURFACE = 0x1C1C1C
-        private const val LIGHT_SURFACE = 0xF2F2F2
+        /**
+         * Translucent: a black (white in light theme) wash over the lightly blurred wallpaper,
+         * about 43%, matched to NothingOS (Phone (4a) Pro) with the same wallpaper.
+         */
+        private const val TRANSLUCENT_ALPHA = 0x6E
+        private const val DARK_SURFACE = 0x000000
+        private const val LIGHT_SURFACE = 0xFFFFFF
         /** Accent if no colour was picked yet: SomethingOS red. */
         private const val DEFAULT_ACCENT = 0xFFE5322D.toInt()
 
