@@ -65,7 +65,13 @@ Also on the page:
   `picker/category/ui/somethingos/SomethingGallerySection.kt`): More
   wallpapers opens "Wallpaper gallery", where each category with several
   wallpapers is its name and a sideways row of tall thumbnails (each opens
-  its preview) ending in More (the whole category), as on NothingOS.
+  its preview) ending in More (the whole category), as on NothingOS. The
+  rows span the page's full width.
+- **Wallpaper row** on the main page (WallpaperPicker2 fork,
+  `picker/common/somethingos/SomethingTileRowLayoutManager.kt`): equal, tall
+  rounded tiles, about three and a half across, that scroll freely, instead
+  of Material's carousel (one large tile, the others shrunk). The gallery
+  rows use the same layout manager.
 - **Icon Pack page** (`SomethingIconPackPage`), from Theme & Style's Icon Pack
   row: Default and the installed packs with their icons and radio buttons,
   and a link to the app store's icon packs when a store is installed.
