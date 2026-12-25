@@ -119,7 +119,11 @@ Also on the page:
     the dock box, folder icons and open folders, and `SomethingWidgetFrost`
     behind SomethingWidgets widgets on the workspace and in the widget area.
     SystemUI: `SomethingWidgetFrame` behind lock screen widgets (not on the
-    AOD). The drawer card needs none: the home screen behind it is already
+    AOD).
+  - **Lock screen Quick Settings widgets** (SystemUI, drawn in
+    `SomethingLockscreenWidgetGrid`): Translucent is the wash over a blur
+    (`SomethingFrostView`) when off and the picked colour when on; Dynamic is
+    neutral2 off and accent1 on. `SomethingStyleState` reads the settings. The drawer card needs none: the home screen behind it is already
     blurred while the drawer is open. Without blur support (or in battery
     saver) the shapes are just see-through.
   - If no Colour was picked, choosing Translucent saves the wallpaper's first
@@ -134,8 +138,7 @@ Not built yet:
 - On NothingOS the shortcut being changed is picked by tapping it in a full
   size preview above the sheet; ours keeps the picker's Left / Right tabs.
 
-- Translucent and Dynamic don't change app icons, Quick Settings tiles on
-  the lock screen, or third-party widgets (those follow only Dynamic's system
+- Translucent and Dynamic don't change app icons or third-party widgets (those follow only Dynamic's system
   colours).
 - Packs' extra parts (icon backgrounds and masks for apps the pack doesn't
   cover, calendar icons with the date) aren't read.
