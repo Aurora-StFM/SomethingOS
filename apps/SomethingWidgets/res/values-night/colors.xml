@@ -12,4 +12,9 @@
     <color name="widget_minute_hand">@android:color/system_neutral1_200</color>
     <!-- Battery pies: the share of the circle that's charged -->
     <color name="widget_track">@android:color/system_neutral1_700</color>
+    <!-- Dynamic style (WidgetStyle): Android's wallpaper colours. Classic and Translucent set
+         their colours in code or keep the ones above. -->
+    <color name="widget_background_dynamic">@android:color/system_neutral2_900</color>
+    <color name="widget_accent_dynamic">@android:color/system_accent1_300</color>
+    <color name="widget_track_dynamic">@android:color/system_neutral2_700</color>
 </resources>

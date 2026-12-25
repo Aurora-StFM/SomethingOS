@@ -72,6 +72,9 @@ abstract class CanvasWidget : SomethingWidget(R.layout.widget_canvas) {
     /** What the widget says to screen readers. */
     protected abstract fun describe(context: Context, appWidgetId: Int): String
 
+    override val accentImageIds = intArrayOf(R.id.layer_accent)
+    override val trackId = R.id.layer_track
+
     /** Round when square (1 x 1 weather), instead of a rounded square. */
     protected open val roundWhenSquare = false
 

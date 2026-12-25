@@ -97,6 +97,33 @@ Also on the page:
   (`somethingos/SomethingDrawerIcons.kt`; recents through
   `SomethingIconPack.withoutPack` in `TaskIconCache`).
 
+- **The three styles on screen**:
+  - **Widgets** (`apps/SomethingWidgets`, `WidgetStyle.kt`): Classic keeps the
+    layouts' colours (solid greys, red accents). Translucent makes the shape
+    see-through (the surface grey at about 55%) with accents (the Date
+    widget's day, the analogue clock's seconds dot, battery and weather
+    accents) in the picked Colour. Dynamic uses Android's wallpaper colours
+    (`widget_*_dynamic`: neutral2 surfaces, accent1 accents), resolved by the
+    host so they follow palette changes. The theme picker sends
+    `org.somethingos.widgets.action.STYLE_CHANGED` after changing the style
+    or Colour, and `WidgetStyleReceiver` sends every widget again.
+  - **Launcher** (Launcher3 fork, `somethingos/SomethingStyle.kt`): the dock
+    box, the drawer card and folders (icons and open folders) take the
+    style's surface colour: near-black (near-white in light theme) in
+    Classic, the same see-through in Translucent, neutral2 in Dynamic.
+  - **Frosted blur** in Translucent: the system compositor blurs the
+    wallpaper behind each see-through shape (cross-window blur,
+    BackgroundBlurDrawable, as Launcher3's own folder blur does). Launcher3:
+    `SomethingFrost` (made by Quickstep, `SomethingFrostQuickstep`) behind
+    the dock box, folder icons and open folders, and `SomethingWidgetFrost`
+    behind SomethingWidgets widgets on the workspace and in the widget area.
+    SystemUI: `SomethingWidgetFrame` behind lock screen widgets (not on the
+    AOD). The drawer card needs none: the home screen behind it is already
+    blurred while the drawer is open. Without blur support (or in battery
+    saver) the shapes are just see-through.
+  - If no Colour was picked, choosing Translucent saves the wallpaper's first
+    colour, so every part uses the same one.
+
 Not built yet:
 
 - **Wallpaper gallery**, the rest of it: the page is still a full page, not
@@ -106,8 +133,9 @@ Not built yet:
 - On NothingOS the shortcut being changed is picked by tapping it in a full
   size preview above the sheet; ours keeps the picker's Left / Right tabs.
 
-- **Translucent's look**: the launcher, folders and our widgets don't read
-  the style or the colour yet, so Translucent looks like Classic for now.
+- Translucent and Dynamic don't change app icons, Quick Settings tiles on
+  the lock screen, or third-party widgets (those follow only Dynamic's system
+  colours).
 - Packs' extra parts (icon backgrounds and masks for apps the pack doesn't
   cover, calendar icons with the date) aren't read.
 - Recents keeps icons it already loaded until they drop out of its cache

@@ -120,7 +120,12 @@ So:
     plus the 4 × 7 database in `LauncherFiles.java`). Tablets get the square
     5 × 5 grid with the widget area, editor, dock column and drawer card
     (`src/com/android/launcher3/somethingos/`, hooks marked "SomethingOS:"). LineageOS 24.0's
-    launcher is Launcher3 itself; Trebuchet stops at 23.2.
+    launcher is Launcher3 itself; Trebuchet stops at 23.2. The dock box,
+    drawer card and folders follow the Theme & Style style
+    (`somethingos/SomethingStyle.kt`), with a cross-window blur behind them
+    and behind SomethingWidgets widgets in Translucent (`SomethingFrost`; the
+    platform part is in `quickstep/src/.../somethingos/`, as Launcher3's
+    non-Quickstep build can't use hidden APIs).
   - `android_packages_apps_LineageParts` (LineageOS settings): the
     **Enable taskbar** switch is hidden and kept out of search
     (`input/ButtonSettings.java`); the Launcher3 fork reads that setting as

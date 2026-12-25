@@ -79,12 +79,15 @@ class DotClockWidget : SomethingWidget(R.layout.widget_dot_clock) {
 class AnalogueClockWidget : SomethingWidget(R.layout.widget_analogue_clock) {
     // AOD, as on NothingOS: no seconds dot, the hour hand as an outline
     override val aodLayout = R.layout.widget_analogue_clock_aod
+    override val secondHandId = R.id.analogue_clock
 
     override fun tapIntent(context: Context, appWidgetId: Int) = clockIntent()
 }
 
 /** The day of the week (small, red) and of the month (large serif), on a 2×2 square. Tap: the calendar app. */
 class DateWidget : SomethingWidget(R.layout.widget_date) {
+    override val accentTextIds = intArrayOf(R.id.date_day)
+
     // The calendar app opens on today by itself; a link to a specific day would go stale,
     // as this intent is only set when the widget is added.
     override fun tapIntent(context: Context, appWidgetId: Int): Intent =

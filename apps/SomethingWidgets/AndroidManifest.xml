@@ -143,6 +143,15 @@
             </intent-filter>
         </receiver>
 
+        <!-- Redraws the widgets when the SomethingOS style changes (sent by the theme picker) -->
+        <receiver
+            android:name=".WidgetStyleReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="org.somethingos.widgets.action.STYLE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
         <!-- Half-hourly update of the sun and weather widgets -->
         <service
             android:name=".WidgetUpdateJob"

@@ -45,6 +45,16 @@ abstract class SomethingWidget(private val layout: Int) : AppWidgetProvider() {
      */
     protected open val aodLayout: Int? = null
 
+    /**
+     * Views drawn in the accent colour, recoloured for the Translucent and Dynamic styles
+     * ([WidgetStyle]): images (tinted), text, an AnalogClock's seconds hand, and the battery
+     * pies' track.
+     */
+    protected open val accentImageIds: IntArray = intArrayOf()
+    protected open val accentTextIds: IntArray = intArrayOf()
+    protected open val secondHandId: Int = 0
+    protected open val trackId: Int = 0
+
     /** What tapping the widget opens, or null for nothing. */
     protected abstract fun tapIntent(context: Context, appWidgetId: Int): Intent?
 
@@ -93,19 +103,28 @@ abstract class SomethingWidget(private val layout: Int) : AppWidgetProvider() {
         val options = manager.getAppWidgetOptions(appWidgetId)
         val sizes =
             options.getParcelableArrayList(AppWidgetManager.OPTION_APPWIDGET_SIZES, SizeF::class.java)
-        val layoutNow = aodLayout?.takeIf { options.getBoolean(OPTION_AOD, false) } ?: layout
+        val aod = options.getBoolean(OPTION_AOD, false)
+        val layoutNow = aodLayout?.takeIf { aod } ?: layout
         val views =
             if (sizes.isNullOrEmpty()) {
                 // Size not known yet: fill the cell for now, the host sends the sizes next
-                views(context, appWidgetId, size = null, layoutNow)
+                views(context, appWidgetId, size = null, layoutNow, aod)
             } else {
-                RemoteViews(sizes.associateWith { size -> views(context, appWidgetId, size, layoutNow) })
+                RemoteViews(
+                    sizes.associateWith { size -> views(context, appWidgetId, size, layoutNow, aod) }
+                )
             }
         manager.updateAppWidget(appWidgetId, views)
     }
 
     /** The layout, with its shape sized to fit [size] dp (or the whole cell if null). */
-    private fun views(context: Context, appWidgetId: Int, size: SizeF?, layoutId: Int): RemoteViews {
+    private fun views(
+        context: Context,
+        appWidgetId: Int,
+        size: SizeF?,
+        layoutId: Int,
+        aod: Boolean,
+    ): RemoteViews {
         val views = RemoteViews(context.packageName, layoutId)
         if (size != null) {
             val (width, height, pill) = shapeFor(size.width, size.height, hasPillSizes)
@@ -130,6 +149,16 @@ abstract class SomethingWidget(private val layout: Int) : AppWidgetProvider() {
                 )
             views.setOnClickPendingIntent(android.R.id.background, pending)
         }
+        // After any change of background drawable (pills), so the tint applies to the new one
+        WidgetStyle.apply(
+            context,
+            views,
+            aod,
+            accentImages = accentImageIds,
+            accentText = accentTextIds,
+            secondHand = secondHandId,
+            track = trackId,
+        )
         return views
     }
 
