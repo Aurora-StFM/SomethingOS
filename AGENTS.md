@@ -291,6 +291,14 @@ Current values: `com.android.systemui.scene_container` and `dual_shade` on
   flashed. The reason is in `adb shell dumpsys activity service
   com.android.systemui/.SystemUIService buffers` ("persisted failure"), not
   logcat. To retry sooner: `adb root`, delete that file, reboot.
+- **Lock screen parts missing with no clue in logs:** the scene framework
+  (STL) has debug switches on userdebug builds, no rebuild needed:
+  `adb shell settings put global debug_stl_element_filter "<ElementKey names>"`,
+  then `debug_stl_show_element_borders 1` / `debug_stl_show_element_labels 1`
+  (outlines on screen, works where screenshots are blocked: take a photo) or
+  `debug_stl_log_elements 1` (tag `StlDebug`). Delete the settings afterwards.
+  Also note `LockscreenSceneLayout` hides all lock screen elements whenever
+  an overlay is fully shown above them.
 - **`repo sync` from android.googlesource.com is rate-limited** for anonymous
   users (HTTP 429). Use `-j4` and retry later, or authenticate with
   `.gitcookies`.

@@ -229,12 +229,12 @@ Sizes and proportions in the sketch are provisional.
     it to the clock and widgets: landscape blurs them in place (up to
     24dp), portrait slides them up out of view and fades them.
   - Once the PIN screen was fully open, the whole lock screen still
-    vanished. The scene framework's debug logs (`adb shell settings put
-    global debug_stl_log_elements 1`, tag `StlDebug`) showed every element
-    placed at full alpha, so `LockscreenContent` now keeps the lock screen
-    root's alpha at 1 (and the AOD front scrim off) while the PIN screen is
-    open over the lock screen. A `SomethingPin` log line reports the original
-    values.
+    vanished: `LockscreenSceneLayout` (`LockscreenRootElementProvider`)
+    sets the lock screen elements to alpha 0 whenever an overlay is fully
+    shown above the lock screen. On tablets the PIN screen alone no longer
+    counts. Found with the scene framework's debug outlines (`adb shell
+    settings put global debug_stl_show_element_borders 1`, plus
+    `debug_stl_element_filter`): the root was drawn, its children weren't.
 - **Inverted layout** (Settings > Lock screen, the Settings fork; secure
   setting `somethingos_lockscreen_inverted`): mirrors landscape, with the
   clock and widgets on the right and the notifications, pop-ups and PIN pad
