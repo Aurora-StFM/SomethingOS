@@ -60,12 +60,28 @@ screen: the standard grid with Nothing-style widgets, folders and dock.
   the widget area (hooked in `DeviceProfile`).
 - `somethingos/SomethingWidgetArea.kt`: the widget area, placed from the
   grid's position, for any app's widgets. Long-press the empty area to add
-  one (Android's widget picker, then the widget's set-up screen if it has
-  one). Long-press a widget and drag to move it; let go without moving to
-  edit it (`somethingos/SomethingAreaEditFrame.kt`: resize handles, Remove,
-  Settings), like widgets on the home grid. Saved in portrait cells;
-  landscape swaps rows and columns. It has its own widget host, because the
-  launcher deletes ids on its own host that aren't on the workspace.
+  one (the SomethingOS widget picker below, then the widget's set-up screen
+  if it has one). Editing works like widgets on the home grid: long-press a
+  widget for Launcher3's pop-up (Remove, Widget settings, and Change size for
+  SomethingOS's widgets or Resize for resizable ones); drag it to move it,
+  with an outline where it will land and a Remove pill at the top to drop it
+  on (`SomethingAreaDragOverlay`). Resize uses a frame drawn like Launcher3's
+  (`SomethingAreaEditFrame`), resizing live a cell at a time. Saved in
+  portrait cells; landscape swaps rows and columns. It has its own widget
+  host, because the launcher deletes ids on its own host that aren't on the
+  workspace.
+- **Widget picker** (`SomethingWidgetPicker.kt`, `SomethingWidgetCatalog.kt`),
+  NothingOS style, for the home screen (long-press > Widgets) and the widget
+  area alike: a full-height sheet titled Widgets with a search field;
+  SomethingOS's own widgets as tiles with the live preview peeking from the
+  lower right, then other apps as rows (icon, name, widget count). A tile or
+  row opens a sheet with a carousel of sizes (SomethingOS's widgets come in
+  fixed sizes, from SomethingWidgets' `org.somethingos.widget.sizes`
+  meta-data, instead of being resizable) or of the app's widgets, with the
+  name, size and description; tapping the centred widget adds it (home
+  screen: Launcher3's tap-to-add at the chosen size).
+  Not built yet: dragging a widget from the picker onto the home screen, as
+  NothingOS allows; restyling the home grid's own drag bar and resize frame.
 - Themed (monochrome) icons by default on the home screen and in the app
   drawer, applied once so turning them off in Wallpaper & style sticks.
 - If a grid was picked before (Wallpaper & style > App grid), pick 5 × 5
