@@ -61,6 +61,11 @@ Also on the page:
 - **Shortcuts sheet**: the choices as a list with icons, names and radio
   buttons (`SomethingShortcutList`), as on NothingOS; the Left / Right tabs
   pick the shortcut being changed.
+- **Wallpaper gallery** (WallpaperPicker2 fork,
+  `picker/category/ui/somethingos/SomethingGallerySection.kt`): More
+  wallpapers opens "Wallpaper gallery", where each category with several
+  wallpapers is its name and a sideways row of tall thumbnails (each opens
+  its preview) ending in More (the whole category), as on NothingOS.
 - **Icon Pack page** (`SomethingIconPackPage`), from Theme & Style's Icon Pack
   row: Default and the installed packs with their icons and radio buttons,
   and a link to the app store's icon packs when a store is installed.
@@ -88,9 +93,10 @@ Also on the page:
 
 Not built yet:
 
-- **Wallpaper gallery**: More wallpapers still opens Android's wallpaper
-  picker, not NothingOS's gallery sheet (Current / My photos, wallpaper
-  sets, colours). It lives in WallpaperPicker2, which isn't forked yet.
+- **Wallpaper gallery**, the rest of it: the page is still a full page, not
+  a sheet; the top keeps Android's My photos section rather than Current /
+  My photos tiles; there's no Colours section (LineageOS has no solid-colour
+  wallpapers to list).
 - On NothingOS the shortcut being changed is picked by tapping it in a full
   size preview above the sheet; ours keeps the picker's Left / Right tabs.
 
