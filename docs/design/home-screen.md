@@ -66,8 +66,12 @@ screen: the standard grid with Nothing-style widgets, folders and dock.
   SomethingOS's widgets or Resize for resizable ones); drag it to move it,
   with an outline where it will land and a Remove pill at the top to drop it
   on (`SomethingAreaDragOverlay`). Resize uses a frame drawn like Launcher3's
-  (`SomethingAreaEditFrame`), resizing live a cell at a time. Saved in
-  portrait cells; landscape swaps rows and columns. It has its own widget
+  (`SomethingAreaEditFrame`), resizing live a cell at a time. Portrait
+  and landscape each have their own layout, so widgets keep their shape (a
+  2 x 1 pill stays wide) and reading order when the screen turns; a
+  landscape layout is first made from the portrait one in reading order. A
+  new widget keeps its size or isn't added (no shrinking), and the picker
+  opened from the area only offers sizes that fit it. It has its own widget
   host, because the launcher deletes ids on its own host that aren't on the
   workspace.
 - **Widget picker** (`SomethingWidgetPicker.kt`, `SomethingWidgetCatalog.kt`),
