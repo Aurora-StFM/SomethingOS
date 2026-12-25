@@ -106,7 +106,12 @@ So:
     (`ClockRegistryProvider.kt`; the picker has its own list, separate from
     SystemUI's `config_pluginAllowlist`), and the **Theme & Style** sheet (style,
     dark theme, icon pack: `src/com/android/customization/picker/somethingos/`,
-    option `SOMETHINGOS_THEME_STYLE`).
+    option `SOMETHINGOS_THEME_STYLE`). The main page's layout and toolbar come
+    from WallpaperPicker2 (not forked): ThemePicker's resources override
+    WallpaperPicker2's of the same name (e.g.
+    `res/layout/customization_picker2_options.xml`), so copy the original and
+    keep its ids. The previews are drawn by SystemUI (`KeyguardPreviewRenderer`)
+    and Launcher3 (`LauncherPreviewRenderer`), not by the picker.
   - `android_packages_apps_Launcher3` (home screen): phones get only
     NothingOS's 4 × 7 (default) and 5 × 8 grids (`res/xml/device_profiles.xml`,
     plus the 4 × 7 database in `LauncherFiles.java`). Tablets get the square

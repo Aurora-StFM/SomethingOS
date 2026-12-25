@@ -39,13 +39,31 @@ Also on the page:
 
 - **Wallpaper & style laid out as on NothingOS** (ThemePicker fork,
   `src/com/android/customization/picker/somethingos/`). On tablets it opens
-  inside Settings; on phones it's the separate app. Under the preview there's
-  a row of round buttons, then the wallpapers:
+  inside Settings; on phones it's the separate app. The title is centred and
+  names the preview shown ("Lock screen" or "Home screen", following the
+  preview pager; `SomethingPickerTitle`), with no labels over the previews.
+  Under the previews there's a row of round buttons with two page dots, then
+  the wallpaper card (`res/layout/customization_picker2_options.xml`
+  overrides WallpaperPicker2's layout of the same name to put them in that
+  order):
   - lock screen: Widgets (SystemUI's lock screen editor), Shortcuts, More;
-  - home screen: Theme & Style, Layout, Icons (Icons kept, as the picker's
-    icon style has nowhere else to go).
+  - home screen: Theme & Style, Layout. There's no Icons button, as it
+    duplicated Theme & Style's Icon Pack row.
   Android's own rows are kept, as the picker's binders look them up, but
   hidden.
+- **Previews show the real tablet layouts**: the lock screen preview
+  (SystemUI fork, `KeyguardPreviewRenderer` with
+  `somethingos/SomethingLockscreenPreview.kt`) draws the tablet column, the
+  clock face or small clock line and the widget grid, instead of Android's
+  phone clock and smartspace; the home screen preview (Launcher3 fork,
+  `LauncherPreviewRenderer`) adds the widget area above the square grid
+  (`SomethingWidgetArea.addPreview`).
+- **Shortcuts sheet**: the choices as a list with icons, names and radio
+  buttons (`SomethingShortcutList`), as on NothingOS; the Left / Right tabs
+  pick the shortcut being changed.
+- **Icon Pack page** (`SomethingIconPackPage`), from Theme & Style's Icon Pack
+  row: Default and the installed packs with their icons and radio buttons,
+  and a link to the app store's icon packs when a store is installed.
 - **Theme & Style page**: a Translucent / Classic / Dynamic switch and one
   card of rows. Each choice applies at once, as on NothingOS (the Apply
   button is hidden):
@@ -69,6 +87,12 @@ Also on the page:
   `SomethingIconPack.withoutPack` in `TaskIconCache`).
 
 Not built yet:
+
+- **Wallpaper gallery**: More wallpapers still opens Android's wallpaper
+  picker, not NothingOS's gallery sheet (Current / My photos, wallpaper
+  sets, colours). It lives in WallpaperPicker2, which isn't forked yet.
+- On NothingOS the shortcut being changed is picked by tapping it in a full
+  size preview above the sheet; ours keeps the picker's Left / Right tabs.
 
 - **Translucent's look**: the launcher, folders and our widgets don't read
   the style or the colour yet, so Translucent looks like Classic for now.
