@@ -316,6 +316,11 @@ Current values: `com.android.systemui.scene_container` and `dual_shade` on
   ("accidental override"): a public `var selected` compiles to
   `setSelected(boolean)`, a function `onActivityResult` matches a hidden View
   method. Use names View doesn't have (`picked`, `handleActivityResult`).
+- **Kotlin `apply { }` on Android objects can capture your names.** Inside
+  `GradientDrawable().apply { }`, `current` is the drawable's own
+  `getCurrent()`, not your property, and comparing it with an Int doesn't
+  compile. Avoid names a Drawable or View has (`current`, `state`, `level`,
+  `bounds`, `alpha`), or qualify them (`this@MyClass.current`).
 - **`repo sync` from android.googlesource.com is rate-limited** for anonymous
   users (HTTP 429). Use `-j4` and retry later, or authenticate with
   `.gitcookies`.
