@@ -307,6 +307,10 @@ Current values: `com.android.systemui.scene_container` and `dual_shade` on
   `debug_stl_log_elements 1` (tag `StlDebug`). Delete the settings afterwards.
   Also note `LockscreenSceneLayout` hides all lock screen elements whenever
   an overlay is fully shown above them.
+- **Kotlin names on View subclasses can clash with View's own methods**
+  ("accidental override"): a public `var selected` compiles to
+  `setSelected(boolean)`, a function `onActivityResult` matches a hidden View
+  method. Use names View doesn't have (`picked`, `handleActivityResult`).
 - **`repo sync` from android.googlesource.com is rate-limited** for anonymous
   users (HTTP 429). Use `-j4` and retry later, or authenticate with
   `.gitcookies`.
