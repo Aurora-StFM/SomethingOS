@@ -223,7 +223,7 @@ class BatteryWidget : CanvasWidget() {
         }
     }
 
-    private fun drawPie(
+    internal fun drawPie(
         layers: WidgetLayers,
         cx: Float,
         cy: Float,

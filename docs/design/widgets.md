@@ -215,6 +215,43 @@ Built so far, in `apps/SomethingWidgets`, on the home screen and the lock screen
   editor opens it again). Weather from **Open-Meteo** (free, no account,
   CC BY 4.0, credited in the settings); only the location is sent.
 
+Added to match NothingOS's set (`MoreWidgets.kt`), all fixed sizes:
+
+- **Battery > Single** (1 × 1 circle): this device's pie.
+- **Weather > Circle, Square** (2 × 2), **Forecast** (4 × 2: now and the next
+  six days, Open-Meteo's daily forecast), **Air quality** (2 × 1 pill: the
+  European air quality index and its band, from Open-Meteo's air quality API).
+- **Clock > World** (2 × 2): a city's name top left and its time bottom left;
+  the city is picked on a set-up screen (Open-Meteo's place search gives its
+  time zone).
+- **Countdown** (2 × 2): days to or since a date, with an optional name, set on
+  the set-up screen.
+- **Photos > Square, Round** (2 × 2): a photo picked with Android's photo
+  picker, kept scaled down in the app's own storage.
+- **Camera > Shortcut** (2 × 2) opens the camera for a photo; **Recorder >
+  Quick record** (2 × 1) opens the sound recorder.
+- **Quick Look** (2 × 2 or 4 × 1): the day and date, the next calendar event in
+  the next 24 hours (calendar permission granted by default) and the weather.
+
+The set-up screen is `WidgetSetupActivity` (the widgets' `configure`
+activity, opened again by tapping them). Code-drawn widgets hand Android a
+generated preview (`WidgetPreviews`, after a boot or an update of the app),
+which the launcher's picker shows.
+
+**Families.** Each widget's receiver names its family, kind and order in
+meta-data (`org.somethingos.widget.family`, `.kind`, `.order`); the launcher's
+picker shows one tile per family and the kinds as pages of its sheet, like
+NothingOS (Clock: Analogue, Digital, World; Battery: Single, Multiple;
+Weather: Conditions, Circle, Square, Forecast, Sunrise and sunset, Air
+quality; Photos: Square, Round).
+
+Still to build: Away Time and Screen Time (usage stats, a privileged
+permission), Pedometer (the step sensor sampled in the background), Compass
+(needs updates faster than widgets get), Media Player (media controls need a
+privileged permission), Quick Settings tiles on the home screen, Weather
+Combo and Collector (Android has no on-device subject cut-out, so it needs
+another approach).
+
 Sun and weather use the device's location (permission granted by default,
 `etc/default-permissions-org.somethingos.widgets.xml`), or, as a Wi-Fi tablet
 without Google services often has none, a place searched for in the widget

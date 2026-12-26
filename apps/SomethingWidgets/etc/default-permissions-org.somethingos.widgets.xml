@@ -3,11 +3,13 @@
      SPDX-FileCopyrightText: 2026 The SomethingOS Project
      SPDX-License-Identifier: Apache-2.0
 -->
-<!-- Location for the sun and weather widgets, granted by default (the user can still turn it
+<!-- Location for the sun and weather widgets and the calendar for Quick Look, granted by default (the user can still turn it
      off in Settings > Apps). Installed to /product/etc/default-permissions/. -->
 <exceptions>
     <exception package="org.somethingos.widgets">
         <permission name="android.permission.ACCESS_COARSE_LOCATION" fixed="false" />
         <permission name="android.permission.ACCESS_BACKGROUND_LOCATION" fixed="false" />
+        <!-- Quick Look: the next calendar event -->
+        <permission name="android.permission.READ_CALENDAR" fixed="false" />
     </exception>
 </exceptions>

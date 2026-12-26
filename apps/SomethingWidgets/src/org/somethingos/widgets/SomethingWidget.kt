@@ -40,6 +40,12 @@ abstract class SomethingWidget(private val layout: Int) : AppWidgetProvider() {
     protected open val hasPillSizes = false
 
     /**
+     * Fills the whole cell as a rounded rectangle instead of the largest square (4 x 2 widgets
+     * such as the weather forecast).
+     */
+    protected open val fillsCell = false
+
+    /**
      * A layout for the always-on display (SomethingOS lock screen), or null to keep [layout].
      * SystemUI sets the app widget option [OPTION_AOD] while dozing.
      */
@@ -117,6 +123,13 @@ abstract class SomethingWidget(private val layout: Int) : AppWidgetProvider() {
         manager.updateAppWidget(appWidgetId, views)
     }
 
+    /**
+     * The widget as it looks at [width] x [height] dp, for the widget picker's preview
+     * (published by [WidgetPreviews]); not tied to a placed widget.
+     */
+    fun previewViews(context: Context, width: Float, height: Float): RemoteViews =
+        views(context, AppWidgetManager.INVALID_APPWIDGET_ID, SizeF(width, height), layout, false)
+
     /** The layout, with its shape sized to fit [size] dp (or the whole cell if null). */
     private fun views(
         context: Context,
@@ -127,7 +140,9 @@ abstract class SomethingWidget(private val layout: Int) : AppWidgetProvider() {
     ): RemoteViews {
         val views = RemoteViews(context.packageName, layoutId)
         if (size != null) {
-            val (width, height, pill) = shapeFor(size.width, size.height, hasPillSizes)
+            val (width, height, pill) =
+                if (fillsCell) Triple(size.width, size.height, false)
+                else shapeFor(size.width, size.height, hasPillSizes)
             views.setViewLayoutWidth(android.R.id.background, width, TypedValue.COMPLEX_UNIT_DIP)
             views.setViewLayoutHeight(android.R.id.background, height, TypedValue.COMPLEX_UNIT_DIP)
             if (pill) {

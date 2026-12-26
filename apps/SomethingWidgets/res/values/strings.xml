@@ -54,4 +54,77 @@
     <string name="widget_settings_search_failed">Couldn\'t search. Check the internet connection.</string>
     <string name="widget_settings_attribution">Weather data and place search by Open-Meteo.com (CC BY 4.0). Only the location is sent.</string>
     <string name="widget_settings_done">Done</string>
+
+    <!-- Widget families and kinds, as the widget picker groups them (NothingOS's grouping):
+         a family is a picker tile, a kind one page of its sheet -->
+    <string name="family_clock">Clock</string>
+    <string name="family_date">Date</string>
+    <string name="family_battery">Battery</string>
+    <string name="family_weather">Weather</string>
+    <string name="family_countdown">Countdown</string>
+    <string name="family_photos">Photos</string>
+    <string name="family_camera">Camera</string>
+    <string name="family_recorder">Recorder</string>
+    <string name="family_quick_look">Quick Look</string>
+    <string name="kind_analogue">Analogue</string>
+    <string name="kind_digital">Digital</string>
+    <string name="kind_world">World</string>
+    <string name="kind_single">Single</string>
+    <string name="kind_multiple">Multiple</string>
+    <string name="kind_conditions">Conditions</string>
+    <string name="kind_circle">Circle</string>
+    <string name="kind_square">Square</string>
+    <string name="kind_forecast">Forecast</string>
+    <string name="kind_sun">Sunrise and sunset</string>
+    <string name="kind_air_quality">Air quality</string>
+    <string name="kind_round">Round</string>
+    <string name="kind_shortcut">Shortcut</string>
+    <string name="kind_quick_record">Quick record</string>
+
+    <!-- Newer widgets: names and descriptions in the widget picker -->
+    <string name="widget_battery_single">Battery (this device)</string>
+    <string name="widget_battery_single_description">Show this device\'s battery level</string>
+    <string name="widget_weather_circle">Weather circle</string>
+    <string name="widget_weather_circle_description">Show the weather conditions</string>
+    <string name="widget_weather_square">Weather square</string>
+    <string name="widget_weather_square_description">Show the place\'s weather conditions</string>
+    <string name="widget_forecast">Forecast</string>
+    <string name="widget_forecast_description">Show the weather now and the next six days</string>
+    <string name="widget_air_quality">Air quality</string>
+    <string name="widget_air_quality_picker">See the air quality index for your location</string>
+    <!-- Screen reader: e.g. "Air quality 12, good" -->
+    <string name="widget_air_quality_description">Air quality <xliff:g id="index" example="12">%1$d</xliff:g>, <xliff:g id="band" example="good">%2$s</xliff:g></string>
+    <string name="widget_air_quality_good">Good</string>
+    <string name="widget_air_quality_fair">Fair</string>
+    <string name="widget_air_quality_moderate">Moderate</string>
+    <string name="widget_air_quality_poor">Poor</string>
+    <string name="widget_air_quality_very_poor">Very poor</string>
+    <string name="widget_air_quality_extremely_poor">Extremely poor</string>
+    <string name="widget_countdown">Countdown</string>
+    <string name="widget_countdown_description">Count the days to or since a date</string>
+    <string name="widget_countdown_set">Pick a date</string>
+    <string name="widget_countdown_today">Today</string>
+    <string name="widget_countdown_name_hint">Name (optional)</string>
+    <plurals name="widget_countdown_left">
+        <item quantity="one"><xliff:g id="days" example="1">%1$d</xliff:g> day to go</item>
+        <item quantity="other"><xliff:g id="days" example="12">%1$d</xliff:g> days to go</item>
+    </plurals>
+    <plurals name="widget_countdown_since">
+        <item quantity="one"><xliff:g id="days" example="1">%1$d</xliff:g> day ago</item>
+        <item quantity="other"><xliff:g id="days" example="12">%1$d</xliff:g> days ago</item>
+    </plurals>
+    <string name="widget_photo">Photo</string>
+    <string name="widget_photo_round">Photo (round)</string>
+    <string name="widget_photo_description">Show a photo you pick</string>
+    <string name="widget_photo_pick">Tap to pick a photo</string>
+    <string name="widget_camera">Camera</string>
+    <string name="widget_camera_description">Open the camera, ready for a photo</string>
+    <string name="widget_camera_photo">Photo</string>
+    <string name="widget_recorder">Recorder</string>
+    <string name="widget_recorder_description">Record sound with one tap</string>
+    <string name="widget_world_clock">World clock</string>
+    <string name="widget_world_clock_description">Show the time in a city</string>
+    <string name="widget_world_clock_pick">Pick a city</string>
+    <string name="widget_quick_look">Quick Look</string>
+    <string name="widget_quick_look_description">Show the date, your next event and the weather</string>
 </resources>

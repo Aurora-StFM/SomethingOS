@@ -16,6 +16,8 @@
     <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
     <!-- Keeps the half-hourly widget update scheduled across reboots -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Quick Look: the next event in the calendar. Granted by default. -->
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
 
     <application
         android:label="@string/app_name"
@@ -43,6 +45,15 @@
             <meta-data
                 android:name="org.somethingos.widget.shape"
                 android:value="square" />
+            <meta-data
+                android:name="org.somethingos.widget.family"
+                android:resource="@string/family_clock" />
+            <meta-data
+                android:name="org.somethingos.widget.kind"
+                android:resource="@string/kind_digital" />
+            <meta-data
+                android:name="org.somethingos.widget.order"
+                android:value="2" />
         </receiver>
 
         <receiver
@@ -61,6 +72,15 @@
             <meta-data
                 android:name="org.somethingos.widget.shape"
                 android:value="circle" />
+            <meta-data
+                android:name="org.somethingos.widget.family"
+                android:resource="@string/family_clock" />
+            <meta-data
+                android:name="org.somethingos.widget.kind"
+                android:resource="@string/kind_analogue" />
+            <meta-data
+                android:name="org.somethingos.widget.order"
+                android:value="1" />
         </receiver>
 
         <receiver
@@ -79,6 +99,9 @@
             <meta-data
                 android:name="org.somethingos.widget.shape"
                 android:value="square" />
+            <meta-data
+                android:name="org.somethingos.widget.family"
+                android:resource="@string/family_date" />
         </receiver>
         <receiver
             android:name=".BatteryWidget"
@@ -96,6 +119,15 @@
             <meta-data
                 android:name="org.somethingos.widget.shape"
                 android:value="square" />
+            <meta-data
+                android:name="org.somethingos.widget.family"
+                android:resource="@string/family_battery" />
+            <meta-data
+                android:name="org.somethingos.widget.kind"
+                android:resource="@string/kind_multiple" />
+            <meta-data
+                android:name="org.somethingos.widget.order"
+                android:value="2" />
         </receiver>
         <receiver
             android:name=".SunWidget"
@@ -113,6 +145,15 @@
             <meta-data
                 android:name="org.somethingos.widget.shape"
                 android:value="square" />
+            <meta-data
+                android:name="org.somethingos.widget.family"
+                android:resource="@string/family_weather" />
+            <meta-data
+                android:name="org.somethingos.widget.kind"
+                android:resource="@string/kind_sun" />
+            <meta-data
+                android:name="org.somethingos.widget.order"
+                android:value="6" />
         </receiver>
         <receiver
             android:name=".WeatherWidget"
@@ -130,8 +171,320 @@
             <meta-data
                 android:name="org.somethingos.widget.shape"
                 android:value="circle" />
+            <meta-data
+                android:name="org.somethingos.widget.family"
+                android:resource="@string/family_weather" />
+            <meta-data
+                android:name="org.somethingos.widget.kind"
+                android:resource="@string/kind_conditions" />
+            <meta-data
+                android:name="org.somethingos.widget.order"
+                android:value="1" />
         </receiver>
 
+        <!-- Newer widgets, matching NothingOS's set (MoreWidgets.kt). The picker groups widgets
+             into families (org.somethingos.widget.family) and shows each family's kinds
+             (org.somethingos.widget.kind) in order (org.somethingos.widget.order). -->
+        <receiver
+            android:name=".BatterySingleWidget"
+            android:label="@string/widget_battery_single"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_battery_single_info" />
+            <meta-data
+                android:name="org.somethingos.widget.sizes"
+                android:value="1x1" />
+            <meta-data
+                android:name="org.somethingos.widget.shape"
+                android:value="circle" />
+            <meta-data
+                android:name="org.somethingos.widget.family"
+                android:resource="@string/family_battery" />
+            <meta-data
+                android:name="org.somethingos.widget.kind"
+                android:resource="@string/kind_single" />
+            <meta-data
+                android:name="org.somethingos.widget.order"
+                android:value="1" />
+        </receiver>
+        <receiver
+            android:name=".WeatherCircleWidget"
+            android:label="@string/widget_weather_circle"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_weather_circle_info" />
+            <meta-data
+                android:name="org.somethingos.widget.sizes"
+                android:value="2x2" />
+            <meta-data
+                android:name="org.somethingos.widget.shape"
+                android:value="circle" />
+            <meta-data
+                android:name="org.somethingos.widget.family"
+                android:resource="@string/family_weather" />
+            <meta-data
+                android:name="org.somethingos.widget.kind"
+                android:resource="@string/kind_circle" />
+            <meta-data
+                android:name="org.somethingos.widget.order"
+                android:value="2" />
+        </receiver>
+        <receiver
+            android:name=".WeatherSquareWidget"
+            android:label="@string/widget_weather_square"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_weather_square_info" />
+            <meta-data
+                android:name="org.somethingos.widget.sizes"
+                android:value="2x2" />
+            <meta-data
+                android:name="org.somethingos.widget.shape"
+                android:value="square" />
+            <meta-data
+                android:name="org.somethingos.widget.family"
+                android:resource="@string/family_weather" />
+            <meta-data
+                android:name="org.somethingos.widget.kind"
+                android:resource="@string/kind_square" />
+            <meta-data
+                android:name="org.somethingos.widget.order"
+                android:value="3" />
+        </receiver>
+        <receiver
+            android:name=".ForecastWidget"
+            android:label="@string/widget_forecast"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_forecast_info" />
+            <meta-data
+                android:name="org.somethingos.widget.sizes"
+                android:value="4x2" />
+            <meta-data
+                android:name="org.somethingos.widget.shape"
+                android:value="square" />
+            <meta-data
+                android:name="org.somethingos.widget.family"
+                android:resource="@string/family_weather" />
+            <meta-data
+                android:name="org.somethingos.widget.kind"
+                android:resource="@string/kind_forecast" />
+            <meta-data
+                android:name="org.somethingos.widget.order"
+                android:value="4" />
+        </receiver>
+        <receiver
+            android:name=".AirQualityWidget"
+            android:label="@string/widget_air_quality"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_air_quality_info" />
+            <meta-data
+                android:name="org.somethingos.widget.sizes"
+                android:value="2x1" />
+            <meta-data
+                android:name="org.somethingos.widget.shape"
+                android:value="square" />
+            <meta-data
+                android:name="org.somethingos.widget.family"
+                android:resource="@string/family_weather" />
+            <meta-data
+                android:name="org.somethingos.widget.kind"
+                android:resource="@string/kind_air_quality" />
+            <meta-data
+                android:name="org.somethingos.widget.order"
+                android:value="7" />
+        </receiver>
+        <receiver
+            android:name=".CountdownWidget"
+            android:label="@string/widget_countdown"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_countdown_info" />
+            <meta-data
+                android:name="org.somethingos.widget.sizes"
+                android:value="2x2" />
+            <meta-data
+                android:name="org.somethingos.widget.shape"
+                android:value="square" />
+            <meta-data
+                android:name="org.somethingos.widget.family"
+                android:resource="@string/family_countdown" />
+        </receiver>
+        <receiver
+            android:name=".PhotoSquareWidget"
+            android:label="@string/widget_photo"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_photo_square_info" />
+            <meta-data
+                android:name="org.somethingos.widget.sizes"
+                android:value="2x2" />
+            <meta-data
+                android:name="org.somethingos.widget.shape"
+                android:value="square" />
+            <meta-data
+                android:name="org.somethingos.widget.family"
+                android:resource="@string/family_photos" />
+            <meta-data
+                android:name="org.somethingos.widget.kind"
+                android:resource="@string/kind_square" />
+            <meta-data
+                android:name="org.somethingos.widget.order"
+                android:value="1" />
+        </receiver>
+        <receiver
+            android:name=".PhotoRoundWidget"
+            android:label="@string/widget_photo_round"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_photo_round_info" />
+            <meta-data
+                android:name="org.somethingos.widget.sizes"
+                android:value="2x2" />
+            <meta-data
+                android:name="org.somethingos.widget.shape"
+                android:value="circle" />
+            <meta-data
+                android:name="org.somethingos.widget.family"
+                android:resource="@string/family_photos" />
+            <meta-data
+                android:name="org.somethingos.widget.kind"
+                android:resource="@string/kind_round" />
+            <meta-data
+                android:name="org.somethingos.widget.order"
+                android:value="2" />
+        </receiver>
+        <receiver
+            android:name=".CameraWidget"
+            android:label="@string/widget_camera"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_camera_info" />
+            <meta-data
+                android:name="org.somethingos.widget.sizes"
+                android:value="2x2" />
+            <meta-data
+                android:name="org.somethingos.widget.shape"
+                android:value="square" />
+            <meta-data
+                android:name="org.somethingos.widget.family"
+                android:resource="@string/family_camera" />
+            <meta-data
+                android:name="org.somethingos.widget.kind"
+                android:resource="@string/kind_shortcut" />
+            <meta-data
+                android:name="org.somethingos.widget.order"
+                android:value="1" />
+        </receiver>
+        <receiver
+            android:name=".RecorderWidget"
+            android:label="@string/widget_recorder"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_recorder_info" />
+            <meta-data
+                android:name="org.somethingos.widget.sizes"
+                android:value="2x1" />
+            <meta-data
+                android:name="org.somethingos.widget.shape"
+                android:value="square" />
+            <meta-data
+                android:name="org.somethingos.widget.family"
+                android:resource="@string/family_recorder" />
+            <meta-data
+                android:name="org.somethingos.widget.kind"
+                android:resource="@string/kind_quick_record" />
+            <meta-data
+                android:name="org.somethingos.widget.order"
+                android:value="1" />
+        </receiver>
+        <receiver
+            android:name=".WorldClockWidget"
+            android:label="@string/widget_world_clock"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_world_clock_info" />
+            <meta-data
+                android:name="org.somethingos.widget.sizes"
+                android:value="2x2" />
+            <meta-data
+                android:name="org.somethingos.widget.shape"
+                android:value="square" />
+            <meta-data
+                android:name="org.somethingos.widget.family"
+                android:resource="@string/family_clock" />
+            <meta-data
+                android:name="org.somethingos.widget.kind"
+                android:resource="@string/kind_world" />
+            <meta-data
+                android:name="org.somethingos.widget.order"
+                android:value="3" />
+        </receiver>
+        <receiver
+            android:name=".QuickLookWidget"
+            android:label="@string/widget_quick_look"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_quick_look_info" />
+            <meta-data
+                android:name="org.somethingos.widget.sizes"
+                android:value="2x2,4x1" />
+            <meta-data
+                android:name="org.somethingos.widget.shape"
+                android:value="square" />
+            <meta-data
+                android:name="org.somethingos.widget.family"
+                android:resource="@string/family_quick_look" />
+        </receiver>
         <!-- Battery levels from SystemUI (SomethingWidgetData). Only senders holding
              BATTERY_STATS (SystemUI) can deliver it. -->
         <receiver
@@ -152,6 +505,15 @@
             </intent-filter>
         </receiver>
 
+        <!-- Publishes the widget picker's previews after a boot or an update (WidgetPreviews) -->
+        <receiver
+            android:name=".WidgetPreviewReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
         <!-- Half-hourly update of the sun and weather widgets -->
         <service
             android:name=".WidgetUpdateJob"
@@ -163,6 +525,16 @@
             android:name=".WidgetSettingsActivity"
             android:exported="true"
             android:label="@string/widget_settings_title"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar"
+            android:excludeFromRecents="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+        <!-- Set-up of the newer widgets that need a choice (world clock city, countdown, photo) -->
+        <activity
+            android:name=".WidgetSetupActivity"
+            android:exported="true"
             android:theme="@android:style/Theme.DeviceDefault.NoActionBar"
             android:excludeFromRecents="true">
             <intent-filter>

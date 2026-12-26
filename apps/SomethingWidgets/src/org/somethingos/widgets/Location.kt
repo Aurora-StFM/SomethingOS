@@ -11,7 +11,13 @@ import android.content.pm.PackageManager
 import android.location.LocationManager
 
 /** Where the sun and weather widgets are for. */
-data class Place(val latitude: Double, val longitude: Double, val name: String)
+data class Place(
+    val latitude: Double,
+    val longitude: Double,
+    val name: String,
+    /** The place's time zone (IANA id), from the place search; empty when not known. */
+    val timeZone: String = "",
+)
 
 /**
  * The location for the sun and weather widgets: the device's own location when it has one

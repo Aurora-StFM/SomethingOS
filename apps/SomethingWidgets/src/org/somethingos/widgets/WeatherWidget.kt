@@ -19,6 +19,15 @@ import java.util.Locale
 import kotlin.math.roundToInt
 import org.json.JSONObject
 
+/** One day of the forecast. */
+data class WeatherDay(
+    /** Day of the week, 1 (Monday) to 7 (Sunday). */
+    val weekday: Int,
+    val code: Int,
+    val high: Double,
+    val low: Double,
+)
+
 /** The weather now, from Open-Meteo. */
 data class Weather(
     val temperature: Double,
@@ -28,6 +37,10 @@ data class Weather(
     val precipitationChance: Int,
     val precipitationKind: String,
     val fetchedAt: Long,
+    /** Today and the next days (Forecast, Square and Quick Look widgets). */
+    val days: List<WeatherDay> = emptyList(),
+    /** European air quality index now (Air quality widget), or -1 if not known. */
+    val airQuality: Int = -1,
 )
 
 /**
@@ -48,6 +61,12 @@ object WeatherStore {
                 ?: return null
         return try {
             val json = JSONObject(text)
+            val daysJson = json.optJSONArray("days")
+            val days =
+                (0 until (daysJson?.length() ?: 0)).map { i ->
+                    val day = daysJson!!.getJSONObject(i)
+                    WeatherDay(day.getInt("weekday"), day.getInt("code"), day.getDouble("high"), day.getDouble("low"))
+                }
             Weather(
                 json.getDouble("temperature"),
                 json.getInt("code"),
@@ -55,6 +74,8 @@ object WeatherStore {
                 json.getInt("chance"),
                 json.getString("kind"),
                 json.getLong("fetchedAt"),
+                days,
+                json.optInt("aqi", -1),
             )
         } catch (e: Exception) {
             null
@@ -70,6 +91,21 @@ object WeatherStore {
                 .put("chance", weather.precipitationChance)
                 .put("kind", weather.precipitationKind)
                 .put("fetchedAt", weather.fetchedAt)
+                .put("aqi", weather.airQuality)
+                .put(
+                    "days",
+                    org.json.JSONArray().apply {
+                        for (day in weather.days) {
+                            put(
+                                JSONObject()
+                                    .put("weekday", day.weekday)
+                                    .put("code", day.code)
+                                    .put("high", day.high)
+                                    .put("low", day.low)
+                            )
+                        }
+                    },
+                )
         context
             .getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .edit()
@@ -86,6 +122,8 @@ object WeatherStore {
                 "&longitude=${"%.3f".format(Locale.ROOT, place.longitude)}" +
                 "&current=temperature_2m,weather_code,is_day" +
                 "&hourly=precipitation_probability,weather_code" +
+                "&daily=weather_code,temperature_2m_max,temperature_2m_min" +
+                "&forecast_days=$FORECAST_DAYS" +
                 "&forecast_hours=$PRECIPITATION_HOURS&timezone=auto" +
                 if (fahrenheit) "&temperature_unit=fahrenheit" else ""
         return try {
@@ -103,6 +141,17 @@ object WeatherStore {
                     kindCode = codes.optInt(i, kindCode)
                 }
             }
+            val days = mutableListOf<WeatherDay>()
+            json.optJSONObject("daily")?.let { daily ->
+                val dates = daily.getJSONArray("time")
+                val dayCodes = daily.getJSONArray("weather_code")
+                val highs = daily.getJSONArray("temperature_2m_max")
+                val lows = daily.getJSONArray("temperature_2m_min")
+                for (i in 0 until dates.length()) {
+                    val weekday = java.time.LocalDate.parse(dates.getString(i)).dayOfWeek.value
+                    days += WeatherDay(weekday, dayCodes.optInt(i, 3), highs.optDouble(i, 0.0), lows.optDouble(i, 0.0))
+                }
+            }
             save(
                 context,
                 Weather(
@@ -112,6 +161,8 @@ object WeatherStore {
                     chance,
                     precipitationKind(kindCode),
                     System.currentTimeMillis(),
+                    days,
+                    fetchAirQuality(place),
                 ),
             )
             true
@@ -120,6 +171,23 @@ object WeatherStore {
             false
         }
     }
+
+    /**
+     * The European air quality index now, from Open-Meteo's air quality API (also open data, no
+     * key), or -1 if it can't be fetched (it isn't worth failing the weather for).
+     */
+    private fun fetchAirQuality(place: Place): Int =
+        try {
+            val url =
+                "https://air-quality-api.open-meteo.com/v1/air-quality" +
+                    "?latitude=${"%.3f".format(Locale.ROOT, place.latitude)}" +
+                    "&longitude=${"%.3f".format(Locale.ROOT, place.longitude)}" +
+                    "&current=european_aqi"
+            JSONObject(get(url)).getJSONObject("current").optDouble("european_aqi", -1.0).roundToInt()
+        } catch (e: Exception) {
+            Log.w(TAG, "Couldn't fetch the air quality", e)
+            -1
+        }
 
     /**
      * Fahrenheit or Celsius: the temperature unit set in Settings > System > Languages >
@@ -157,6 +225,8 @@ object WeatherStore {
 
     /** Hours of forecast the precipitation chance looks at. */
     private const val PRECIPITATION_HOURS = 3
+    /** Today and six more days (the Forecast widget shows six). */
+    private const val FORECAST_DAYS = 7
 }
 
 /**
@@ -169,7 +239,8 @@ class WidgetUpdateJob : JobService() {
     override fun onStartJob(params: JobParameters): Boolean {
         val context = applicationContext
         Thread {
-                val weatherWidgets = WeatherWidget().count(context)
+                val timed = TimedWidgets.all()
+                val weatherWidgets = timed.filter { it.second }.sumOf { it.first.count(context) }
                 if (weatherWidgets > 0) {
                     val place = LocationStore.current(context)
                     val weather = WeatherStore.load(context)
@@ -180,8 +251,7 @@ class WidgetUpdateJob : JobService() {
                         WeatherStore.fetch(context, place)
                     }
                 }
-                SunWidget().refreshAll(context)
-                WeatherWidget().refreshAll(context)
+                for ((widget, _) in timed) widget.refreshAll(context)
                 jobFinished(params, false)
             }
             .start()
@@ -227,7 +297,7 @@ class WidgetUpdateJob : JobService() {
 
         /** Stops the updates once no sun or weather widget is left. */
         fun cancelIfUnused(context: Context) {
-            if (SunWidget().count(context) + WeatherWidget().count(context) > 0) return
+            if (TimedWidgets.all().sumOf { it.first.count(context) } > 0) return
             context.getSystemService(JobScheduler::class.java)?.cancelAll()
         }
     }
@@ -299,7 +369,11 @@ class WeatherWidget : CanvasWidget() {
         }
     }
 
-    private fun conditionName(code: Int): Int =
+    private fun conditionName(code: Int): Int = weatherConditionName(code)
+}
+
+/** The name of a WMO weather code (Open-Meteo's), as a string resource. */
+internal fun weatherConditionName(code: Int): Int =
         when (code) {
             0 -> R.string.widget_weather_clear
             1, 2 -> R.string.widget_weather_partly_cloudy
@@ -310,7 +384,6 @@ class WeatherWidget : CanvasWidget() {
             in 95..99 -> R.string.widget_weather_thunder
             else -> R.string.widget_weather_cloudy
         }
-}
 
 /**
  * Original dot-matrix weather icons (SomethingOS's own drawings), as grids of dots: `o` is a

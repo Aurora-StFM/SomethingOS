@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The SomethingOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- Clock > World: the city at the top, its time below, both in the dot font. Text sizes and
+     the time zone are set in code (WorldClockWidget); these values are for previews. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <FrameLayout
+        android:id="@android:id/background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        android:background="@drawable/widget_background_square"
+        android:clipToOutline="true"
+        android:padding="14dp">
+
+        <TextView
+            android:id="@+id/world_city"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:fontFamily="somethingos-dot"
+            android:maxLines="1"
+            android:textColor="@color/widget_text"
+            android:textSize="14dp" />
+
+        <TextClock
+            android:id="@+id/world_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|start"
+            android:fontFamily="somethingos-dot"
+            android:format12Hour="h:mm"
+            android:format24Hour="HH:mm"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textColor="@color/widget_text"
+            android:textSize="32dp" />
+    </FrameLayout>
+</FrameLayout>

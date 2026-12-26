@@ -99,9 +99,14 @@ abstract class CanvasWidget : SomethingWidget(R.layout.widget_canvas) {
         val scale = minOf(density, MAX_SIDE_PX / maxOf(width, height))
         // SystemUI sets this option while the lock screen is on the always-on display
         val aod =
-            AppWidgetManager.getInstance(context)
-                ?.getAppWidgetOptions(appWidgetId)
-                ?.getBoolean(OPTION_AOD, false) ?: false
+            appWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID &&
+                try {
+                    AppWidgetManager.getInstance(context)
+                        ?.getAppWidgetOptions(appWidgetId)
+                        ?.getBoolean(OPTION_AOD, false) ?: false
+                } catch (e: RuntimeException) {
+                    false
+                }
         val layers =
             WidgetLayers(
                 (width * scale).roundToInt().coerceAtLeast(1),
